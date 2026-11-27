@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ನೇಗಿಲು ನಾಣ್ಯ | Negilu Nanya - ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿ</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --primary: #1b5e20;
+      --primary-dark: #124116;
+      --primary-light: #e8f5e9;
+      --accent: #b45309;
+      --text: #182219;
+      --muted: #4f5d51;
+      --border: #d5e0d5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Kannada", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.85rem; opacity: 0.92; }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .share-btn {
+      background: #ffca28;
+      color: #1b261c;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .share-btn:active { transform: scale(0.98); }
+    .lang-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b261c;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 18px auto;
+      padding: 0 14px 50px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfd9c2;
+    }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      background: #fbfdfb;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8faf7;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:hover td { background: #f9fbf8; }
+    .rate-highlight { font-weight: 700; color: #124116; }
+    .note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 12px;
+      background: #f8faf7;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--primary);
+    }
+    article h3 { font-size: 1.06rem; margin: 14px 0 6px; color: var(--text); }
+    article p { margin-bottom: 10px; color: #2a352c; }
+    .feedback-box {
+      background: linear-gradient(180deg, #f3faf4, #ffffff);
+      border: 1.5px solid #bfd9c2;
+    }
+    .feedback-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 2px 6px rgba(27,94,32,0.22);
+    }
+    .feedback-btn:hover { background: var(--primary-dark); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 18px 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1 id="title">ನೇಗಿಲು ನಾಣ್ಯ</h1>
+        <p id="subtitle">ರೈತರಿಗಾಗಿ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ಮತ್ತು ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿ</p>
+      </div>
+      <div class="header-actions">
+        <button class="share-btn" onclick="sharePage()" id="shareBtn">📤 ಹಂಚಿಕೊಳ್ಳಿ</button>
+        <button class="lang-btn" onclick="toggleLang()" id="langToggle">English</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ! ಈಗ ಎಲ್ಲಿ ಬೇಕಾದರೂ ಪೇಸ್ಟ್ ಮಾಡಿ ಹಂಚಿಕೊಳ್ಳಿ.</div>
+
+  <main class="container">
+    <!-- Market Prices Section -->
+    <section class="card">
+      <div class="card-header">
+        <h2 id="priceHeading">ಕರ್ನಾಟಕ ಮಾರುಕಟ್ಟೆ ದರಗಳು (ರೆಫರೆನ್ಸ್)</h2>
+        <span class="badge" id="updateBadge">ನವೀಕರಣ: ನವೆಂಬರ್ 2026</span>
+      </div>
+
+      <input type="text" class="search-box" id="searchInput" placeholder="ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹುಡುಕಿ (ಉದಾ: ರಾಗಿ, ಶೇಂಗಾ, ಟೊಮೆಟೊ)..." oninput="renderTable()" />
+
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="all" onclick="setCategory('all', this)" id="chipAll">ಎಲ್ಲಾ ಬೆಳೆಗಳು</button>
+        <button class="chip" data-cat="grains" onclick="setCategory('grains', this)" id="chipGrains">ಧಾನ್ಯ / ಕಾಳು</button>
+        <button class="chip" data-cat="veg" onclick="setCategory('veg', this)" id="chipVeg">ತರಕಾರಿ</button>
+        <button class="chip" data-cat="cash" onclick="setCategory('cash', this)" id="chipCash">ವಾಣಿಜ್ಯ / ತೋಟಗಾರಿಕೆ</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thCrop">ಬೆಳೆ</th>
+              <th id="thMarket">ಮಾರುಕಟ್ಟೆ</th>
+              <th id="thQuintal">ದರ (₹ / ಕ್ವಿಂಟಾಲ್)</th>
+              <th id="thKg">ಅಂದಾಜು (₹ / ಕೆ.ಜಿ)</th>
+            </tr>
+          </thead>
+          <tbody id="priceBody"></tbody>
+        </table>
+      </div>
+
+      <p class="note" id="priceNote">
+        ಗಮನಿಸಿ: ಇವು ರೈತರ ಮಾಹಿತಿಗಾಗಿ ನೀಡಿರುವ ರೆಫರೆನ್ಸ್ ದರಗಳು. ಮಾರುಕಟ್ಟೆ ಆವಕ ಮತ್ತು ಬೆಳೆಯ ಗುಣಮಟ್ಟಕ್ಕೆ ಅನುಗುಣವಾಗಿ ದಿನನಿತ್ಯ ದರ ಬದಲಾಗಬಹುದು.
+      </p>
+    </section>
+
+    <!-- Blog / Crop Guide Section -->
+    <section class="card">
+      <h2 id="blogHeading">ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಬೆಳೆಗಳು — ಹೂವಿನಿಂದ ಕಾಳಿನವರೆಗೆ</h2>
+      <article id="blogContent">
+        <h3>1. ಮಣ್ಣು ಮತ್ತು ನೀರಿನ ಯೋಜನೆ</h3>
+        <p>
+          ಯಾವುದೇ ಬೆಳೆ ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ನಿಮ್ಮ ಜಮೀನಿನ ಮಣ್ಣಿನ ಗುಣ, ನೀರಿನ ಲಭ್ಯತೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಬೇಡಿಕೆಯನ್ನು ಗಮನಿಸಿ. ಒಂದೇ ಬೆಳೆಯ ಮೇಲೆ ಅವಲಂಬಿತವಾಗದೆ ಮಿಶ್ರ ಅಥವಾ ಹಂತ ಹಂತದ ಬೆಳೆ ಯೋಜನೆ ರೂಪಿಸುವುದು ಸುರಕ್ಷಿತ.
+        </p>
+        <h3>2. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಗಮನಿಸಬೇಕಾದ ಅಂಶಗಳು</h3>
+        <p>
+          ಬೆಳೆ ಕಟಾವು ಮಾಡಿದ ನಂತರ ಗ್ರೇಡಿಂಗ್, ತೂಕದ ಮಾನ (ಕ್ವಿಂಟಾಲ್/ಕೆ.ಜಿ) ಮತ್ತು ಸಾಗಾಣಿಕೆ ವೆಚ್ಚವನ್ನು ಲೆಕ್ಕ ಹಾಕಿ. ಸಮೀಪದ ಎರಡು-ಮೂರು ಮಾರುಕಟ್ಟೆಗಳ ದರ ಹೋಲಿಸಿ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುವುದು ಒಳಿತು.
+        </p>
+      </article>
+    </section>
+
+    <!-- Customer Feedback Section (Google Form) -->
+    <section class="card feedback-box">
+      <h2 id="fbHeading">ನಿಮ್ಮ ಸಲಹೆ ಮತ್ತು ಬೆಳೆ ವಿನಂತಿ (Feedback)</h2>
+      <p id="fbDesc">
+        ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಯಾವುದಾದರೂ ಬೆಳೆಯ ದರ ಬೇಕಿದ್ದರೆ, ಅಥವಾ ಈ ವೆಬ್‌ಸೈಟ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಸಲಹೆಗಳಿದ್ದರೆ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ತಿಳಿಸಿ. ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.
+      </p>
+      <a class="feedback-btn" id="googleFormLink" href="https://forms.gle/U6MVGqfc4Xaru76T8" target="_blank" rel="noopener noreferrer">
+        ✍️ ಸಲಹೆ / ಬೆಳೆ ದರ ಕೇಳಲು ಇಲ್ಲಿ ಒತ್ತಿ (Google Form)
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerText">© 2026 ನೇಗಿಲು ನಾಣ್ಯ | ರೈತರಿಗಾಗಿ ಸ್ವತಂತ್ರ ಕೃಷಿ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ವೇದಿಕೆ</span>
+  </footer>
+
+  <script>
+    let lang = "kn";
+    let activeCat = "all";
+
+    const YOUR_GOOGLE_FORM_URL = "https://forms.gle/U6MVGqfc4Xaru76T8";
+
+    const cropsData = [
+      { kn: "ರಾಗಿ (Ragi)", en: "Ragi", marketKn: "ಬೆಂಗಳೂರು / ತುಮಕೂರು", marketEn: "Bengaluru / Tumakuru", cat: "grains", q: "₹3,600 – ₹5,000", kg: "₹36 – ₹50" },
+      { kn: "ಮೆಕ್ಕೆಜೋಳ (Maize)", en: "Maize", marketKn: "ಚಳ್ಳಕೆರೆ / ರಾಣೇಬೆನ್ನೂರು", marketEn: "Challakere / Ranebennur", cat: "grains", q: "₹2,300 – ₹3,100", kg: "₹23 – ₹31" },
+      { kn: "ತೊಗರಿ (Tur / Red Gram)", en: "Tur (Red Gram)", marketKn: "ಕಲಬುರಗಿ / ರಾಯಚೂರು", marketEn: "Kalaburagi / Raichur", cat: "grains", q: "₹7,200 – ₹8,500", kg: "₹72 – ₹85" },
+      { kn: "ಹುರಳಿ (Horse Gram)", en: "Horse Gram", marketKn: "ತುಮಕೂರು / ಮೈಸೂರು", marketEn: "Tumakuru / Mysuru", cat: "grains", q: "₹4,800 – ₹5,900", kg: "₹48 – ₹59" },
+      { kn: "ಶೇಂಗಾ (Groundnut)", en: "Groundnut", marketKn: "ಚಳ್ಳಕೆರೆ / ಪಾವಗಡ", marketEn: "Challakere / Pavagada", cat: "cash", q: "₹6,800 – ₹9,200", kg: "₹68 – ₹92" },
+      { kn: "ಟೊಮೆಟೊ (Tomato)", en: "Tomato", marketKn: "ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ", marketEn: "Kolar / Chikkaballapura", cat: "veg", q: "₹1,100 – ₹2,750", kg: "₹11 – ₹28" },
+      { kn: "ಈರುಳ್ಳಿ (Onion)", en: "Onion", marketKn: "ಬೆಂಗಳೂರು / ಹುಬ್ಬಳ್ಳಿ", marketEn: "Bengaluru / Hubballi", cat: "veg", q: "₹1,200 – ₹4,200", kg: "₹12 – ₹42" },
+      { kn: "ಒಣ ಮೆಣಸಿನಕಾಯಿ (Dry Chilli)", en: "Dry Chilli", marketKn: "ಬ್ಯಾಡಗಿ / ಹುಬ್ಬಳ್ಳಿ", marketEn: "Byadagi / Hubballi", cat: "cash", q: "₹14,000 – ₹26,000", kg: "₹140 – ₹260" },
+      { kn: "ತೆಂಗು / ಕೊಬ್ಬರಿ (Copra)", en: "Copra (Dry Coconut)", marketKn: "ತಿಪಟೂರು / ಅರಸೀಕೆರೆ", marketEn: "Tiptur / Arsikere", cat: "cash", q: "₹11,500 – ₹14,200", kg: "₹115 – ₹142" },
+      { kn: "ಅಡಿಕೆ (Arecanut)", en: "Arecanut", marketKn: "ಶಿವಮೊಗ್ಗ / ತುಮಕೂರು", marketEn: "Shivamogga / Tumakuru", cat: "cash", q: "₹46,900 – ₹56,500", kg: "—" },
+      { kn: "ದಾಳಿಂಬೆ (Pomegranate)", en: "Pomegranate", marketKn: "ಚಿತ್ರದುರ್ಗ / ವಿಜಯಪುರ", marketEn: "Chitradurga / Vijayapura", cat: "cash", q: "₹6,500 – ₹12,500", kg: "₹65 – ₹125" }
+    ];
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("googleFormLink").href = YOUR_GOOGLE_FORM_URL;
+      renderTable();
+    });
+
+    function setCategory(cat, btnEl) {
+      activeCat = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderTable();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+
+    async function sharePage() {
+      const shareData = {
+        title: lang === "en" ? "Negilu Nanya - Farmer Market Guide" : "ನೇಗಿಲು ನಾಣ್ಯ - ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ",
+        text: lang === "en"
+          ? "Check Karnataka crop market rates and farming guide on Negilu Nanya:"
+          : "ಕರ್ನಾಟಕದ ಬೆಳೆ ಮಾರುಕಟ್ಟೆ ದರಗಳು ಮತ್ತು ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿಗಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ನೋಡಿ:",
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast(lang === "en" ? "Link copied! Paste anywhere to share." : "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ! ಈಗ ಎಲ್ಲಿ ಬೇಕಾದರೂ ಪೇಸ್ಟ್ ಮಾಡಿ ಹಂಚಿಕೊಳ್ಳಿ.");
+      } catch (e) {
+        showToast(lang === "en" ? "Copy the address bar link to share." : "ಮೇಲ್ಭಾಗದ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ ಹಂಚಿಕೊಳ್ಳಿ.");
+      }
+    }
+
+    function toggleLang() {
+      lang = lang === "kn" ? "en" : "kn";
+      const isEn = lang === "en";
+      document.getElementById("langToggle").textContent = isEn ? "ಕನ್ನಡ" : "English";
+      document.getElementById("shareBtn").textContent = isEn ? "📤 Share" : "📤 ಹಂಚಿಕೊಳ್ಳಿ";
+      document.getElementById("title").textContent = isEn ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ";
+      document.getElementById("subtitle").textContent = isEn
+        ? "Market Information & Crop Guide for Farmers"
+        : "ರೈತರಿಗಾಗಿ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ಮತ್ತು ಬೆಳೆ ಮಾರ್ಗದರ್ಶಿ";
+      document.getElementById("priceHeading").textContent = isEn
+        ? "Karnataka Market Rates (Reference)"
+        : "ಕರ್ನಾಟಕ ಮಾರುಕಟ್ಟೆ ದರಗಳು (ರೆಫರೆನ್ಸ್)";
+      document.getElementById("updateBadge").textContent = isEn ? "Updated: Nov 2026" : "ನವೀಕರಣ: ನವೆಂಬರ್ 2026";
+      document.getElementById("searchInput").placeholder = isEn
+        ? "Search crop or market (e.g. Ragi, Groundnut, Tomato)..."
+        : "ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹುಡುಕಿ (ಉದಾ: ರಾಗಿ, ಶೇಂಗಾ, ಟೊಮೆಟೊ)...";
+      document.getElementById("chipAll").textContent = isEn ? "All Crops" : "ಎಲ್ಲಾ ಬೆಳೆಗಳು";
+      document.getElementById("chipGrains").textContent = isEn ? "Grains / Pulses" : "ಧಾನ್ಯ / ಕಾಳು";
+      document.getElementById("chipVeg").textContent = isEn ? "Vegetables" : "ತರಕಾರಿ";
+      document.getElementById("chipCash").textContent = isEn ? "Commercial / Horticulture" : "ವಾಣಿಜ್ಯ / ತೋಟಗಾರಿಕೆ";
+      document.getElementById("thCrop").textContent = isEn ? "Crop" : "ಬೆಳೆ";
+      document.getElementById("thMarket").textContent = isEn ? "Market" : "ಮಾರುಕಟ್ಟೆ";
+      document.getElementById("thQuintal").textContent = isEn ? "Rate (₹ / Quintal)" : "ದರ (₹ / ಕ್ವಿಂಟಾಲ್)";
+      document.getElementById("thKg").textContent = isEn ? "Approx (₹ / Kg)" : "ಅಂದಾಜು (₹ / ಕೆ.ಜಿ)";
+      document.getElementById("priceNote").textContent = isEn
+        ? "Note: These are reference rates for farmer guidance. Actual mandi prices vary daily based on arrivals and quality."
+        : "ಗಮನಿಸಿ: ಇವು ರೈತರ ಮಾಹಿತಿಗಾಗಿ ನೀಡಿರುವ ರೆಫರೆನ್ಸ್ ದರಗಳು. ಮಾರುಕಟ್ಟೆ ಆವಕ ಮತ್ತು ಬೆಳೆಯ ಗುಣಮಟ್ಟಕ್ಕೆ ಅನುಗುಣವಾಗಿ ದಿನನಿತ್ಯ ದರ ಬದಲಾಗಬಹುದು.";
+      document.getElementById("blogHeading").textContent = isEn
+        ? "Major Crops of Karnataka — From Flowers to Grains"
+        : "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ಬೆಳೆಗಳು — ಹೂವಿನಿಂದ ಕಾಳಿನವರೆಗೆ";
+      document.getElementById("fbHeading").textContent = isEn
+        ? "Your Feedback & Crop Requests"
+        : "ನಿಮ್ಮ ಸಲಹೆ ಮತ್ತು ಬೆಳೆ ವಿನಂತಿ (Feedback)";
+      document.getElementById("fbDesc").textContent = isEn
+        ? "Want rates for a crop not listed above, or have suggestions for this site? Tap below to share. Your personal details remain private."
+        : "ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಯಾವುದಾದರೂ ಬೆಳೆಯ ದರ ಬೇಕಿದ್ದರೆ, ಅಥವಾ ಈ ವೆಬ್‌ಸೈಟ್ ಬಗ್ಗೆ ನಿಮ್ಮ ಸಲಹೆಗಳಿದ್ದರೆ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ತಿಳಿಸಿ. ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.";
+      document.getElementById("googleFormLink").textContent = isEn
+        ? "✍️ Submit Feedback / Request Crop (Google Form)"
+        : "✍️ ಸಲಹೆ / ಬೆಳೆ ದರ ಕೇಳಲು ಇಲ್ಲಿ ಒತ್ತಿ (Google Form)";
+      renderTable();
+    }
+
+    function renderTable() {
+      const qText = document.getElementById("searchInput").value.toLowerCase().trim();
+      const tbody = document.getElementById("priceBody");
+      tbody.innerHTML = "";
+
+      const filtered = cropsData.filter(item => {
+        const matchesCat = activeCat === "all" || item.cat === activeCat;
+        const combined = `${item.kn} ${item.en} ${item.marketKn} ${item.marketEn}`.toLowerCase();
+        const matchesSearch = !qText || combined.includes(qText);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#556257;">${
+          lang === "en" ? "No matching crops found." : "ಹೊಂದಾಣಿಕೆಯಾಗುವ ಬೆಳೆ ಕಂಡುಬಂದಿಲ್ಲ."
+        }</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${lang === "en" ? item.en : item.kn}</strong></td>
+          <td>${lang === "en" ? item.marketEn : item.marketKn}</td>
+          <td class="rate-highlight">${item.q}</td>
+          <td>${item.kg}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
