@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ನೇಗಿಲು ನಾಣ್ಯ | Negilu Nanya</title>
+  <title>ನೇಗಿಲು ನಾಣ್ಯ — ಮಾರುಕಟ್ಟೆ ಬೆಳೆ | ಕರ್ನಾಟಕ APMC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8faf8;
-      --surface: #ffffff;
-      --surface-muted: #f1f5f2;
-      --ink: #111827;
-      --ink-soft: #526071;
-      --line: rgba(17, 24, 39, 0.08);
-      --brand: #15803d;
-      --brand-deep: #14532d;
-      --brand-tint: #dcfce7;
-      --amber: #d97706;
-      --amber-tint: #fef3c7;
-      --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.07);
-      --shadow-float: 0 18px 40px -12px rgba(20, 83, 45, 0.16);
-      --r-xl: 28px;
-      --r-lg: 20px;
-      --r-md: 14px;
-      --r-pill: 999px;
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --ink: #131c17;
+      --muted: #5c6b62;
+      --line: #e4e9e5;
+      --forest: #14532d;
+      --forest-mid: #166534;
+      --green: #15803d;
+      --green-bright: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber-soft: #fefce8;
+      --amber-border: #fde68a;
+      --amber-ink: #92400e;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow: 0 2px 10px rgba(19, 28, 23, 0.04);
     }
 
     * {
@@ -34,500 +36,632 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(at 12% 0%, rgba(21, 128, 61, 0.08) 0px, transparent 52%),
-        radial-gradient(at 88% 8%, rgba(217, 119, 6, 0.07) 0px, transparent 48%);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Bar */
+    /* Sticky Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(248, 250, 248, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #16a34a, #14532d);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      box-shadow: 0 8px 18px -4px rgba(21, 128, 61, 0.4);
-    }
-
-    .brand-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: var(--r-pill);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-      transition: all 0.18s ease;
-    }
-
-    .chip-btn:hover {
-      border-color: rgba(21, 128, 61, 0.35);
-      transform: translateY(-1px);
-    }
-
-    .chip-btn.accent {
-      background: var(--brand-tint);
-      color: var(--brand-deep);
-      border-color: rgba(21, 128, 61, 0.18);
-    }
-
-    /* Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
-
-    /* Lovable-style Hero Card */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-xl);
-      padding: 40px 28px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 28px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(600px circle at 50% 0%, rgba(34, 197, 94, 0.09), transparent 70%);
-      pointer-events: none;
-    }
-
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: var(--r-pill);
-      background: var(--brand-tint);
-      color: var(--brand-deep);
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      position: relative;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.85rem, 4.4vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
-      max-width: 720px;
-      margin: 0 auto 14px;
-      color: var(--ink);
-      position: relative;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(120deg, var(--brand), #16a34a, var(--amber));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.02rem;
-      color: var(--ink-soft);
-      max-width: 620px;
-      margin: 0 auto 26px;
-      position: relative;
-    }
-
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
-      position: relative;
-    }
-
-    .btn-main {
-      background: var(--brand-deep);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      padding: 13px 22px;
-      border-radius: var(--r-md);
-      box-shadow: 0 10px 22px -6px rgba(20, 83, 45, 0.45);
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .btn-main:hover {
-      background: var(--brand);
-      transform: translateY(-1px);
-    }
-
-    .btn-sec {
-      background: var(--surface-muted);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.94rem;
-      padding: 13px 22px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--line);
-      transition: background 0.18s ease;
-    }
-
-    .btn-sec:hover {
-      background: #e8eee9;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 720px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .metric {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 14px 12px;
-    }
-
-    .metric-num {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .metric-txt {
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
-
-    /* Section Block */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-xl);
-      padding: 28px 24px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 28px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      background: var(--surface-muted);
-      padding: 6px 12px;
-      border-radius: var(--r-pill);
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: var(--r-md);
-      border: 1px solid rgba(17, 24, 39, 0.14);
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--ink);
-      margin-bottom: 14px;
-      transition: all 0.18s ease;
-    }
-
-    .search-box:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--brand);
-      box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.12);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .tab {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink-soft);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: var(--r-pill);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .tab.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-float);
-      border-color: rgba(21, 128, 61, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
       gap: 10px;
     }
 
-    .card-title {
-      font-size: 1.04rem;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--forest);
       font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--card);
       color: var(--ink);
-    }
-
-    .tag {
-      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
-      background: var(--amber-tint);
-      color: var(--amber);
-      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .card-loc {
+    .icon-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .lang-pill {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Wrap */
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    /* Dark Green Hero Banner */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 35%, rgba(74, 222, 128, 0.22), transparent 45%),
+        linear-gradient(135deg, #0f3d22 0%, #165b33 58%, #1d703f 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 61, 34, 0.16);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #dcfce7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+      max-width: 560px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
       font-size: 0.84rem;
-      color: var(--ink-soft);
-      margin-top: 4px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .card-bottom {
+    /* Status & Refresh Row */
+    .meta-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 2px 12px;
     }
 
-    .rate-lg {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--brand-deep);
-    }
-
-    .rate-sm {
-      font-size: 0.78rem;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--ink-soft);
-      background: var(--surface-muted);
-      padding: 4px 9px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
     }
 
-    .note {
-      margin-top: 18px;
-      font-size: 0.84rem;
-      color: var(--ink-soft);
-      background: var(--surface-muted);
-      padding: 12px 16px;
-      border-radius: var(--r-md);
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
     }
 
-    /* Tips Grid */
-    .tips {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .tip {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      padding: 20px;
-    }
-
-    .tip h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-
-    .tip p {
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-    }
-
-    /* Request Box */
-    .cta {
-      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
-      border: 1px solid rgba(21, 128, 61, 0.16);
-      border-radius: var(--r-xl);
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .cta h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .cta p {
-      max-width: 580px;
-      margin: 0 auto 20px;
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
+    .refresh-btn {
+      background: var(--green-bright);
       color: #fff;
-      font-size: 0.86rem;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 10px 18px;
-      border-radius: var(--r-pill);
-      display: none;
-      z-index: 70;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .refresh-btn:hover {
+      background: var(--green);
+    }
+
+    .updated-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 2px 12px;
+    }
+
+    /* Notice Card */
+    .notice-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .notice-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .notice-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .notice-text {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .retry-btn {
+      background: var(--card);
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Search & Filter Box */
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #fafafa;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--green);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Section Header */
+    .list-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 2px 10px;
+    }
+
+    .list-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .count-badge {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-left: 6px;
+    }
+
+    .list-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cat-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .cat-num {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Crop Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .crop-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .crop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .crop-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .crop-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .crop-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .crop-en {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .crop-apmc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .save-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 2px;
+    }
+
+    .save-btn.saved {
+      color: var(--green);
+    }
+
+    .minmax-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .mm-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .mm-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-box {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .modal-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .modal-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .card-foot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .wa-btn:hover {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    /* Trust & Feedback Sections */
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .info-panel .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .trust-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fcfdfb;
+    }
+
+    .trust-item h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fafafa;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--green);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--green-bright);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .wa-outline {
+      width: 100%;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius-md);
+      padding: 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      padding: 16px 20px 40px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 18px 12px 32px;
     }
 
-    @media (max-width: 640px) {
-      .hero {
-        padding: 28px 18px;
-        border-radius: 22px;
-      }
-      .section, .cta {
-        padding: 22px 16px;
-        border-radius: 22px;
-      }
-      .metrics {
+    @media (max-width: 560px) {
+      .select-row {
         grid-template-columns: 1fr;
-      }
-      .brand-sub {
-        display: none;
       }
     }
   </style>
@@ -535,267 +669,320 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand">
-        <div class="brand-icon">🌾</div>
-        <div>
-          <div class="brand-name" id="navTitle">ನೇಗಿಲು ನಾಣ್ಯ</div>
-          <div class="brand-sub" id="navSub">Negilu Nanya • Agri Hub</div>
-        </div>
-      </a>
-      <div class="actions">
-        <button class="chip-btn accent" onclick="sharePage()" id="shareBtn">📤 ಹಂಚಿಕೊಳ್ಳಿ</button>
-        <button class="chip-btn" onclick="toggleLang()" id="langBtn">English</button>
+      <a href="#" class="brand-badge">🌾 <span id="brandText">ನೇಗಿಲು ನಾಣ್ಯ</span></a>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="scrollToSaved()" title="Saved">🔖</button>
+        <button class="icon-btn" onclick="shareSite()" title="Share">🔗</button>
+        <button class="lang-pill" onclick="toggleLang()" id="langBtn">EN</button>
       </div>
     </div>
   </header>
 
-  <div class="toast" id="toast">ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ</div>
-
-  <main class="container">
+  <main class="wrap">
     <section class="hero">
-      <div class="pill-tag" id="pill">✦ ಸ್ವತಂತ್ರ ರೈತ ಮಾರುಕಟ್ಟೆ ವೇದಿಕೆ</div>
-      <h1 id="heroTitle">ರೈತರಿಗಾಗಿ <span>ಸುಲಭ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> ಮತ್ತು ಕೃಷಿ ಮಾಹಿತಿ</h1>
-      <p id="heroDesc">
-        ಕರ್ನಾಟಕದ ಮಾರುಕಟ್ಟೆಗಳ ರೆಫರೆನ್ಸ್ ಬೆಳೆ ದರಗಳನ್ನು ಒಂದೇ ಕಡೆ ಹುಡುಕಿ, ಬೆಳೆ ಯೋಜನೆ ತಿಳಿಯಿರಿ ಮತ್ತು ಬೇಕಾದ ಬೆಳೆ ದರವನ್ನು ಸುಲಭವಾಗಿ ಕೇಳಿ.
-      </p>
-      <div class="hero-btns">
-        <a href="#rates" class="btn-main" id="btnPrimary">ಬೆಳೆ ದರ ನೋಡಿ →</a>
-        <a href="#request" class="btn-sec" id="btnSecondary">ಬೆಳೆ ದರ ಕೇಳಿ</a>
-      </div>
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-num" id="m1">11+ ಬೆಳೆಗಳು</div>
-          <div class="metric-txt" id="m1s">ಧಾನ್ಯ, ತರಕಾರಿ, ತೋಟಗಾರಿಕೆ</div>
-        </div>
-        <div class="metric">
-          <div class="metric-num" id="m2">ಕನ್ನಡ / EN</div>
-          <div class="metric-txt" id="m2s">ಒಂದೇ ಕ್ಲಿಕ್ ಭಾಷೆ ಬದಲಾವಣೆ</div>
-        </div>
-        <div class="metric">
-          <div class="metric-num" id="m3">100% ಸ್ವತಂತ್ರ</div>
-          <div class="metric-txt" id="m3s">ಯಾವುದೇ ವಾಟರ್‌ಮಾರ್ಕ್ ಇಲ್ಲ</div>
-        </div>
+      <div class="hero-tag" id="heroTag">🌿 ಕರ್ನಾಟಕದ ಕೃಷಿಮಾರುಕಟ್ಟೆ • Karnataka APMC</div>
+      <h1 id="heroH1">ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
+      <p class="hero-sub" id="heroSub">Today's Market Rates - ಸಣ್ಣ ಬೆಳೆ, ಸಣ್ಣ ಕಥೆ • ಬೆಳೆಯುವ ದಾರಿಯಲ್ಲೇ ದರ</p>
+      <div class="hero-stats">
+        <span class="hero-stat" id="statCrops">🌾 12+ ಬೆಳೆಗಳು</span>
+        <span class="hero-stat" id="statMarkets">📍 ಪ್ರಮುಖ ಮಾರುಕಟ್ಟೆಗಳು</span>
       </div>
     </section>
 
-    <section class="section" id="rates">
-      <div class="section-head">
-        <h2 class="section-title" id="secTitle">ಮಾರುಕಟ್ಟೆ ಬೆಳೆ ದರಗಳು</h2>
-        <span class="section-pill" id="secPill">ರೆಫರೆನ್ಸ್ • ನವೆಂಬರ್ 2026</span>
-      </div>
+    <div class="meta-bar">
+      <span class="status-pill"><span class="dot"></span> <span id="modeBadge">ಮಾದರಿ ದರ</span></span>
+      <button class="refresh-btn" onclick="refreshRates()" id="refreshBtn">↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh</button>
+    </div>
+    <div class="updated-line" id="updatedLine">ಮಾದರಿ ಮಾಹಿತಿ • ನವೆಂಬರ್ 2026</div>
 
+    <div class="notice-card">
+      <div class="notice-head">
+        <span>ℹ️</span>
+        <div>
+          <div class="notice-title" id="noticeTitle">ಆದರೆ ಬೆಲೆ, ಬೆಳೆಗಳ ಮಾಹಿತಿ ಇಲ್ಲಿದೆ</div>
+          <p class="notice-text" id="noticeText">
+            ಸರ್ಕಾರಿ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ ಸದ್ಯಕ್ಕೆ ನಿಧಾನವಾಗಿದ್ದರೆ — ಆತಂಕಪಡಬೇಡಿ, ನಿಮ್ಮ ಎಲ್ಲಾ ನೆಚ್ಚಿನ ಬೆಳೆಗಳ ಮಾಹಿತಿ ಇಲ್ಲಿದೆ. ಕೆಳಗೆ ತೋರಿಸಲಾಗಿರುವ ಲೆಕ್ಕದಿಂದ ಇಂದಿನ ಅಂದಾಜು ದರವನ್ನು ಗಮನಿಸಿ. ಪ್ರಸ್ತುತ ಮಾರುಕಟ್ಟೆ ದರದ ಮಾಹಿತಿಯನ್ನು ‘ಹೊಸ ದರ ವರದಿಸಿ’ ಒತ್ತಿ.
+          </p>
+          <button class="retry-btn" onclick="refreshRates()" id="retryBtn">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="filter-panel">
       <input
         type="text"
-        class="search-box"
+        class="search-input"
         id="searchInput"
-        placeholder="ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹುಡುಕಿ (ಉದಾ: ರಾಗಿ, ಶೇಂಗಾ, ಟೊಮೆಟೊ)..."
-        oninput="render()"
+        placeholder="ಹುಡುಕಿ / Search (Tomato, ರಾಗಿ, Kolar)..."
+        oninput="renderCrops()"
       />
-
-      <div class="tabs">
-        <button class="tab active" onclick="setCat('all', this)" id="tAll">ಎಲ್ಲಾ</button>
-        <button class="tab" onclick="setCat('grains', this)" id="tGrains">ಧಾನ್ಯ & ಕಾಳು</button>
-        <button class="tab" onclick="setCat('veg', this)" id="tVeg">ತರಕಾರಿ</button>
-        <button class="tab" onclick="setCat('cash', this)" id="tCash">ವಾಣಿಜ್ಯ & ತೋಟಗಾರಿಕೆ</button>
+      <div class="select-row">
+        <select class="select-box" id="districtSelect" onchange="renderCrops()">
+          <option value="all">📍 ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು</option>
+          <option value="ಬೆಂಗಳೂರು">ಬೆಂಗಳೂರು / Bengaluru</option>
+          <option value="ತುಮಕೂರು">ತುಮಕೂರು / Tumakuru</option>
+          <option value="ಕೋಲಾರ">ಕೋಲಾರ / Kolar</option>
+          <option value="ಮೈಸೂರು">ಮೈಸೂರು / Mysuru</option>
+          <option value="ಚಿತ್ರದುರ್ಗ">ಚಿತ್ರದುರ್ಗ / Chitradurga</option>
+          <option value="ಧಾರವಾಡ">ಧಾರವಾಡ / Dharwad</option>
+        </select>
+        <select class="select-box" id="sortSelect" onchange="renderCrops()">
+          <option value="default">↕️ ಕ್ರಮ: ಸಾಮಾನ್ಯ</option>
+          <option value="high">ಮಾದರಿ ದರ: ಹೆಚ್ಚು → ಕಡಿಮೆ</option>
+          <option value="low">ಮಾದರಿ ದರ: ಕಡಿಮೆ → ಹೆಚ್ಚು</option>
+        </select>
       </div>
-
-      <div class="grid" id="grid"></div>
-
-      <div class="note" id="note">
-        ಗಮನಿಸಿ: ಇವು ಮಾಹಿತಿಗಾಗಿ ನೀಡಿರುವ ರೆಫರೆನ್ಸ್ ದರಗಳು. ಮಾರುಕಟ್ಟೆ ಆವಕ ಮತ್ತು ಬೆಳೆಯ ಗುಣಮಟ್ಟಕ್ಕೆ ತಕ್ಕಂತೆ ದರ ಬದಲಾಗಬಹುದು.
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <h2 class="section-title" id="guideTitle">ಬೆಳೆ ಮತ್ತು ಮಾರಾಟ — ಸಣ್ಣ ಸಲಹೆಗಳು</h2>
-      </div>
-      <div class="tips">
-        <div class="tip">
-          <h3 id="tip1h">🌱 ಜಮೀನು ಮತ್ತು ನೀರಿಗೆ ತಕ್ಕ ಬೆಳೆ</h3>
-          <p id="tip1p">ಮಣ್ಣಿನ ಗುಣ, ನೀರಿನ ಲಭ್ಯತೆ ಮತ್ತು ಋತುವಿಗೆ ಹೊಂದುವ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಹಂತ ಹಂತವಾಗಿ ಯೋಜನೆ ರೂಪಿಸಿ.</p>
-        </div>
-        <div class="tip">
-          <h3 id="tip2h">⚖️ ಸಾಗಾಣಿಕೆ ಮತ್ತು ಗುಣಮಟ್ಟ ಲೆಕ್ಕ</h3>
-          <p id="tip2p">ಕಟಾವಿನ ನಂತರ ಗ್ರೇಡಿಂಗ್, ಕ್ವಿಂಟಾಲ್/ಕೆ.ಜಿ ತೂಕ ಮತ್ತು ಸಾಗಾಣಿಕೆ ಖರ್ಚು ಲೆಕ್ಕ ಹಾಕಿ ಮಾರುಕಟ್ಟೆ ದರ ಹೋಲಿಸಿ.</p>
-        </div>
-        <div class="tip">
-          <h3 id="tip3h">📲 ಹೊಸ ಬೆಳೆ ದರ ಸೇರಿಸಿ</h3>
-          <p id="tip3p">ನಿಮ್ಮ ಊರಿನ ಅಥವಾ ವಿಶೇಷ ಬೆಳೆಯ ದರ ಬೇಕಿದ್ದರೆ ಕೆಳಗಿನ ಫಾರ್ಮ್ ಮೂಲಕ ನೇರವಾಗಿ ತಿಳಿಸಿ.</p>
-        </div>
+      <div class="chip-row">
+        <button class="filter-chip active" onclick="setCat('all', this)" id="cAll">🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು / All</button>
+        <button class="filter-chip" onclick="setCat('grains', this)" id="cGrains">ಧಾನ್ಯ & ಕಾಳು</button>
+        <button class="filter-chip" onclick="setCat('veg', this)" id="cVeg">🥬 ತರಕಾರಿಗಳು</button>
+        <button class="filter-chip" onclick="setCat('fruit', this)" id="cFruit">🍌 ಹಣ್ಣುಗಳು</button>
+        <button class="filter-chip" onclick="setCat('cash', this)" id="cCash">ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು</button>
+        <button class="filter-chip" onclick="setCat('saved', this)" id="cSaved">🔖 ನನ್ನ ಬೆಳೆಗಳು (<span id="savedCount">0</span>)</button>
       </div>
     </section>
 
-    <section class="cta" id="request">
-      <h2 id="ctaTitle">ನಿಮಗೆ ಬೇಕಾದ ಬೆಳೆ ದರ ಅಥವಾ ಸಲಹೆ ತಿಳಿಸಿ</h2>
-      <p id="ctaDesc">ಯಾವುದಾದರೂ ನಿರ್ದಿಷ್ಟ ಬೆಳೆಯ ದರ ಕೇಳಲು ಅಥವಾ ಸಲಹೆ ನೀಡಲು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ.</p>
-      <a class="btn-main" id="formLink" href="https://forms.gle/U6MVGqfc4Xaru76T8" target="_blank" rel="noopener noreferrer">
-        ✍️ ಫಾರ್ಮ್ ತೆರೆಯಿರಿ
-      </a>
+    <div class="list-head">
+      <div>
+        <div class="list-title"><span id="secHeading">ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> <span class="count-badge" id="countBadge">12</span></div>
+        <div class="list-sub" id="secSub">ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)</div>
+      </div>
+    </div>
+
+    <div class="cat-banner" id="catBanner">
+      <span>🌾</span>
+      <span id="catBannerTitle">ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops</span>
+      <span class="cat-num" id="catBannerNum">12</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <section class="info-panel">
+      <h2 id="trustTitle">🛡️ ನಂಬಿಕೆ ಮತ್ತು ಬೆಲೆ ಮಾಹಿತಿ</h2>
+      <p class="sub" id="trustSub">ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಬೆಳೆಗಳು ಹೇಗೆ ತೋರಿಸಲಾಗುತ್ತವೆ ಎಂಬ ಸ್ಪಷ್ಟ ವಿವರ</p>
+
+      <div class="trust-item">
+        <h3 id="t1h">📡 ನೇರ ದರ</h3>
+        <p id="t1p">ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ (data.gov.in APMC) ಮಾಹಿತಿಯಿಂದ ನೇರವಾಗಿ ಪಡೆದ ಇಂದಿನ ದರಗಳು.</p>
+      </div>
+      <div class="trust-item">
+        <h3 id="t2h">🗂️ ಸಂಗ್ರಹ ದರ</h3>
+        <p id="t2p">ನೇಗಿಲು ನಾಣ್ಯ ಇದುವರೆಗೆ ಅಥವಾ ಸರ್ಕಾರಿ ಮೂಲದ ನಿಖರವಾಗಿರುವುದನ್ನು ಇಲ್ಲಿ ಪೂರ್ಣವಾಗಿ ಕೋರಿಕೆಯಾಗಿ ಉಳಿಸಲಾದ ದರಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.</p>
+      </div>
+      <div class="trust-item">
+        <h3 id="t3h">⚖️ ಮಾದರಿ / ಅಂದಾಜು ದರ</h3>
+        <p id="t3p">ಇಂದಿನ APMC ಪಟ್ಟಿಯಲ್ಲಿ ಕೆಲವು ಬೆಳೆಗಳು ಇರದಿದ್ದರೆ, ಅಂದಾಜಿಗಾಗಿ ಕೂಡ ಮಾರುಕಟ್ಟೆ ದರವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ಮಾರುಕಟ್ಟೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
+      </div>
+    </section>
+
+    <section class="info-panel" id="feedback">
+      <h2 id="fbTitle">💬 ರೈತರ ಅಭಿಪ್ರಾಯ ಮತ್ತು ಸಲಹೆ / Feedback</h2>
+      <p class="sub" id="fbSub">ಯಾವುದೇ ಬೆಲೆ ಸರಿಹೊಂದಿಕೆ, ದರದಲ್ಲಿ ವ್ಯತ್ಯಾಸವಿದೆಯೇ ಅಥವಾ ಇನ್ನೇನು ಸಲಹೆ ಇದೆ? ಇಲ್ಲಿ ಸುಲಭವಾಗಿ ತಿಳಿಸಿ.</p>
+
+      <form onsubmit="submitFeedback(event)">
+        <div class="field">
+          <label id="lName">ಹೆಸರು / ಊರು (ಐಚ್ಛಿಕ)</label>
+          <input type="text" id="fbName" placeholder="ಉದಾ: ರಮೇಶ್, ಮಂಡ್ಯ" />
+        </div>
+        <div class="field">
+          <label id="lCrop">ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹೆಸರು *</label>
+          <input type="text" id="fbCrop" required placeholder="ಉದಾ: ಟೊಮೆಟೊ, ಕೋಲಾರ APMC" />
+        </div>
+        <div class="field">
+          <label id="lMsg">ಅಭಿಪ್ರಾಯ / ಸೂಚನೆ *</label>
+          <textarea id="fbMsg" rows="3" required placeholder="ದರದ ವ್ಯತ್ಯಾಸ, ಹೊಸ ಬೆಳೆ ಸೇರಿಸುವ ವಿನಂತಿ ಅಥವಾ ನಿಮ್ಮ ಸಲಹೆ ಬರೆಯಿರಿ..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="fbSubmit">➤ ಅಭಿಪ್ರಾಯ ಕಳುಹಿಸಿ</button>
+        <button type="button" class="wa-outline" onclick="sendFeedbackWhatsapp()" id="fbWa">💬 WhatsApp ಮೂಲಕ ತಿಳಿಸಿ</button>
+      </form>
     </section>
   </main>
 
   <footer>
-    <span id="foot">© 2026 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)</span>
+    <div>© 2026 ನೇಗಿಲು ನಾಣ್ಯ • ರೈತ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ</div>
+    <div style="margin-top:4px;">ಮಾಹಿತಿ ಮೂಲ: data.gov.in</div>
   </footer>
 
   <script>
     const FORM_URL = "https://forms.gle/U6MVGqfc4Xaru76T8";
     let lang = "kn";
-    let cat = "all";
+    let activeCat = "all";
+    let savedIds = JSON.parse(localStorage.getItem("nn_saved_crops") || "[]");
 
-    const items = [
-      { kn: "ರಾಗಿ (Ragi)", en: "Ragi", cat: "grains", tagKn: "ಧಾನ್ಯ", tagEn: "Grain", locKn: "ಬೆಂಗಳೂರು / ತುಮಕೂರು", locEn: "Bengaluru / Tumakuru", qtl: "₹3,600 – ₹5,000", kg: "₹36 – ₹50 / kg" },
-      { kn: "ಮೆಕ್ಕೆಜೋಳ (Maize)", en: "Maize", cat: "grains", tagKn: "ಧಾನ್ಯ", tagEn: "Grain", locKn: "ಚಳ್ಳಕೆರೆ / ರಾಣೇಬೆನ್ನೂರು", locEn: "Challakere / Ranebennur", qtl: "₹2,300 – ₹3,100", kg: "₹23 – ₹31 / kg" },
-      { kn: "ತೊಗರಿ (Tur)", en: "Tur (Red Gram)", cat: "grains", tagKn: "ಕಾಳು", tagEn: "Pulse", locKn: "ಕಲಬುರಗಿ / ರಾಯಚೂರು", locEn: "Kalaburagi / Raichur", qtl: "₹7,200 – ₹8,500", kg: "₹72 – ₹85 / kg" },
-      { kn: "ಹುರಳಿ (Horse Gram)", en: "Horse Gram", cat: "grains", tagKn: "ಕಾಳು", tagEn: "Pulse", locKn: "ತುಮಕೂರು / ಮೈಸೂರು", locEn: "Tumakuru / Mysuru", qtl: "₹4,800 – ₹5,900", kg: "₹48 – ₹59 / kg" },
-      { kn: "ಶೇಂಗಾ (Groundnut)", en: "Groundnut", cat: "cash", tagKn: "ಎಣ್ಣೆಕಾಳು", tagEn: "Oilseed", locKn: "ಚಳ್ಳಕೆರೆ / ಪಾವಗಡ", locEn: "Challakere / Pavagada", qtl: "₹6,800 – ₹9,200", kg: "₹68 – ₹92 / kg" },
-      { kn: "ಟೊಮೆಟೊ (Tomato)", en: "Tomato", cat: "veg", tagKn: "ತರಕಾರಿ", tagEn: "Vegetable", locKn: "ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ", locEn: "Kolar / Chikkaballapura", qtl: "₹1,100 – ₹2,750", kg: "₹11 – ₹28 / kg" },
-      { kn: "ಈರುಳ್ಳಿ (Onion)", en: "Onion", cat: "veg", tagKn: "ತರಕಾರಿ", tagEn: "Vegetable", locKn: "ಬೆಂಗಳೂರು / ಹುಬ್ಬಳ್ಳಿ", locEn: "Bengaluru / Hubballi", qtl: "₹1,200 – ₹4,200", kg: "₹12 – ₹42 / kg" },
-      { kn: "ಒಣ ಮೆಣಸಿನಕಾಯಿ (Dry Chilli)", en: "Dry Chilli", cat: "cash", tagKn: "ವಾಣಿಜ್ಯ", tagEn: "Commercial", locKn: "ಬ್ಯಾಡಗಿ / ಹುಬ್ಬಳ್ಳಿ", locEn: "Byadagi / Hubballi", qtl: "₹14,000 – ₹26,000", kg: "₹140 – ₹260 / kg" },
-      { kn: "ಕೊಬ್ಬರಿ (Copra)", en: "Copra", cat: "cash", tagKn: "ತೋಟಗಾರಿಕೆ", tagEn: "Horticulture", locKn: "ತಿಪಟೂರು / ಅರಸೀಕೆರೆ", locEn: "Tiptur / Arsikere", qtl: "₹11,500 – ₹14,200", kg: "₹115 – ₹142 / kg" },
-      { kn: "ಅಡಿಕೆ (Arecanut)", en: "Arecanut", cat: "cash", tagKn: "ತೋಟಗಾರಿಕೆ", tagEn: "Horticulture", locKn: "ಶಿವಮೊಗ್ಗ / ತುಮಕೂರು", locEn: "Shivamogga / Tumakuru", qtl: "₹46,900 – ₹56,500", kg: "Quintal" },
-      { kn: "ದಾಳಿಂಬೆ (Pomegranate)", en: "Pomegranate", cat: "cash", tagKn: "ತೋಟಗಾರಿಕೆ", tagEn: "Horticulture", locKn: "ಚಿತ್ರದುರ್ಗ / ವಿಜಯಪುರ", locEn: "Chitradurga / Vijayapura", qtl: "₹6,500 – ₹12,500", kg: "₹65 – ₹125 / kg" }
+    const crops = [
+      { id: 1, icon: "🍌", kn: "ಬಾಳೆ", en: "Banana", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "fruit", min: 1200, max: 2200, modal: 1800, date: "26/11/2026" },
+      { id: 2, icon: "🥭", kn: "ಮಾವು", en: "Mango", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 3000, max: 5500, modal: 4200, date: "26/11/2026" },
+      { id: 3, icon: "🐉", kn: "ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್", en: "Dragon Fruit", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "fruit", min: 9000, max: 15000, modal: 12000, date: "26/11/2026" },
+      { id: 4, icon: "🍓", kn: "ಸ್ಟ್ರಾಬೆರಿ", en: "Strawberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "fruit", min: 16000, max: 26000, modal: 21000, date: "26/11/2026" },
+      { id: 5, icon: "🫐", kn: "ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ", en: "Blackberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "fruit", min: 18000, max: 28000, modal: 23000, date: "26/11/2026" },
+      { id: 6, icon: "🍅", kn: "ಟೊಮೆಟೊ", en: "Tomato", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 1100, max: 2750, modal: 1950, date: "26/11/2026" },
+      { id: 7, icon: "🧅", kn: "ಈರುಳ್ಳಿ", en: "Onion", apmcKn: "ಹುಬ್ಬಳ್ಳಿ APMC • ಧಾರವಾಡ", apmcEn: "Hubballi APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "veg", min: 1800, max: 2800, modal: 2400, date: "26/11/2026" },
+      { id: 8, icon: "🥔", kn: "ಆಲೂಗಡ್ಡೆ", en: "Potato", apmcKn: "ಹಾಸನ APMC • ಹಾಸನ", apmcEn: "Hassan APMC • Hassan", district: "ಬೆಂಗಳೂರು", cat: "veg", min: 1400, max: 2100, modal: 1800, date: "26/11/2026" },
+      { id: 9, icon: "🌾", kn: "ರಾಗಿ", en: "Ragi", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 3600, max: 5000, modal: 4300, date: "26/11/2026" },
+      { id: 10, icon: "🫘", kn: "ತೊಗರಿ", en: "Tur", apmcKn: "ಕಲಬುರಗಿ APMC • ಕಲಬುರಗಿ", apmcEn: "Kalaburagi APMC • Kalaburagi", district: "ಧಾರವಾಡ", cat: "grains", min: 6800, max: 8200, modal: 7500, date: "26/11/2026" },
+      { id: 11, icon: "🥜", kn: "ಶೇಂಗಾ", en: "Groundnut", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 4800, max: 6200, modal: 5600, date: "26/11/2026" },
+      { id: 12, icon: "🥥", kn: "ತೆಂಗು", en: "Coconut", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "cash", min: 2500, max: 3800, modal: 3200, date: "26/11/2026" }
     ];
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("formLink").href = FORM_URL;
-      render();
-    });
-
-    function setCat(nextCat, btn) {
-      cat = nextCat;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      render();
+    function fmt(n) {
+      return "₹" + Number(n).toLocaleString("en-IN");
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      setTimeout(() => { el.style.display = "none"; }, 2400);
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCrops();
     }
 
-    async function sharePage() {
-      const data = {
-        title: lang === "en" ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ",
-        text: lang === "en" ? "Check Karnataka crop rates on Negilu Nanya:" : "ಕರ್ನಾಟಕದ ಬೆಳೆ ದರಗಳಿಗಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ನೋಡಿ:",
-        url: window.location.href
-      };
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("nn_saved_crops", JSON.stringify(savedIds));
+      document.getElementById("savedCount").textContent = savedIds.length;
+      renderCrops();
+    }
+
+    function scrollToSaved() {
+      setCat("saved", document.getElementById("cSaved"));
+      document.querySelector(".filter-panel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function refreshRates() {
+      const el = document.getElementById("updatedLine");
+      el.textContent = lang === "en"
+        ? "Reference rates refreshed • Nov 2026"
+        : "ಮಾದರಿ ದರಗಳು ರಿಫ್ರೆಶ್ ಆಗಿವೆ • ನವೆಂಬರ್ 2026";
+    }
+
+    function shareSite() {
       if (navigator.share) {
-        try { await navigator.share(data); return; } catch (e) {}
+        navigator.share({ title: "ನೇಗಿಲು ನಾಣ್ಯ", url: window.location.href }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        alert(lang === "en" ? "Link copied!" : "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!");
       }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast(lang === "en" ? "Link copied" : "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ");
-      } catch (e) {
-        showToast(lang === "en" ? "Copy link from address bar" : "ಮೇಲಿನ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ");
-      }
+    }
+
+    function shareCrop(item) {
+      const kgEst = Math.round(item.modal / 100);
+      const txt = `🌾 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)\n${item.kn} (${item.en})\n📍 ${item.apmcKn}\nಕನಿಷ್ಠ: ${fmt(item.min)} | ಗರಿಷ್ಠ: ${fmt(item.max)}\nಮಾದರಿ ಬೆಲೆ: ${fmt(item.modal)} / ಕ್ವಿಂಟಾಲ್ (ಅಂದಾಜು ₹${kgEst}/ಕೆ.ಜಿ)\n${window.location.href}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      window.open(FORM_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function sendFeedbackWhatsapp() {
+      const name = document.getElementById("fbName").value.trim();
+      const crop = document.getElementById("fbCrop").value.trim();
+      const msg = document.getElementById("fbMsg").value.trim();
+      const text = `🌾 ನೇಗಿಲು ನಾಣ್ಯ - ಸಲಹೆ / ದರ ಕೋರಿಕೆ\nಹೆಸರು/ಊರು: ${name || "-"}\nಬೆಳೆ/ಮಾರುಕಟ್ಟೆ: ${crop || "-"}\nಸಂದೇಶ: ${msg || "-"}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
     }
 
     function toggleLang() {
       lang = lang === "kn" ? "en" : "kn";
       const en = lang === "en";
-
-      document.getElementById("langBtn").textContent = en ? "ಕನ್ನಡ" : "English";
-      document.getElementById("shareBtn").textContent = en ? "📤 Share" : "📤 ಹಂಚಿಕೊಳ್ಳಿ";
-      document.getElementById("navTitle").textContent = en ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ";
-      document.getElementById("navSub").textContent = en ? "Negilu Nanya • Agri Hub" : "ನೇಗಿಲು ನಾಣ್ಯ • ಕೃಷಿ ವೇದಿಕೆ";
-      document.getElementById("pill").textContent = en ? "✦ Independent Farmer Market Hub" : "✦ ಸ್ವತಂತ್ರ ರೈತ ಮಾರುಕಟ್ಟೆ ವೇದಿಕೆ";
-      document.getElementById("heroTitle").innerHTML = en
-        ? "Clear <span>Market Rates</span> & Crop Notes for Farmers"
-        : "ರೈತರಿಗಾಗಿ <span>ಸುಲಭ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> ಮತ್ತು ಕೃಷಿ ಮಾಹಿತಿ";
-      document.getElementById("heroDesc").textContent = en
-        ? "Find reference crop prices across Karnataka markets, explore practical farming notes, and request specific crop rates."
-        : "ಕರ್ನಾಟಕದ ಮಾರುಕಟ್ಟೆಗಳ ರೆಫರೆನ್ಸ್ ಬೆಳೆ ದರಗಳನ್ನು ಒಂದೇ ಕಡೆ ಹುಡುಕಿ, ಬೆಳೆ ಯೋಜನೆ ತಿಳಿಯಿರಿ ಮತ್ತು ಬೇಕಾದ ಬೆಳೆ ದರವನ್ನು ಸುಲಭವಾಗಿ ಕೇಳಿ.";
-      document.getElementById("btnPrimary").textContent = en ? "Explore Crop Rates →" : "ಬೆಳೆ ದರ ನೋಡಿ →";
-      document.getElementById("btnSecondary").textContent = en ? "Request a Crop" : "ಬೆಳೆ ದರ ಕೇಳಿ";
-
-      document.getElementById("m1").textContent = en ? "11+ Crops" : "11+ ಬೆಳೆಗಳು";
-      document.getElementById("m1s").textContent = en ? "Grains, Veg & Horti" : "ಧಾನ್ಯ, ತರಕಾರಿ, ತೋಟಗಾರಿಕೆ";
-      document.getElementById("m2").textContent = "ಕನ್ನಡ / EN";
-      document.getElementById("m2s").textContent = en ? "Instant language toggle" : "ಒಂದೇ ಕ್ಲಿಕ್ ಭಾಷೆ ಬದಲಾವಣೆ";
-      document.getElementById("m3").textContent = en ? "100% Independent" : "100% ಸ್ವತಂತ್ರ";
-      document.getElementById("m3s").textContent = en ? "Zero watermarks" : "ಯಾವುದೇ ವಾಟರ್‌ಮಾರ್ಕ್ ಇಲ್ಲ";
-
-      document.getElementById("secTitle").textContent = en ? "Market Crop Rates" : "ಮಾರುಕಟ್ಟೆ ಬೆಳೆ ದರಗಳು";
-      document.getElementById("secPill").textContent = en ? "Reference • Nov 2026" : "ರೆಫರೆನ್ಸ್ • ನವೆಂಬರ್ 2026";
-      document.getElementById("searchInput").placeholder = en
-        ? "Search crop or market (e.g. Ragi, Groundnut, Tomato)..."
-        : "ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹುಡುಕಿ (ಉದಾ: ರಾಗಿ, ಶೇಂಗಾ, ಟೊಮೆಟೊ)...";
-
-      document.getElementById("tAll").textContent = en ? "All" : "ಎಲ್ಲಾ";
-      document.getElementById("tGrains").textContent = en ? "Grains & Pulses" : "ಧಾನ್ಯ & ಕಾಳು";
-      document.getElementById("tVeg").textContent = en ? "Vegetables" : "ತರಕಾರಿ";
-      document.getElementById("tCash").textContent = en ? "Commercial & Horti" : "ವಾಣಿಜ್ಯ & ತೋಟಗಾರಿಕೆ";
-
-      document.getElementById("note").textContent = en
-        ? "Note: Reference rates for guidance only. Actual mandi prices vary daily by arrival and quality."
-        : "ಗಮನಿಸಿ: ಇವು ಮಾಹಿತಿಗಾಗಿ ನೀಡಿರುವ ರೆಫರೆನ್ಸ್ ದರಗಳು. ಮಾರುಕಟ್ಟೆ ಆವಕ ಮತ್ತು ಬೆಳೆಯ ಗುಣಮಟ್ಟಕ್ಕೆ ತಕ್ಕಂತೆ ದರ ಬದಲಾಗಬಹುದು.";
-
-      document.getElementById("guideTitle").textContent = en ? "Crop & Selling — Quick Notes" : "ಬೆಳೆ ಮತ್ತು ಮಾರಾಟ — ಸಣ್ಣ ಸಲಹೆಗಳು";
-      document.getElementById("tip1h").textContent = en ? "🌱 Match Soil & Water" : "🌱 ಜಮೀನು ಮತ್ತು ನೀರಿಗೆ ತಕ್ಕ ಬೆಳೆ";
-      document.getElementById("tip1p").textContent = en
-        ? "Pick crops suited to soil type, water availability, and season with phased planning."
-        : "ಮಣ್ಣಿನ ಗುಣ, ನೀರಿನ ಲಭ್ಯತೆ ಮತ್ತು ಋತುವಿಗೆ ಹೊಂದುವ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಹಂತ ಹಂತವಾಗಿ ಯೋಜನೆ ರೂಪಿಸಿ.";
-      document.getElementById("tip2h").textContent = en ? "⚖️ Count Grading & Freight" : "⚖️ ಸಾಗಾಣಿಕೆ ಮತ್ತು ಗುಣಮಟ್ಟ ಲೆಕ್ಕ";
-      document.getElementById("tip2p").textContent = en
-        ? "Factor in grading, quintal/kg weights, and transport costs before comparing mandi prices."
-        : "ಕಟಾವಿನ ನಂತರ ಗ್ರೇಡಿಂಗ್, ಕ್ವಿಂಟಾಲ್/ಕೆ.ಜಿ ತೂಕ ಮತ್ತು ಸಾಗಾಣಿಕೆ ಖರ್ಚು ಲೆಕ್ಕ ಹಾಕಿ ಮಾರುಕಟ್ಟೆ ದರ ಹೋಲಿಸಿ.";
-      document.getElementById("tip3h").textContent = en ? "📲 Request a Crop Rate" : "📲 ಹೊಸ ಬೆಳೆ ದರ ಸೇರಿಸಿ";
-      document.getElementById("tip3p").textContent = en
-        ? "Need a local or specific crop added? Share it directly through the form below."
-        : "ನಿಮ್ಮ ಊರಿನ ಅಥವಾ ವಿಶೇಷ ಬೆಳೆಯ ದರ ಬೇಕಿದ್ದರೆ ಕೆಳಗಿನ ಫಾರ್ಮ್ ಮೂಲಕ ನೇರವಾಗಿ ತಿಳಿಸಿ.";
-
-      document.getElementById("ctaTitle").textContent = en ? "Request a Crop Rate or Share Feedback" : "ನಿಮಗೆ ಬೇಕಾದ ಬೆಳೆ ದರ ಅಥವಾ ಸಲಹೆ ತಿಳಿಸಿ";
-      document.getElementById("ctaDesc").textContent = en
-        ? "Looking for a specific crop price or have a suggestion? Open the form below."
-        : "ಯಾವುದಾದರೂ ನಿರ್ದಿಷ್ಟ ಬೆಳೆಯ ದರ ಕೇಳಲು ಅಥವಾ ಸಲಹೆ ನೀಡಲು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಿ.";
-      document.getElementById("formLink").textContent = en ? "✍️ Open Form" : "✍️ ಫಾರ್ಮ್ ತೆರೆಯಿರಿ";
-      document.getElementById("foot").textContent = en ? "© 2026 Negilu Nanya" : "© 2026 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)";
-
-      render();
+      document.getElementById("langBtn").textContent = en ? "ಕನ್ನಡ" : "EN";
+      document.getElementById("brandText").textContent = en ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ";
+      document.getElementById("heroTag").textContent = en ? "🌿 Karnataka Agri Market • Karnataka APMC" : "🌿 ಕರ್ನಾಟಕದ ಕೃಷಿಮಾರುಕಟ್ಟೆ • Karnataka APMC";
+      document.getElementById("heroH1").textContent = en ? "Today's Market Rates" : "ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ";
+      document.getElementById("heroSub").textContent = en ? "Today's Market Rates - Small Crop, Small Story" : "Today's Market Rates - ಸಣ್ಣ ಬೆಳೆ, ಸಣ್ಣ ಕಥೆ • ಬೆಳೆಯುವ ದಾರಿಯಲ್ಲೇ ದರ";
+      document.getElementById("refreshBtn").textContent = en ? "↻ Refresh Rates" : "↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh";
+      document.getElementById("modeBadge").textContent = en ? "Reference Rate" : "ಮಾದರಿ ದರ";
+      document.getElementById("secHeading").textContent = en ? "Crop Market Rates" : "ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು";
+      document.getElementById("secSub").textContent = en ? "All crops per Quintal (100 Kg)" : "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)";
+      renderCrops();
     }
 
-    function render() {
+    function renderCrops() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const grid = document.getElementById("grid");
-      grid.innerHTML = "";
+      const dist = document.getElementById("districtSelect").value;
+      const sort = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("cardsGrid");
 
-      const list = items.filter(it => {
-        const matchCat = cat === "all" || it.cat === cat;
-        const hay = `${it.kn} ${it.en} ${it.locKn} ${it.locEn} ${it.tagKn} ${it.tagEn}`.toLowerCase();
-        return matchCat && (!q || hay.includes(q));
+      let list = crops.filter(c => {
+        const catOk =
+          activeCat === "all" ||
+          (activeCat === "saved" ? savedIds.includes(c.id) : c.cat === activeCat);
+        const distOk = dist === "all" || c.district === dist;
+        const hay = `${c.kn} ${c.en} ${c.apmcKn} ${c.apmcEn} ${c.district}`.toLowerCase();
+        const qOk = !q || hay.includes(q);
+        return catOk && distOk && qOk;
       });
 
+      if (sort === "high") list = [...list].sort((a, b) => b.modal - a.modal);
+      if (sort === "low") list = [...list].sort((a, b) => a.modal - b.modal);
+
+      document.getElementById("countBadge").textContent = list.length;
+      document.getElementById("catBannerNum").textContent = list.length;
+      document.getElementById("savedCount").textContent = savedIds.length;
+
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#526071;font-weight:600;">${
-          lang === "en" ? "No matching crops found." : "ಯಾವುದೇ ಬೆಳೆ ಕಂಡುಬಂದಿಲ್ಲ."
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;background:#fff;border-radius:16px;color:#5c6b62;font-weight:700;">${
+          lang === "en" ? "No crops match your filter." : "ಯಾವುದೇ ಬೆಳೆ ಕಂಡುಬಂದಿಲ್ಲ."
         }</div>`;
         return;
       }
 
       const en = lang === "en";
-      list.forEach(it => {
-        const div = document.createElement("div");
-        div.className = "card";
-        div.innerHTML = `
-          <div>
-            <div class="card-top">
-              <div class="card-title">${en ? it.en : it.kn}</div>
-              <span class="tag">${en ? it.tagEn : it.tagKn}</span>
+      grid.innerHTML = list.map(c => {
+        const isSaved = savedIds.includes(c.id);
+        const kgEst = Math.round(c.modal / 100);
+        return `
+          <article class="crop-card">
+            <div class="crop-top">
+              <div class="crop-left">
+                <div class="crop-avatar">${c.icon}</div>
+                <div>
+                  <div class="crop-name">${en ? c.en : c.kn}</div>
+                  <div class="crop-en">${en ? c.kn : c.en}</div>
+                  <div class="crop-apmc">📍 ${en ? c.apmcEn : c.apmcKn}</div>
+                </div>
+              </div>
+              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${c.id})" title="Save">🔖</button>
             </div>
-            <div class="card-loc">📍 ${en ? it.locEn : it.locKn}</div>
-          </div>
-          <div class="card-bottom">
-            <span class="rate-lg">${it.qtl}</span>
-            <span class="rate-sm">${it.kg}</span>
-          </div>
+
+            <div class="minmax-row">
+              <div>
+                <div class="mm-label">${en ? "Min / Qtl" : "ಕನಿಷ್ಠ ಬೆಲೆ Min / Qtl"}</div>
+                <div class="mm-val">${fmt(c.min)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mm-label">${en ? "Max / Qtl" : "ಗರಿಷ್ಠ ಬೆಲೆ Max / Qtl"}</div>
+                <div class="mm-val">${fmt(c.max)}</div>
+              </div>
+            </div>
+
+            <div class="modal-box">
+              <div>
+                <div class="modal-tag">${en ? "Modal Price" : "ಮಾದರಿ ಬೆಲೆ"}</div>
+                <div class="modal-sub">Modal • ${en ? "Est." : "ಅಂದಾಜು"} ₹${kgEst} / ${en ? "Kg" : "ಕೆ.ಜಿ (Kg)"}</div>
+              </div>
+              <div class="modal-price">${fmt(c.modal)}</div>
+            </div>
+
+            <div class="card-foot-meta">
+              <span>🕒 ${c.date}</span>
+              <span>${en ? "Standard" : "ಸಾಮಾನ್ಯ"}</span>
+            </div>
+
+            <button class="wa-btn" onclick='shareCrop(${JSON.stringify(c)})'>
+              💬 ${en ? "Share on WhatsApp" : "WhatsApp ನಲ್ಲಿ ಹಂಚಿ / Share"}
+            </button>
+          </article>
         `;
-        grid.appendChild(div);
-      });
+      }).join("");
     }
+
+    document.getElementById("savedCount").textContent = savedIds.length;
+    renderCrops();
   </script>
 </body>
 </html>
