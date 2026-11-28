@@ -7,16 +7,26 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,Arial,sans-serif;background:#f4f6f4;color:#111b15;line-height:1.5}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e2e8e4;padding:10px 14px}
-.in{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.brand{background:#dcfce7;color:#14532d;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.92rem}
-.btn{padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;font-size:.82rem;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e2e8e4;padding:10px 14px}
+.in{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{background:#dcfce7;color:#14532d;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.95rem}
+.btn{padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#111827;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-block}
 .btn-g{background:#16a34a;color:#fff;border:none}
-.wrap{max-width:1000px;margin:0 auto;padding:12px 12px 48px}
-.hero{border-radius:20px;padding:24px 18px;color:#fff;background:linear-gradient(125deg,rgba(10,44,24,.88),rgba(20,83,45,.80)),url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=75") center/cover no-repeat,#14532d;box-shadow:0 8px 20px rgba(20,83,45,.18)}
+.wrap{max-width:1040px;margin:0 auto;padding:12px 12px 52px}
+
+/* Mixed crops background photo */
+.hero{
+  border-radius:20px;padding:24px 18px;color:#fff;
+  background:
+    linear-gradient(125deg,rgba(10,44,24,.88),rgba(20,83,45,.80)),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=75") center/cover no-repeat,
+    #14532d;
+  box-shadow:0 8px 20px rgba(20,83,45,.18)
+}
 .hero h1{font-size:1.85rem;font-weight:800;margin:6px 0}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pills span{background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+
 .box{background:#fff;border:1px solid #e2e8e4;border-radius:14px;padding:12px;margin:12px 0}
 .amber{background:#fefce8;border-color:#fde68a}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -24,23 +34,33 @@ input,select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{padding:6px 11px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
 .chip.on{background:#15803d;color:#fff;border-color:#15803d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
-.card{background:#fff;border:1px solid #e2e8e4;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+
+.sec-head{font-size:1.08rem;font-weight:800;margin:16px 0 8px;padding:8px 12px;background:#fff;border-left:4px solid #15803d;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e2e8e4;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px}
 .top{display:flex;gap:10px;align-items:center}
-.ico{width:48px;height:48px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;display:grid;place-items:center;font-size:1.6rem;flex-shrink:0}
-.mm{display:flex;justify-content:space-between;border-top:1px solid #f1f5f9;padding-top:7px;font-size:.8rem}
+.ico{width:46px;height:46px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;display:grid;place-items:center;font-size:1.55rem;flex-shrink:0}
+.mm{display:flex;justify-content:space-between;border-top:1px solid #f1f5f9;padding-top:7px;font-size:.78rem}
 .mod{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
-.mod strong{font-size:1.3rem;color:#15803d}
+.mod strong{font-size:1.25rem;color:#15803d}
 .fld{margin-bottom:9px}.fld label{display:block;font-size:.8rem;font-weight:700;margin-bottom:3px}
 footer{text-align:center;font-size:.76rem;color:#526158;padding:14px}
 @media(max-width:540px){.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="brand">🌾 ನೇಗಿಲು ನಾಣ್ಯ</div><div style="display:flex;gap:6px"><button type="button" class="btn" id="bSaved">🔖 ಉಳಿಸಿದವು (<span id="sNum">0</span>)</button><button type="button" class="btn" id="bShare">🔗 ಹಂಚಿ</button></div></div></header>
+<header>
+  <div class="in">
+    <div class="brand">🌾 ನೇಗಿಲು ನಾಣ್ಯ</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="#fbBox" class="btn">💬 ಸಲಹೆ / ಫೀಡ್‌ಬ್ಯಾಕ್</a>
+      <button type="button" class="btn" id="copyBtn">🔗 ಲಿಂಕ್ ಹಂಚಿ</button>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
-<section class="hero">
-<div style="font-size:.78rem;font-weight:700;opacity:.95">🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ವೈವಿಧ್ಯಮಯ ಬೆಳೆಗಳು</div>
-<h1>ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
-<p style="font-size:.9rem;opacity:.95">ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ದರ ಪಟ್ಟಿ</p>
-<div class="pills"><span>🌾 ಧಾನ್ಯ & ಕಾಳು</span><span>🥬 ತರಕಾರಿಗಳು</span><span>🍌 ಹಣ್ಣುಗಳು</span><span>🌿 ವಾಣಿಜ�
+  <section class="hero">
+    <div style="font-size:.78rem;font-weight:700;opacity:.95">🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ವೈವಿಧ್ಯಮಯ ಬೆಳೆಗಳು</div>
+    <h1>ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
+    <p style="font-size:.9rem;opacity:.95">ಧಾನ್ಯ, ಕಾಳು, ತರ
