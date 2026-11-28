@@ -107,24 +107,24 @@
 
     .hero {
       background:
-        linear-gradient(125deg, rgba(10, 44, 24, 0.90) 0%, rgba(20, 83, 45, 0.82) 55%, rgba(22, 101, 52, 0.76) 100%),
-        url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat,
+        linear-gradient(125deg, rgba(8, 36, 19, 0.88) 0%, rgba(16, 74, 38, 0.76) 52%, rgba(20, 83, 45, 0.66) 100%),
+        url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat,
         linear-gradient(135deg, #0f3d22, #15803d);
       color: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 28px 22px;
+      padding: 32px 24px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 61, 34, 0.22);
+      box-shadow: 0 14px 30px rgba(15, 61, 34, 0.25);
     }
 
     .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       color: #ecfdf5;
       font-size: 0.78rem;
       font-weight: 700;
@@ -134,27 +134,28 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4.6vw, 2.5rem);
+      font-size: clamp(1.9rem, 4.8vw, 2.6rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
       margin-bottom: 8px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
     }
 
     .hero-sub {
-      font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.95);
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.96);
       margin-bottom: 16px;
-      max-width: 640px;
+      max-width: 650px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
 
     .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .hero-stat {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 7px 14px;
       border-radius: var(--radius-pill);
       font-size: 0.84rem;
@@ -173,6 +174,8 @@
       margin: 14px 2px 10px;
     }
 
+    .status-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -186,7 +189,27 @@
       border-radius: var(--radius-pill);
     }
 
+    .status-pill.live {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--forest);
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .status-pill.live .dot { background: #16a34a; }
 
     .refresh-btn {
       background: var(--green-bright);
@@ -206,7 +229,19 @@
 
     .refresh-btn:hover { background: var(--green); }
 
-    .updated-line { font-size: 0.78rem; color: var(--muted); margin: 0 2px 12px; }
+    .updated-line {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin: 0 2px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gov-link { color: var(--green); font-weight: 700; text-decoration: none; }
+    .gov-link:hover { text-decoration: underline; }
 
     .notice-card {
       background: var(--amber-soft);
@@ -334,11 +369,39 @@
       font-size: 0.8rem;
     }
 
+    .order-group { margin-bottom: 24px; }
+
+    .order-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--green);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .order-group-title { font-size: 1rem; font-weight: 800; color: var(--forest); }
+
+    .order-group-count {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 14px;
-      margin-bottom: 24px;
     }
 
     .crop-card {
@@ -367,7 +430,7 @@
       flex-shrink: 0;
     }
 
-    .crop-name { font-size: 1.06rem; font-weight: 800; line-height: 1.25; }
+    .crop-name { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
     .crop-en { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
     .crop-apmc { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
 
@@ -413,9 +476,16 @@
       gap: 10px;
     }
 
+    .modal-box.est {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
     .modal-tag { font-size: 0.82rem; font-weight: 800; color: var(--forest); }
+    .modal-box.est .modal-tag { color: var(--amber-ink); }
     .modal-sub { font-size: 0.72rem; color: var(--muted); }
     .modal-price { font-size: 1.42rem; font-weight: 800; color: var(--green); white-space: nowrap; }
+    .modal-box.est .modal-price { color: #b45309; }
 
     .card-foot-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
 
@@ -512,30 +582,37 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="hero-tag" id="heroTag">🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • Karnataka APMC</div>
+      <div class="hero-tag" id="heroTag">🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ಸರ್ಕಾರಿ APMC & ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ದರ</div>
       <h1 id="heroH1">ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
-      <p class="hero-sub" id="heroSub">Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ದರ ಪಟ್ಟಿ</p>
+      <p class="hero-sub" id="heroSub">Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ</p>
       <div class="hero-stats">
-        <span class="hero-stat" id="statCrops">🌾 50 ಬೆಳೆಗಳು</span>
+        <span class="hero-stat" id="statCrops">🌾 80+ ಬೆಳೆಗಳು</span>
         <span class="hero-stat" id="statMarkets">📍 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು</span>
       </div>
     </section>
 
     <div class="meta-bar">
-      <span class="status-pill"><span class="dot"></span> <span id="modeBadge">ಮಾದರಿ ದರ</span></span>
-      <button class="refresh-btn" onclick="refreshRates()" id="refreshBtn">↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh</button>
+      <div class="status-group">
+        <span class="status-pill" id="modePill"><span class="dot"></span> <span id="modeBadge">ಸರ್ಕಾರಿ ಡೇಟಾ ಸಿಂಕ್ + ಅಂದಾಜು ದರ</span></span>
+        <span class="date-pill" id="liveDatePill">📅 ದಿನಾಂಕ: 28/11/2026</span>
+      </div>
+      <button class="refresh-btn" onclick="syncDailyRates(true)" id="refreshBtn">↻ ದೈನಂದಿನ ದರ ಪರಿಶೀಲಿಸಿ / Refresh</button>
     </div>
-    <div class="updated-line" id="updatedLine">ಮಾದರಿ ಮಾಹಿತಿ • ನವೆಂಬರ್ 2026</div>
+
+    <div class="updated-line">
+      <span id="updatedLine">ದೈನಂದಿನ ದರ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ • ಯಾವುದೇ ಬೆಳೆಗೆ ನೇರ ಸರ್ಕಾರಿ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಅಂದಾಜು ದರ ತೋರಿಸಲಾಗುತ್ತದೆ</span>
+      <a class="gov-link" href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer">🏛️ ಸರ್ಕಾರಿ ದತ್ತಾಂಶ ಮೂಲ (data.gov.in) ↗</a>
+    </div>
 
     <div class="notice-card">
       <div class="notice-head">
         <span>ℹ️</span>
         <div>
-          <div class="notice-title" id="noticeTitle">ಬೆಳೆ ಚಿತ್ರ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ದರ ಮಾಹಿತಿ</div>
+          <div class="notice-title" id="noticeTitle">ದೈನಂದಿನ ಸರ್ಕಾರಿ ಡೇಟಾ ಮತ್ತು ಅಂದಾಜು ಬೆಲೆ ಮಾಹಿತಿ</div>
           <p class="notice-text" id="noticeText">
-            ಓದಲು ಕಷ್ಟವಾಗುವ ರೈತರಿಗೂ ಚಿತ್ರ ನೋಡಿ ಬೆಳೆ ಸುಲಭವಾಗಿ ಗುರುತಿಸಲು ಪ್ರತಿ ಕಾರ್ಡ್‌ನಲ್ಲೂ ಸ್ಪಷ್ಟ ಚಿತ್ರ/ಐಕಾನ್ ನೀಡಲಾಗಿದೆ. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
+            ಪ್ರತಿದಿನ ಸರ್ಕಾರಿ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ (rates.json / data.gov.in APMC) ಲಭ್ಯವಿದ್ದ ಬೆಳೆಗಳಿಗೆ ನೇರ ದರವನ್ನು ಹಾಗೂ ಯಾವುದೇ ಬೆಳೆಗೆ ಡೇಟಾ ಸಿಗದಿದ್ದರೆ ರೈತರಿಗೆ ಅನುಕೂಲವಾಗುವಂತೆ ಅಂದಾಜು/ಮಾದರಿ ದರವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
           </p>
-          <button class="retry-btn" onclick="refreshRates()" id="retryBtn">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+          <button class="retry-btn" onclick="syncDailyRates(true)" id="retryBtn">↻ ಮತ್ತೆ ಸಿಂಕ್ ಮಾಡಿ</button>
         </div>
       </div>
     </div>
@@ -545,7 +622,7 @@
         type="text"
         class="search-input"
         id="searchInput"
-        placeholder="ಹುಡುಕಿ / Search (ರಾಗಿ, ಟೊಮೆಟೊ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, ತುಮಕೂರು, ಧಾರವಾಡ)..."
+        placeholder="ಹುಡುಕಿ / Search (ರಾಗಿ, ಟೊಮೆಟೊ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, ಶೇಂಗಾ, ಅಡಿಕೆ, ತುಮಕೂರು)..."
         oninput="renderCrops()"
       />
       <div class="select-row">
@@ -584,9 +661,9 @@
           <option value="ಯಾದಗಿರಿ">ಯಾದಗಿರಿ / Yadgir</option>
         </select>
         <select class="select-box" id="sortSelect" onchange="renderCrops()">
-          <option value="default">↕️ ಕ್ರಮ: ಸಾಮಾನ್ಯ</option>
-          <option value="high">ಮಾದರಿ ದರ: ಹೆಚ್ಚು → ಕಡಿಮೆ</option>
-          <option value="low">ಮಾದರಿ ದರ: ಕಡಿಮೆ → ಹೆಚ್ಚು</option>
+          <option value="default">↕️ ಕ್ರಮ: ವಿಭಾಗವಾರು (Order-wise)</option>
+          <option value="high">ದರ: ಹೆಚ್ಚು → ಕಡಿಮೆ</option>
+          <option value="low">ದರ: ಕಡಿಮೆ → ಹೆಚ್ಚು</option>
         </select>
       </div>
       <div class="chip-row">
@@ -602,34 +679,34 @@
 
     <div class="list-head">
       <div>
-        <div class="list-title"><span id="secHeading">ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> <span class="count-badge" id="countBadge">50</span></div>
-        <div class="list-sub" id="secSub">ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)</div>
+        <div class="list-title"><span id="secHeading">ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> <span class="count-badge" id="countBadge">0</span></div>
+        <div class="list-sub" id="secSub">ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg) • ವಿಭಾಗವಾರು ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಲಾಗಿದೆ</div>
       </div>
     </div>
 
     <div class="cat-banner" id="catBanner">
       <span>🌾</span>
       <span id="catBannerTitle">ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops</span>
-      <span class="cat-num" id="catBannerNum">50</span>
+      <span class="cat-num" id="catBannerNum">0</span>
     </div>
 
-    <div class="cards-grid" id="cardsGrid"></div>
+    <div id="cardsContainer"></div>
 
     <section class="info-panel">
       <h2 id="trustTitle">🛡️ ನಂಬಿಕೆ ಮತ್ತು ಬೆಲೆ ಮಾಹಿತಿ</h2>
-      <p class="sub" id="trustSub">ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಬೆಳೆಗಳು ಹೇಗೆ ತೋರಿಸಲಾಗುತ್ತವೆ ಎಂಬ ಸ್ಪಷ್ಟ ವಿವರ</p>
+      <p class="sub" id="trustSub">ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ದೈನಂದಿನ ಸರ್ಕಾರಿ ಡೇಟಾ ಮತ್ತು ಅಂದಾಜು ದರ ಹೇಗೆ ತೋರಿಸಲಾಗುತ್ತದೆ ಎಂಬ ಸ್ಪಷ್ಟ ವಿವರ</p>
 
       <div class="trust-item">
-        <h3 id="t1h">📡 ನೇರ ದರ</h3>
-        <p id="t1p">ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ (data.gov.in APMC) ಮಾಹಿತಿಯಿಂದ ಪಡೆದ ಮಾರುಕಟ್ಟೆ ದರಗಳು.</p>
+        <h3 id="t1h">📡 ದೈನಂದಿನ ಸರ್ಕಾರಿ APMC ದತ್ತಾಂಶ (rates.json / data.gov.in)</h3>
+        <p id="t1p">ದೈನಂದಿನ APMC ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ ಸಿಂಕ್ ಆದ ಬೆಳೆಗಳಿಗೆ ನೇರ ದರವನ್ನು ಹಾಗೂ ನೇರ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲದ ಬೆಳೆಗಳಿಗೆ ಮಾರುಕಟ್ಟೆ ಅಂದಾಜು ದರವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.</p>
       </div>
       <div class="trust-item">
         <h3 id="t2h">🔒 ಸುರಕ್ಷಿತ ಮತ್ತು ಪರಿಶೀಲಿತ ನಿರ್ವಹಣೆ</h3>
         <p id="t2p">ಈ ವೆಬ್‌ಸೈಟ್‌ನ ದರ ಪಟ್ಟಿ ಮತ್ತು ಮಾಹಿತಿಯನ್ನು ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್ ಮಾತ್ರ ಪರಿಶೀಲಿಸಿ ನವೀಕರಿಸುತ್ತಾರೆ; ಹೊರಗಿನ ಯಾರೂ ಪುಟವನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</p>
       </div>
       <div class="trust-item">
-        <h3 id="t3h">⚖️ ಮಾದರಿ / ಅಂದಾಜು ದರ</h3>
-        <p id="t3p">ಅಂದಾಜಿಗಾಗಿ ಮಾರುಕಟ್ಟೆ ದರವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
+        <h3 id="t3h">⚖️ ಅಂದಾಜು ದರ ಎಚ್ಚರಿಕೆ</h3>
+        <p id="t3p">ಯಾವುದೇ ಬೆಳೆಗೆ ನೇರ ಸರ್ಕಾರಿ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೂ ಅಂದಾಜು ಬೆಲೆ ಕಾಣಿಸುತ್ತದೆ. ಬೆಳೆಯ ಗುಣಮಟ್ಟ ಮತ್ತು ಆವಕಕ್ಕೆ ತಕ್ಕಂತೆ ಮಂಡಿಯಲ್ಲಿ ದರ ಬದಲಾಗಬಹುದು; ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
       </div>
     </section>
 
@@ -658,80 +735,128 @@
 
   <footer>
     <div>© 2026 ನೇಗಿಲು ನಾಣ್ಯ • ರೈತ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ</div>
-    <div style="margin-top:4px;">ಮಾಹಿತಿ ಮೂಲ: data.gov.in APMC & ನೇಗಿಲು ನಾಣ್ಯ</div>
+    <div style="margin-top:4px;">ಮಾಹಿತಿ ಮೂಲ: data.gov.in APMC & ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ದರ</div>
   </footer>
 
   <script>
     const FORM_URL = "https://forms.gle/U6MVGqfc4Xaru76T8";
+    const RATES_JSON_URL = "./rates.json";
     let lang = "kn";
     let activeCat = "all";
     let savedIds = JSON.parse(localStorage.getItem("nn_saved_crops") || "[]");
+    let currentDateStr = getFormattedDate();
+    let isLiveFeedActive = false;
 
-    // ADMIN EDIT SECTION: ನಿಮಗೆ ಬೇಡವಾದ ಬೆಳೆಯನ್ನು ಇಲ್ಲಿಂದ ತೆಗೆಯಬಹುದು ಅಥವಾ ದರ ಬದಲಾಯಿಸಬಹುದು
+    function getFormattedDate() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
     const crops = [
-      // 1. ಧಾನ್ಯ & ಕಾಳು (12)
-      { id: 101, icon: "🌾", kn: "ರಾಗಿ", en: "Ragi (Finger Millet)", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 3600, max: 4950, modal: 4300, noteKn: "ಒಣಭೂಮಿ ಪ್ರಮುಖ ಆಹಾರ ಧಾನ್ಯ", noteEn: "Major dryland staple millet", date: "28/11/2026" },
-      { id: 102, icon: "🌾", kn: "ಜೋಳ", en: "Jowar (Sorghum)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "grains", min: 3100, max: 4400, modal: 3800, noteKn: "ಬಿಳಿ ಮತ್ತು ಮಾಲ್ದಂಡಿ ಜೋಳ", noteEn: "White & Maldandi sorghum", date: "28/11/2026" },
-      { id: 103, icon: "🌽", kn: "ಮೆಕ್ಕೆಜೋಳ", en: "Maize", apmcKn: "ದಾವಣಗೆರೆ APMC • ದಾವಣಗೆರೆ", apmcEn: "Davanagere APMC • Davanagere", district: "ದಾವಣಗೆರೆ", cat: "grains", min: 2100, max: 2550, modal: 2350, noteKn: "ಕೋಳಿ ಆಹಾರ ಮತ್ತು ಕೈಗಾರಿಕಾ ಬೇಡಿಕೆ", noteEn: "Poultry feed & industrial demand", date: "28/11/2026" },
-      { id: 104, icon: "🌾", kn: "ಭತ್ತ (ಸೋನಾ ಮಸೂರಿ)", en: "Paddy (Sona Masoori)", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "grains", min: 2400, max: 3100, modal: 2780, noteKn: "ಮಧ್ಯಮ ಸಣ್ಣ ಭತ್ತ ತಳಿ", noteEn: "Medium fine paddy variety", date: "28/11/2026" },
-      { id: 105, icon: "🌾", kn: "ಗೋಧಿ", en: "Wheat", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "grains", min: 2700, max: 3500, modal: 3100, noteKn: "ಉತ್ತರ ಕರ್ನಾಟಕ ಪ್ರಮುಖ ಬೆಳೆ", noteEn: "North Karnataka staple grain", date: "28/11/2026" },
-      { id: 106, icon: "🌾", kn: "ಸಜ್ಜೆ", en: "Bajra (Pearl Millet)", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "grains", min: 2200, max: 2900, modal: 2550, noteKn: "ಬರ ನಿರೋಧಕ ಸಿರಿಧಾನ್ಯ", noteEn: "Drought-resilient millet", date: "28/11/2026" },
-      { id: 107, icon: "🌾", kn: "ನವಣೆ", en: "Foxtail Millet", apmcKn: "ಬಳ್ಳಾರಿ APMC • ಬಳ್ಳಾರಿ", apmcEn: "Ballari APMC • Ballari", district: "ಬಳ್ಳಾರಿ", cat: "grains", min: 3400, max: 4600, modal: 4000, noteKn: "ಪೌಷ್ಟಿಕ ಸಿರಿಧಾನ್ಯ ಬೆಳೆ", noteEn: "Nutritious millet crop", date: "28/11/2026" },
-      { id: 108, icon: "🫘", kn: "ತೊಗರಿ", en: "Tur / Red Gram", apmcKn: "ಕಲಬುರಗಿ APMC • ಕಲಬುರಗಿ", apmcEn: "Kalaburagi APMC • Kalaburagi", district: "ಕಲಬುರಗಿ", cat: "grains", min: 6800, max: 8300, modal: 7600, noteKn: "ಬೇಳೆಕಾಳುಗಳ ಪ್ರಮುಖ ದರ", noteEn: "Key pulse benchmark rate", date: "28/11/2026" },
-      { id: 109, icon: "🫘", kn: "ಹೆಸರು ಕಾಳು", en: "Green Gram (Moong)", apmcKn: "ಗದಗ APMC • ಗದಗ", apmcEn: "Gadag APMC • Gadag", district: "ಗದಗ", cat: "grains", min: 7200, max: 8900, modal: 8100, noteKn: "ಗುಣಮಟ್ಟದ ಹಸಿರು ಹೆಸರು", noteEn: "Quality green moong", date: "28/11/2026" },
-      { id: 110, icon: "🫘", kn: "ಉದ್ದಿನ ಕಾಳು", en: "Black Gram (Urad)", apmcKn: "ಬೀದರ್ APMC • ಬೀದರ್", apmcEn: "Bidar APMC • Bidar", district: "ಬೀದರ್", cat: "grains", min: 7400, max: 9100, modal: 8300, noteKn: "ದಕ್ಷಿಣ ಭಾರತದ ಆಹಾರ ಬೇಡಿಕೆ", noteEn: "High culinary demand", date: "28/11/2026" },
-      { id: 111, icon: "🫘", kn: "ಕಡಲೆ ಕಾಳು", en: "Bengal Gram (Chana)", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "grains", min: 5600, max: 6700, modal: 6200, noteKn: "ಹಿಂಗಾರು ಪ್ರಮುಖ ದ್ವಿದಳ ಧಾನ್ಯ", noteEn: "Key rabi pulse crop", date: "28/11/2026" },
-      { id: 112, icon: "🫘", kn: "ಅಲಸಂದೆ / ಹುರುಳಿ", en: "Cowpea / Horse Gram", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 4800, max: 6400, modal: 5600, noteKn: "ಬರ ನಿರೋಧಕ ಸಾಂಪ್ರದಾಯಿಕ ಕಾಳು", noteEn: "Drought-hardy traditional pulse", date: "28/11/2026" },
+      // 1. ಧಾನ್ಯ & ಕಾಳು (Grains & Pulses) - 16
+      { id: 101, icon: "🌾", kn: "ರಾಗಿ", en: "Ragi (Finger Millet)", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 3600, max: 4950, modal: 4300, isLive: false, noteKn: "ಒಣಭೂಮಿ ಪ್ರಮುಖ ಆಹಾರ ಧಾನ್ಯ", noteEn: "Major dryland staple millet" },
+      { id: 102, icon: "🌾", kn: "ಜೋಳ (ಬಿಳಿ / ಮಾಲ್ದಂಡಿ)", en: "Jowar (Sorghum)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "grains", min: 3100, max: 4400, modal: 3800, isLive: false, noteKn: "ಬಿಳಿ ಮತ್ತು ಮಾಲ್ದಂಡಿ ಜೋಳ", noteEn: "White & Maldandi sorghum" },
+      { id: 103, icon: "🌽", kn: "ಮೆಕ್ಕೆಜೋಳ", en: "Maize", apmcKn: "ದಾವಣಗೆರೆ APMC • ದಾವಣಗೆರೆ", apmcEn: "Davanagere APMC • Davanagere", district: "ದಾವಣಗೆರೆ", cat: "grains", min: 2100, max: 2550, modal: 2350, isLive: false, noteKn: "ಕೋಳಿ ಆಹಾರ ಮತ್ತು ಕೈಗಾರಿಕಾ ಬೇಡಿಕೆ", noteEn: "Poultry feed & industrial demand" },
+      { id: 104, icon: "🌾", kn: "ಭತ್ತ (ಸೋನಾ ಮಸೂರಿ)", en: "Paddy (Sona Masoori)", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "grains", min: 2400, max: 3100, modal: 2780, isLive: false, noteKn: "ಮಧ್ಯಮ ಸಣ್ಣ ಭತ್ತ ತಳಿ", noteEn: "Medium fine paddy variety" },
+      { id: 105, icon: "🌾", kn: "ಗೋಧಿ", en: "Wheat", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "grains", min: 2700, max: 3500, modal: 3100, isLive: false, noteKn: "ಉತ್ತರ ಕರ್ನಾಟಕ ಪ್ರಮುಖ ಬೆಳೆ", noteEn: "North Karnataka staple grain" },
+      { id: 106, icon: "🌾", kn: "ಸಜ್ಜೆ", en: "Bajra (Pearl Millet)", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "grains", min: 2200, max: 2900, modal: 2550, isLive: false, noteKn: "ಬರ ನಿರೋಧಕ ಸಿರಿಧಾನ್ಯ", noteEn: "Drought-resilient millet" },
+      { id: 107, icon: "🌾", kn: "ನವಣೆ", en: "Foxtail Millet", apmcKn: "ಬಳ್ಳಾರಿ APMC • ಬಳ್ಳಾರಿ", apmcEn: "Ballari APMC • Ballari", district: "ಬಳ್ಳಾರಿ", cat: "grains", min: 3400, max: 4600, modal: 4000, isLive: false, noteKn: "ಪೌಷ್ಟಿಕ ಸಿರಿಧಾನ್ಯ ಬೆಳೆ", noteEn: "Nutritious millet crop" },
+      { id: 108, icon: "🌾", kn: "ಸಾಮೆ", en: "Little Millet", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "grains", min: 3500, max: 4800, modal: 4150, isLive: false, noteKn: "ಒಣಭೂಮಿ ಪೌಷ್ಟಿಕ ಸಿರಿಧಾನ್ಯ", noteEn: "Dryland nutritious millet" },
+      { id: 109, icon: "🌾", kn: "ಆರ್ಕ", en: "Kodo Millet", apmcKn: "ಹಾವೇರಿ APMC • ಹಾವೇರಿ", apmcEn: "Haveri APMC • Haveri", district: "ಹಾವೇರಿ", cat: "grains", min: 3200, max: 4400, modal: 3800, isLive: false, noteKn: "ಸಾಂಪ್ರದಾಯಿಕ ಸಿರಿಧಾನ್ಯ", noteEn: "Traditional millet variety" },
+      { id: 110, icon: "🫘", kn: "ತೊಗರಿ", en: "Tur / Red Gram", apmcKn: "ಕಲಬುರಗಿ APMC • ಕಲಬುರಗಿ", apmcEn: "Kalaburagi APMC • Kalaburagi", district: "ಕಲಬುರಗಿ", cat: "grains", min: 6800, max: 8300, modal: 7600, isLive: false, noteKn: "ಬೇಳೆಕಾಳುಗಳ ಪ್ರಮುಖ ದರ", noteEn: "Key pulse benchmark rate" },
+      { id: 111, icon: "🫘", kn: "ಹೆಸರು ಕಾಳು", en: "Green Gram (Moong)", apmcKn: "ಗದಗ APMC • ಗದಗ", apmcEn: "Gadag APMC • Gadag", district: "ಗದಗ", cat: "grains", min: 7200, max: 8900, modal: 8100, isLive: false, noteKn: "ಗುಣಮಟ್ಟದ ಹಸಿರು ಹೆಸರು", noteEn: "Quality green moong" },
+      { id: 112, icon: "🫘", kn: "ಉದ್ದಿನ ಕಾಳು", en: "Black Gram (Urad)", apmcKn: "ಬೀದರ್ APMC • ಬೀದರ್", apmcEn: "Bidar APMC • Bidar", district: "ಬೀದರ್", cat: "grains", min: 7400, max: 9100, modal: 8300, isLive: false, noteKn: "ದಕ್ಷಿಣ ಭಾರತದ ಆಹಾರ ಬೇಡಿಕೆ", noteEn: "High culinary demand" },
+      { id: 113, icon: "🫘", kn: "ಕಡಲೆ ಕಾಳು", en: "Bengal Gram (Chana)", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "grains", min: 5600, max: 6700, modal: 6200, isLive: false, noteKn: "ಹಿಂಗಾರು ಪ್ರಮುಖ ದ್ವಿದಳ ಧಾನ್ಯ", noteEn: "Key rabi pulse crop" },
+      { id: 114, icon: "🫘", kn: "ಅಲಸಂದೆ (ತಡಗುಣಿ)", en: "Cowpea", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 5200, max: 6800, modal: 6000, isLive: false, noteKn: "ಅಂತರ ಬೆಳೆಯಾಗಿ ಜನಪ್ರಿಯ", noteEn: "Popular intercrop pulse" },
+      { id: 115, icon: "🫘", kn: "ಹುರುಳಿ", en: "Horse Gram", apmcKn: "ಚಾಮರಾಜನಗರ APMC", apmcEn: "Chamarajanagar APMC", district: "ಚಾಮರಾಜನಗರ", cat: "grains", min: 4600, max: 6200, modal: 5400, isLive: false, noteKn: "ಒಣಭೂಮಿ ದ್ವಿದಳ ಕಾಳು", noteEn: "Dryland legume crop" },
+      { id: 116, icon: "🫘", kn: "ಅವರೆ ಕಾಳು", en: "Hyacinth Bean", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "grains", min: 4500, max: 7200, modal: 5800, isLive: false, noteKn: "ಹಿತಕವರೆ ಮತ್ತು ಒಣ ಅವರೆ", noteEn: "Seasonal bean variety" },
 
-      // 2. ತರಕಾರಿಗಳು (10)
-      { id: 201, icon: "🍅", kn: "ಟೊಮೆಟೊ", en: "Tomato", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 1100, max: 2700, modal: 1950, noteKn: "ಏಷ್ಯಾದ ಪ್ರಮುಖ ಟೊಮೆಟೊ ಮಾರುಕಟ್ಟೆ", noteEn: "Major tomato trading hub", date: "28/11/2026" },
-      { id: 202, icon: "🧅", kn: "ಈರುಳ್ಳಿ", en: "Onion", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "veg", min: 1800, max: 2900, modal: 2400, noteKn: "ದಪ್ಪ ಮತ್ತು ಮಧ್ಯಮ ಗಾತ್ರದ ಈರುಳ್ಳಿ", noteEn: "Large & medium grade onion", date: "28/11/2026" },
-      { id: 203, icon: "🥔", kn: "ಆಲೂಗಡ್ಡೆ", en: "Potato", apmcKn: "ಹಾಸನ APMC • ಹಾಸನ", apmcEn: "Hassan APMC • Hassan", district: "ಹಾಸನ", cat: "veg", min: 1500, max: 2250, modal: 1850, noteKn: "ಹಾಸನ ಮತ್ತು ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಆವಕ", noteEn: "Hassan & Chikkaballapur arrivals", date: "28/11/2026" },
-      { id: 204, icon: "🥕", kn: "ಕ್ಯಾರೆಟ್", en: "Carrot", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "veg", min: 2200, max: 3600, modal: 2900, noteKn: "ತಾಜಾ ತೊಳೆದ ಕ್ಯಾರೆಟ್ ದರ", noteEn: "Fresh washed carrot rate", date: "28/11/2026" },
-      { id: 205, icon: "🫛", kn: "ಹಸಿರು ಬೀನ್ಸ್", en: "French Beans", apmcKn: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ APMC • ಚಿಕ್ಕಬಳ್ಳಾಪುರ", apmcEn: "Chikkaballapur APMC • Chikkaballapur", district: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ", cat: "veg", min: 2600, max: 4200, modal: 3400, noteKn: "ದೈನಂದಿನ ನಗರ ಮಾರುಕಟ್ಟೆ ಬೇಡಿಕೆ", noteEn: "Daily urban market demand", date: "28/11/2026" },
-      { id: 206, icon: "🍆", kn: "ಬದನೆಕಾಯಿ", en: "Brinjal", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "veg", min: 1400, max: 2400, modal: 1900, noteKn: "ಗುಂಡು ಮತ್ತು ಉದ್ದ ಬದನೆ", noteEn: "Round & long varieties", date: "28/11/2026" },
-      { id: 207, icon: "🥬", kn: "ಎಲೆಕೋಸು & ಹೂಕೋಸು", en: "Cabbage & Cauliflower", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "veg", min: 1200, max: 2100, modal: 1650, noteKn: "ತಂಪು ಹವಾಮಾನದ ತರಕಾರಿ", noteEn: "Cool-season vegetable arrivals", date: "28/11/2026" },
-      { id: 208, icon: "🫑", kn: "ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ", en: "Capsicum", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "veg", min: 2800, max: 4600, modal: 3700, noteKn: "ಹಸಿರು ಮತ್ತು ಬಣ್ಣದ ಕ್ಯಾಪ್ಸಿಕಂ", noteEn: "Green & colored capsicum", date: "28/11/2026" },
-      { id: 209, icon: "🥒", kn: "ಬೆಂಡೆಕಾಯಿ", en: "Ladies Finger (Okra)", apmcKn: "ಮಂಡ್ಯ APMC • ಮಂಡ್ಯ", apmcEn: "Mandya APMC • Mandya", district: "ಮಂಡ್ಯ", cat: "veg", min: 1900, max: 3100, modal: 2500, noteKn: "ಎಳೆಯ ಹಸಿರು ಬೆಂಡೆಕಾಯಿ", noteEn: "Tender green okra", date: "28/11/2026" },
-      { id: 210, icon: "🌶️", kn: "ಹಸಿ ಮೆಣಸಿನಕಾಯಿ", en: "Green Chilli", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 2400, max: 3900, modal: 3200, noteKn: "ಖಾರ ಮತ್ತು ಮಧ್ಯಮ ತಳಿ", noteEn: "Pungent & medium chilli", date: "28/11/2026" },
+      // 2. ತರಕಾರಿಗಳು (Vegetables) - 18
+      { id: 201, icon: "🍅", kn: "ಟೊಮೆಟೊ", en: "Tomato", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 1100, max: 2700, modal: 1950, isLive: false, noteKn: "ಪ್ರಮುಖ ಟೊಮೆಟೊ ಮಾರುಕಟ್ಟೆ", noteEn: "Major tomato trading hub" },
+      { id: 202, icon: "🧅", kn: "ಈರುಳ್ಳಿ", en: "Onion", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "veg", min: 1800, max: 2900, modal: 2400, isLive: false, noteKn: "ದಪ್ಪ ಮತ್ತು ಮಧ್ಯಮ ಗಾತ್ರದ ಈರುಳ್ಳಿ", noteEn: "Large & medium grade onion" },
+      { id: 203, icon: "🥔", kn: "ಆಲೂಗಡ್ಡೆ", en: "Potato", apmcKn: "ಹಾಸನ APMC • ಹಾಸನ", apmcEn: "Hassan APMC • Hassan", district: "ಹಾಸನ", cat: "veg", min: 1500, max: 2250, modal: 1850, isLive: false, noteKn: "ಹಾಸನ ಮತ್ತು ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಆವಕ", noteEn: "Hassan & Chikkaballapur arrivals" },
+      { id: 204, icon: "🥕", kn: "ಕ್ಯಾರೆಟ್", en: "Carrot", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "veg", min: 2200, max: 3600, modal: 2900, isLive: false, noteKn: "ತಾಜಾ ತೊಳೆದ ಕ್ಯಾರೆಟ್ ದರ", noteEn: "Fresh washed carrot rate" },
+      { id: 205, icon: "🫛", kn: "ಹಸಿರು ಬೀನ್ಸ್", en: "French Beans", apmcKn: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ APMC • ಚಿಕ್ಕಬಳ್ಳಾಪುರ", apmcEn: "Chikkaballapur APMC • Chikkaballapur", district: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ", cat: "veg", min: 2600, max: 4200, modal: 3400, isLive: false, noteKn: "ದೈನಂದಿನ ನಗರ ಮಾರುಕಟ್ಟೆ ಬೇಡಿಕೆ", noteEn: "Daily urban market demand" },
+      { id: 206, icon: "🍆", kn: "ಬದನೆಕಾಯಿ", en: "Brinjal", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "veg", min: 1400, max: 2400, modal: 1900, isLive: false, noteKn: "ಗುಂಡು ಮತ್ತು ಉದ್ದ ಬದನೆ", noteEn: "Round & long varieties" },
+      { id: 207, icon: "🥬", kn: "ಎಲೆಕೋಸು", en: "Cabbage", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "veg", min: 1100, max: 1950, modal: 1550, isLive: false, noteKn: "ತಾಜಾ ಎಲೆಕೋಸು ಆವಕ", noteEn: "Fresh cabbage arrivals" },
+      { id: 208, icon: "🥦", kn: "ಹೂಕೋಸು", en: "Cauliflower", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "veg", min: 1400, max: 2350, modal: 1850, isLive: false, noteKn: "ಗುಣಮಟ್ಟದ ಹೂಕೋಸು ದರ", noteEn: "Quality cauliflower rate" },
+      { id: 209, icon: "🫑", kn: "ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ", en: "Capsicum", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "veg", min: 2800, max: 4600, modal: 3700, isLive: false, noteKn: "ಹಸಿರು ಮತ್ತು ಬಣ್ಣದ ಕ್ಯಾಪ್ಸಿಕಂ", noteEn: "Green & colored capsicum" },
+      { id: 210, icon: "🥒", kn: "ಬೆಂಡೆಕಾಯಿ", en: "Ladies Finger (Okra)", apmcKn: "ಮಂಡ್ಯ APMC • ಮಂಡ್ಯ", apmcEn: "Mandya APMC • Mandya", district: "ಮಂಡ್ಯ", cat: "veg", min: 1900, max: 3100, modal: 2500, isLive: false, noteKn: "ಎಳೆಯ ಹಸಿರು ಬೆಂಡೆಕಾಯಿ", noteEn: "Tender green okra" },
+      { id: 211, icon: "🌶️", kn: "ಹಸಿ ಮೆಣಸಿನಕಾಯಿ", en: "Green Chilli", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 2400, max: 3900, modal: 3200, isLive: false, noteKn: "ಖಾರ ಮತ್ತು ಮಧ್ಯಮ ತಳಿ", noteEn: "Pungent & medium chilli" },
+      { id: 212, icon: "🎃", kn: "ಕುಂಬಳಕಾಯಿ", en: "Pumpkin", apmcKn: "ರಾಮನಗರ APMC • ರಾಮನಗರ", apmcEn: "Ramanagara APMC • Ramanagara", district: "ರಾಮನಗರ", cat: "veg", min: 900, max: 1500, modal: 1200, isLive: false, noteKn: "ದೊಡ್ಡ ಮತ್ತು ಸಣ್ಣ ಕುಂಬಳ", noteEn: "Whole & cut pumpkin demand" },
+      { id: 213, icon: "🥒", kn: "ಸೌತೆಕಾಯಿ", en: "Cucumber", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "veg", min: 1200, max: 2100, modal: 1650, isLive: false, noteKn: "ತಾಜಾ ಹಸಿರು ಸೌತೆಕಾಯಿ", noteEn: "Fresh green cucumber" },
+      { id: 214, icon: "🥒", kn: "ಹಾಗಲಕಾಯಿ", en: "Bitter Gourd", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 2500, max: 4100, modal: 3300, isLive: false, noteKn: "ಔಷಧೀಯ ಗುಣದ ತರಕಾರಿ", noteEn: "High-demand bitter gourd" },
+      { id: 215, icon: "🥒", kn: "ಹೀರೆಕಾಯಿ / ಸೋರೆಕಾಯಿ", en: "Ridge & Bottle Gourd", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "veg", min: 1500, max: 2600, modal: 2050, isLive: false, noteKn: "ದೈನಂದಿನ ತರಕಾರಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Daily gourd vegetable rate" },
+      { id: 216, icon: "🧄", kn: "ಬೆಳ್ಳುಳ್ಳಿ", en: "Garlic", apmcKn: "ಹಾವೇರಿ APMC • ಹಾವೇರಿ", apmcEn: "Haveri APMC • Haveri", district: "ಹಾವೇರಿ", cat: "veg", min: 7500, max: 12500, modal: 9800, isLive: false, noteKn: "ಒಣ ಬೆಳ್ಳುಳ್ಳಿ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Dried garlic market rate" },
+      { id: 217, icon: "🫚", kn: "ಶುಂಠಿ", en: "Ginger", apmcKn: "ಚಾಮರಾಜನಗರ APMC", apmcEn: "Chamarajanagar APMC", district: "ಚಾಮರಾಜನಗರ", cat: "veg", min: 4200, max: 6800, modal: 5400, isLive: false, noteKn: "ಹಸಿ ಶುಂಠಿ ಬೇಡಿಕೆ", noteEn: "Fresh ginger demand" },
+      { id: 218, icon: "🥬", kn: "ಸೊಪ್ಪು (ಪಾಲಕ್ / ಮೆಂತ್ಯ / ಕೊತ್ತಂಬರಿ)", en: "Leafy Greens", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "veg", min: 1400, max: 2800, modal: 2100, isLive: false, noteKn: "ಪ್ರತಿದಿನದ ತಾಜಾ ಸೊಪ್ಪು ದರ", noteEn: "Daily leafy greens benchmark" },
 
-      // 3. ಹಣ್ಣುಗಳು (10)
-      { id: 301, icon: "🍌", kn: "ಬಾಳೆ (ಏಲಕ್ಕಿ / ಪಚ್ಚಬಾಳೆ)", en: "Banana (Yelakki / Robusta)", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "fruit", min: 1400, max: 3400, modal: 2400, noteKn: "ಏಲಕ್ಕಿ ಬಾಳೆಗೆ ಹೆಚ್ಚಿನ ದರ", noteEn: "Yelakki commands premium rate", date: "28/11/2026" },
-      { id: 302, icon: "🥭", kn: "ಮಾವು", en: "Mango", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 3200, max: 5800, modal: 4500, noteKn: "ತೋತಾಪುರಿ, ಬಾದಾಮಿ, ಮಲ್ಲಿಕಾ", noteEn: "Totapuri, Badami & Mallika", date: "28/11/2026" },
-      { id: 303, icon: "🍈", kn: "ಪಪ್ಪಾಯಿ", en: "Papaya", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "fruit", min: 1100, max: 1900, modal: 1500, noteKn: "ರೆಡ್ ಲೇಡಿ ತಳಿ ಬೇಡಿಕೆ", noteEn: "Red Lady variety demand", date: "28/11/2026" },
-      { id: 304, icon: "🍎", kn: "ದಾಳಿಂಬೆ", en: "Pomegranate", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "fruit", min: 6500, max: 11500, modal: 9000, noteKn: "ಭಗವಾ ತಳಿ ರಫ್ತು ಗುಣಮಟ್ಟ", noteEn: "Bhagwa export-grade quality", date: "28/11/2026" },
-      { id: 305, icon: "🍇", kn: "ದ್ರಾಕ್ಷಿ", en: "Grapes", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "fruit", min: 3500, max: 6200, modal: 4800, noteKn: "ಸಿಹಿ ದ್ರಾಕ್ಷಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Sweet grapes market", date: "28/11/2026" },
-      { id: 306, icon: "🍐", kn: "ಸೀಬೆ (ಪೇರಲ)", en: "Guava", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "fruit", min: 2200, max: 3800, modal: 3000, noteKn: "ತೈವಾನ್ ಪಿಂಕ್ ಮತ್ತು ಅಲಹಾಬಾದ್", noteEn: "Taiwan Pink & Allahabad", date: "28/11/2026" },
-      { id: 307, icon: "🍉", kn: "ಕಲ್ಲಂಗಡಿ", en: "Watermelon", apmcKn: "ರಾಮನಗರ APMC • ರಾಮನಗರ", apmcEn: "Ramanagara APMC • Ramanagara", district: "ರಾಮನಗರ", cat: "fruit", min: 900, max: 1650, modal: 1300, noteKn: "ಕಿರಣ್ ತಳಿ ನೇರ ಮಾರುಕಟ್ಟೆ", noteEn: "Kiran variety direct market", date: "28/11/2026" },
-      { id: 308, icon: "🥝", kn: "ಸಪೋಟ (ಚಿಕ್ಕು)", en: "Sapota (Chikoo)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "fruit", min: 2000, max: 3300, modal: 2650, noteKn: "ಕಾಲಿಪತ್ತಿ ತಳಿ ಸಿಹಿ ಹಣ್ಣು", noteEn: "Kalipatti sweet variety", date: "28/11/2026" },
-      { id: 309, icon: "🍍", kn: "ಅನಾನಸ್", en: "Pineapple", apmcKn: "ಉತ್ತರ ಕನ್ನಡ APMC", apmcEn: "Uttara Kannada APMC", district: "ಉತ್ತರ ಕನ್ನಡ", cat: "fruit", min: 1800, max: 3100, modal: 2450, noteKn: "ಕರಾವಳಿ ಮತ್ತು ಮಲೆನಾಡು ಬೆಳೆ", noteEn: "Coastal & Malnad fruit crop", date: "28/11/2026" },
-      { id: 310, icon: "🍋", kn: "ನಿಂಬೆಹಣ್ಣು", en: "Lemon", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "fruit", min: 2500, max: 4500, modal: 3400, noteKn: "ಕಾಗದ ನಿಂಬೆ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Kagzi lime market rate", date: "28/11/2026" },
+      // 3. ಹಣ್ಣುಗಳು (Fruits) - 14
+      { id: 301, icon: "🍌", kn: "ಬಾಳೆ (ಏಲಕ್ಕಿ / ಪಚ್ಚಬಾಳೆ)", en: "Banana (Yelakki / Robusta)", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "fruit", min: 1400, max: 3400, modal: 2400, isLive: false, noteKn: "ಏಲಕ್ಕಿ ಬಾಳೆಗೆ ಹೆಚ್ಚಿನ ದರ", noteEn: "Yelakki commands premium rate" },
+      { id: 302, icon: "🥭", kn: "ಮಾವು", en: "Mango", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 3200, max: 5800, modal: 4500, isLive: false, noteKn: "ತೋತಾಪುರಿ, ಬಾದಾಮಿ, ಮಲ್ಲಿಕಾ", noteEn: "Totapuri, Badami & Mallika" },
+      { id: 303, icon: "🍈", kn: "ಪಪ್ಪಾಯಿ", en: "Papaya", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "fruit", min: 1100, max: 1900, modal: 1500, isLive: false, noteKn: "ರೆಡ್ ಲೇಡಿ ತಳಿ ಬೇಡಿಕೆ", noteEn: "Red Lady variety demand" },
+      { id: 304, icon: "🍎", kn: "ದಾಳಿಂಬೆ", en: "Pomegranate", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "fruit", min: 6500, max: 11500, modal: 9000, isLive: false, noteKn: "ಭಗವಾ ತಳಿ ರಫ್ತು ಗುಣಮಟ್ಟ", noteEn: "Bhagwa export-grade quality" },
+      { id: 305, icon: "🍇", kn: "ದ್ರಾಕ್ಷಿ", en: "Grapes", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "fruit", min: 3500, max: 6200, modal: 4800, isLive: false, noteKn: "ಸಿಹಿ ದ್ರಾಕ್ಷಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Sweet grapes market" },
+      { id: 306, icon: "🍐", kn: "ಸೀಬೆ (ಪೇರಲ)", en: "Guava", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "fruit", min: 2200, max: 3800, modal: 3000, isLive: false, noteKn: "ತೈವಾನ್ ಪಿಂಕ್ ಮತ್ತು ಅಲಹಾಬಾದ್", noteEn: "Taiwan Pink & Allahabad" },
+      { id: 307, icon: "🍉", kn: "ಕಲ್ಲಂಗಡಿ", en: "Watermelon", apmcKn: "ರಾಮನಗರ APMC • ರಾಮನಗರ", apmcEn: "Ramanagara APMC • Ramanagara", district: "ರಾಮನಗರ", cat: "fruit", min: 900, max: 1650, modal: 1300, isLive: false, noteKn: "ಕಿರಣ್ ತಳಿ ನೇರ ಮಾರುಕಟ್ಟೆ", noteEn: "Kiran variety direct market" },
+      { id: 308, icon: "🥝", kn: "ಸಪೋಟ (ಚಿಕ್ಕು)", en: "Sapota (Chikoo)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "fruit", min: 2000, max: 3300, modal: 2650, isLive: false, noteKn: "ಕಾಲಿಪತ್ತಿ ತಳಿ ಸಿಹಿ ಹಣ್ಣು", noteEn: "Kalipatti sweet variety" },
+      { id: 309, icon: "🍊", kn: "ಮೂಸಂಬಿ / ಕಿತ್ತಳೆ", en: "Sweet Lime / Orange", apmcKn: "ಕೊಡಗು APMC • ಕೊಡಗು", apmcEn: "Kodagu APMC • Kodagu", district: "ಕೊಡಗು", cat: "fruit", min: 2800, max: 4600, modal: 3700, isLive: false, noteKn: "ರಸಭರಿತ ಸಿಟ್ರಸ್ ಹಣ್ಣು", noteEn: "Juicy citrus fruit crop" },
+      { id: 310, icon: "🍍", kn: "ಅನಾನಸ್", en: "Pineapple", apmcKn: "ಉತ್ತರ ಕನ್ನಡ APMC", apmcEn: "Uttara Kannada APMC", district: "ಉತ್ತರ ಕನ್ನಡ", cat: "fruit", min: 1800, max: 3100, modal: 2450, isLive: false, noteKn: "ಕರಾವಳಿ ಮತ್ತು ಮಲೆನಾಡು ಬೆಳೆ", noteEn: "Coastal & Malnad fruit crop" },
+      { id: 311, icon: "🍋", kn: "ನಿಂಬೆಹಣ್ಣು", en: "Lemon", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "fruit", min: 2500, max: 4500, modal: 3400, isLive: false, noteKn: "ಕಾಗದ ನಿಂಬೆ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Kagzi lime market rate" },
+      { id: 312, icon: "🥥", kn: "ಎಳನೀರು (100 ಕಾಯಿ)", en: "Tender Coconut (100)", apmcKn: "ಮಂಡ್ಯ APMC • ಮಂಡ್ಯ", apmcEn: "Mandya APMC • Mandya", district: "ಮಂಡ್ಯ", cat: "fruit", min: 2200, max: 3500, modal: 2850, isLive: false, noteKn: "ಸಿಹಿ ನೀರಿನ ಎಳನೀರು ದರ", noteEn: "Sweet tender coconut rate" },
+      { id: 313, icon: "🍈", kn: "ಕರಬೂಜ (Muskmelon)", en: "Muskmelon", apmcKn: "ಬಾಗಲಕೋಟೆ APMC", apmcEn: "Bagalkote APMC", district: "ಬಾಗಲಕೋಟೆ", cat: "fruit", min: 1400, max: 2500, modal: 1950, isLive: false, noteKn: "ಬೇಸಿಗೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಹಣ್ಣು", noteEn: "Sweet muskmelon crop" },
+      { id: 314, icon: "🍎", kn: "ಸೀತಾಫಲ (Custard Apple)", en: "Custard Apple", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 2600, max: 4400, modal: 3500, isLive: false, noteKn: "ಒಣಭೂಮಿಯ ರುಚಿಕರ ಹಣ್ಣು", noteEn: "Dryland custard apple" },
 
-      // 4. ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು (10)
-      { id: 401, icon: "🥜", kn: "ಶೇಂಗಾ (ಕಡಲೆಕಾಯಿ)", en: "Groundnut", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 4900, max: 6400, modal: 5700, noteKn: "ಒಣಭೂಮಿ ಪ್ರಮುಖ ಎಣ್ಣೆಕಾಳು", noteEn: "Key dryland oilseed crop", date: "28/11/2026" },
-      { id: 402, icon: "🥥", kn: "ತೆಂಗು & ಕೊಬ್ಬರಿ", en: "Coconut & Copra", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "cash", min: 2800, max: 9800, modal: 6500, noteKn: "ತಿಪಟೂರು ಕೊಬ್ಬರಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Tiptur copra market benchmark", date: "28/11/2026" },
-      { id: 403, icon: "🌴", kn: "ಅಡಿಕೆ (ರಾಶಿ / ಚಾಲಿ)", en: "Arecanut", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "cash", min: 38000, max: 52000, modal: 46500, noteKn: "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ತೋಟಗಾರಿಕಾ ಬೆಳೆ", noteEn: "Premier plantation cash crop", date: "28/11/2026" },
-      { id: 404, icon: "🌻", kn: "ಸೂರ್ಯಕಾಂತಿ", en: "Sunflower", apmcKn: "ರಾಯಚೂರು APMC • ರಾಯಚೂರು", apmcEn: "Raichur APMC • Raichur", district: "ರಾಯಚೂರು", cat: "cash", min: 4800, max: 6100, modal: 5500, noteKn: "ಎಣ್ಣೆ ಕಾಳು ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Oilseed crushing demand", date: "28/11/2026" },
-      { id: 405, icon: "☁️", kn: "ಹತ್ತಿ", en: "Cotton", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "cash", min: 6400, max: 7600, modal: 7050, noteKn: "ಉದ್ದ ಎಳೆಯ ಬಿಟಿ ಹತ್ತಿ", noteEn: "Long-staple cotton arrivals", date: "28/11/2026" },
-      { id: 406, icon: "🌶️", kn: "ಬ್ಯಾಡಗಿ ಒಣ ಮೆಣಸಿನಕಾಯಿ", en: "Byadagi Dry Chilli", apmcKn: "ಹಾವೇರಿ APMC • ಹಾವೇರಿ", apmcEn: "Haveri APMC • Haveri", district: "ಹಾವೇರಿ", cat: "cash", min: 16000, max: 28000, modal: 22000, noteKn: "ಬಣ್ಣ ಮತ್ತು ಸುವಾಸನೆಗೆ ವಿಶ್ವಪ್ರಸಿದ್ಧ", noteEn: "World-famous color & aroma", date: "28/11/2026" },
-      { id: 407, icon: "🟡", kn: "ಅರಿಶಿನ", en: "Turmeric", apmcKn: "ಚಾಮರಾಜನಗರ APMC", apmcEn: "Chamarajanagar APMC", district: "ಚಾಮರಾಜನಗರ", cat: "cash", min: 11000, max: 15500, modal: 13200, noteKn: "ಪ್ರಮುಖ ಮಸಾಲೆ ಬೆಳೆ", noteEn: "Key spice crop belt", date: "28/11/2026" },
-      { id: 408, icon: "🎋", kn: "ಕಬ್ಬು / ಬೆಲ್ಲ", en: "Sugarcane / Jaggery", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "cash", min: 3100, max: 4300, modal: 3750, noteKn: "ಸಾವಯವ ಬೆಲ್ಲಕ್ಕೆ ಉತ್ತಮ ಬೇಡಿಕೆ", noteEn: "Strong demand for organic jaggery", date: "28/11/2026" },
-      { id: 409, icon: "☕", kn: "ಕಾಫಿ ಬೀಜ", en: "Coffee Beans", apmcKn: "ಚಿಕ್ಕಮಗಳೂರು APMC", apmcEn: "Chikkamagaluru APMC", district: "ಚಿಕ್ಕಮಗಳೂರು", cat: "cash", min: 22000, max: 34000, modal: 28000, noteKn: "ಅರೇಬಿಕಾ ಮತ್ತು ರೋಬಸ್ಟಾ", noteEn: "Arabica & Robusta coffee", date: "28/11/2026" },
-      { id: 410, icon: "🌰", kn: "ಗೋಡಂಬಿ ಬೀಜ", en: "Cashew Nut", apmcKn: "ದಕ್ಷಿಣ ಕನ್ನಡ APMC", apmcEn: "Dakshina Kannada APMC", district: "ದಕ್ಷಿಣ ಕನ್ನಡ", cat: "cash", min: 9500, max: 13500, modal: 11500, noteKn: "ಕರಾವಳಿ ತೋಟಗಾರಿಕಾ ಬೆಳೆ", noteEn: "Coastal horticulture crop", date: "28/11/2026" },
+      // 4. ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು (Commercial Crops) - 14
+      { id: 401, icon: "🥜", kn: "ಶೇಂಗಾ (ಕಡಲೆಕಾಯಿ)", en: "Groundnut", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 4900, max: 6400, modal: 5700, isLive: false, noteKn: "ಒಣಭೂಮಿ ಪ್ರಮುಖ ಎಣ್ಣೆಕಾಳು", noteEn: "Key dryland oilseed crop" },
+      { id: 402, icon: "🥥", kn: "ತೆಂಗು & ಕೊಬ್ಬರಿ", en: "Coconut & Copra", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "cash", min: 2800, max: 9800, modal: 6500, isLive: false, noteKn: "ತಿಪಟೂರು ಕೊಬ್ಬರಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Tiptur copra market benchmark" },
+      { id: 403, icon: "🌴", kn: "ಅಡಿಕೆ (ರಾಶಿ / ಚಾಲಿ)", en: "Arecanut", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "cash", min: 38000, max: 52000, modal: 46500, isLive: false, noteKn: "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ತೋಟಗಾರಿಕಾ ಬೆಳೆ", noteEn: "Premier plantation cash crop" },
+      { id: 404, icon: "🌻", kn: "ಸೂರ್ಯಕಾಂತಿ", en: "Sunflower", apmcKn: "ರಾಯಚೂರು APMC • ರಾಯಚೂರು", apmcEn: "Raichur APMC • Raichur", district: "ರಾಯಚೂರು", cat: "cash", min: 4800, max: 6100, modal: 5500, isLive: false, noteKn: "ಎಣ್ಣೆ ಕಾಳು ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Oilseed crushing demand" },
+      { id: 405, icon: "☁️", kn: "ಹತ್ತಿ", en: "Cotton", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "cash", min: 6400, max: 7600, modal: 7050, isLive: false, noteKn: "ಉದ್ದ ಎಳೆಯ ಬಿಟಿ ಹತ್ತಿ", noteEn: "Long-staple cotton arrivals" },
+      { id: 406, icon: "🌶️", kn: "ಬ್ಯಾಡಗಿ ಒಣ ಮೆಣಸಿನಕಾಯಿ", en: "Byadagi Dry Chilli", apmcKn: "ಹಾವೇರಿ APMC • ಹಾವೇರಿ", apmcEn: "Haveri APMC • Haveri", district: "ಹಾವೇರಿ", cat: "cash", min: 16000, max: 28000, modal: 22000, isLive: false, noteKn: "ಬಣ್ಣ ಮತ್ತು ಸುವಾಸನೆಗೆ ವಿಶ್ವಪ್ರಸಿದ್ಧ", noteEn: "World-famous color & aroma" },
+      { id: 407, icon: "🟡", kn: "ಅರಿಶಿನ", en: "Turmeric", apmcKn: "ಚಾಮರಾಜನಗರ APMC", apmcEn: "Chamarajanagar APMC", district: "ಚಾಮರಾಜನಗರ", cat: "cash", min: 11000, max: 15500, modal: 13200, isLive: false, noteKn: "ಪ್ರಮುಖ ಮಸಾಲೆ ಬೆಳೆ", noteEn: "Key spice crop belt" },
+      { id: 408, icon: "🎋", kn: "ಕಬ್ಬು / ಬೆಲ್ಲ", en: "Sugarcane / Jaggery", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "cash", min: 3100, max: 4300, modal: 3750, isLive: false, noteKn: "ಸಾವಯವ ಬೆಲ್ಲಕ್ಕೆ ಉತ್ತಮ ಬೇಡಿಕೆ", noteEn: "Strong demand for organic jaggery" },
+      { id: 409, icon: "☕", kn: "ಕಾಫಿ ಬೀಜ", en: "Coffee Beans", apmcKn: "ಚಿಕ್ಕಮಗಳೂರು APMC", apmcEn: "Chikkamagaluru APMC", district: "ಚಿಕ್ಕಮಗಳೂರು", cat: "cash", min: 22000, max: 34000, modal: 28000, isLive: false, noteKn: "ಅರೇಬಿಕಾ ಮತ್ತು ರೋಬಸ್ಟಾ", noteEn: "Arabica & Robusta coffee" },
+      { id: 410, icon: "⚫", kn: "ಕರಿಮೆಣಸು", en: "Black Pepper", apmcKn: "ಕೊಡಗು APMC • ಕೊಡಗು", apmcEn: "Kodagu APMC • Kodagu", district: "ಕೊಡಗು", cat: "cash", min: 48000, max: 62000, modal: 55000, isLive: false, noteKn: "ಮಲೆನಾಡು ಪ್ರಮುಖ ಸಾಂಬಾರ ಬೆಳೆ", noteEn: "Malnad spice benchmark" },
+      { id: 411, icon: "🌰", kn: "ಗೋಡಂಬಿ ಬೀಜ", en: "Cashew Nut", apmcKn: "ದಕ್ಷಿಣ ಕನ್ನಡ APMC", apmcEn: "Dakshina Kannada APMC", district: "ದಕ್ಷಿಣ ಕನ್ನಡ", cat: "cash", min: 9500, max: 13500, modal: 11500, isLive: false, noteKn: "ಕರಾವಳಿ ತೋಟಗಾರಿಕಾ ಬೆಳೆ", noteEn: "Coastal horticulture crop" },
+      { id: 412, icon: "🌱", kn: "ಸೋಯಾಬೀನ್", en: "Soybean", apmcKn: "ಬೀದರ್ APMC • ಬೀದರ್", apmcEn: "Bidar APMC • Bidar", district: "ಬೀದರ್", cat: "cash", min: 4100, max: 5200, modal: 4650, isLive: false, noteKn: "ಎಣ್ಣೆ ಮತ್ತು ಪ್ರೋಟೀನ್ ಬೆಳೆ", noteEn: "Oilseed & protein crop" },
+      { id: 413, icon: "🫘", kn: "ಎಳ್ಳು (ಬಿಳಿ / ಕಪ್ಪು)", en: "Sesame (Til)", apmcKn: "ಕೊಪ್ಪಳ APMC • ಕೊಪ್ಪಳ", apmcEn: "Koppal APMC • Koppal", district: "ಕೊಪ್ಪಳ", cat: "cash", min: 8500, max: 12200, modal: 10400, isLive: false, noteKn: "ಎಣ್ಣೆ ಮತ್ತು ವಿಶೇಷ ಆಹಾರ ಬಳಕೆ", noteEn: "Oilseed & festive demand" },
+      { id: 414, icon: "🌰", kn: "ಹುಣಸೆ ಹಣ್ಣು", en: "Tamarind", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 7500, max: 13500, modal: 10500, isLive: false, noteKn: "ಒಣ ಹುಣಸೆ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Dried tamarind market rate" },
 
-      // 5. ವಿಶೇಷ ಬೆಳೆಗಳು (8)
-      { id: 501, icon: "🐉", kn: "ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್", en: "Dragon Fruit", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "special", min: 9000, max: 15000, modal: 12000, noteKn: "ಒಣಭೂಮಿಗೆ ಸೂಕ್ತ ಹೆಚ್ಚಿನ ಆದಾಯದ ಬೆಳೆ", noteEn: "High-return dryland fruit crop", date: "28/11/2026" },
-      { id: 502, icon: "🫐", kn: "ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ", en: "Blackberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 18000, max: 28000, modal: 23000, noteKn: "ಪ್ರೀಮಿಯಂ ನಗರ ಮಾರುಕಟ್ಟೆ ಹಣ್ಣು", noteEn: "Premium urban specialty berry", date: "28/11/2026" },
-      { id: 503, icon: "🟣", kn: "ಪ್ಯಾಶನ್ ಫ್ರೂಟ್", en: "Passion Fruit", apmcKn: "ಕೊಡಗು APMC • ಕೊಡಗು", apmcEn: "Kodagu APMC • Kodagu", district: "ಕೊಡಗು", cat: "special", min: 7500, max: 12500, modal: 10000, noteKn: "ಜ್ಯೂಸ್ ಮತ್ತು ಪಲ್ಪ್ ಉದ್ಯಮ ಬೇಡಿಕೆ", noteEn: "Juice & pulp industry demand", date: "28/11/2026" },
-      { id: 504, icon: "🍓", kn: "ಸ್ಟ್ರಾಬೆರಿ", en: "Strawberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 16000, max: 25000, modal: 20500, noteKn: "ತಾಜಾ ಪ್ಯಾಕಿಂಗ್ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Fresh punnet retail demand", date: "28/11/2026" },
-      { id: 505, icon: "🥑", kn: "ಅವಕಾಡೊ (ಬೆಣ್ಣೆ ಹಣ್ಣು)", en: "Avocado", apmcKn: "ಚಿಕ್ಕಮಗಳೂರು APMC", apmcEn: "Chikkamagaluru APMC", district: "ಚಿಕ್ಕಮಗಳೂರು", cat: "special", min: 11000, max: 18000, modal: 14500, noteKn: "ಹೆಚ್ಚಿನ ಪೌಷ್ಟಿಕ ವಿಶೇಷ ಹಣ್ಣು", noteEn: "Nutrient-dense specialty fruit", date: "28/11/2026" },
-      { id: 506, icon: "🌿", kn: "ಅಶ್ವಗಂಧ & ಔಷಧೀಯ ಬೆಳೆ", en: "Ashwagandha & Medicinal", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "special", min: 14000, max: 22000, modal: 18000, noteKn: "ಒಣಬೇರು ಆಯುರ್ವೇದ ಮಾರುಕಟ್ಟೆ", noteEn: "Dried root Ayurvedic demand", date: "28/11/2026" },
-      { id: 507, icon: "🌸", kn: "ಮಲ್ಲಿಗೆ ಹೂವು", en: "Jasmine Flower", apmcKn: "ಉಡುಪಿ APMC • ಉಡುಪಿ", apmcEn: "Udupi APMC • Udupi", district: "ಉಡುಪಿ", cat: "special", min: 25000, max: 45000, modal: 34000, noteKn: "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಲ್ಲಿಗೆ", noteEn: "Udupi / Shankarpura jasmine", date: "28/11/2026" },
-      { id: 508, icon: "🍯", kn: "ಸಾವಯವ ಜೇನುತುಪ್ಪ", en: "Natural Honey", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "special", min: 24000, max: 36000, modal: 30000, noteKn: "ಮಲೆನಾಡು ಜೇನು ಉತ್ಪನ್ನ", noteEn: "Malnad honey produce", date: "28/11/2026" }
+      // 5. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & High-Value Crops) - 18
+      { id: 501, icon: "🐉", kn: "ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್", en: "Dragon Fruit", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "special", min: 9000, max: 15000, modal: 12000, isLive: false, noteKn: "ಒಣಭೂಮಿಗೆ ಸೂಕ್ತ ಹೆಚ್ಚಿನ ಆದಾಯದ ಬೆಳೆ", noteEn: "High-return dryland fruit crop" },
+      { id: 502, icon: "🫐", kn: "ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ", en: "Blackberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 18000, max: 28000, modal: 23000, isLive: false, noteKn: "ಪ್ರೀಮಿಯಂ ನಗರ ಮಾರುಕಟ್ಟೆ ಹಣ್ಣು", noteEn: "Premium urban specialty berry" },
+      { id: 503, icon: "🟣", kn: "ಪ್ಯಾಶನ್ ಫ್ರೂಟ್", en: "Passion Fruit", apmcKn: "ಕೊಡಗು APMC • ಕೊಡಗು", apmcEn: "Kodagu APMC • Kodagu", district: "ಕೊಡಗು", cat: "special", min: 7500, max: 12500, modal: 10000, isLive: false, noteKn: "ಜ್ಯೂಸ್ ಮತ್ತು ಪಲ್ಪ್ ಉದ್ಯಮ ಬೇಡಿಕೆ", noteEn: "Juice & pulp industry demand" },
+      { id: 504, icon: "🍓", kn: "ಸ್ಟ್ರಾಬೆರಿ", en: "Strawberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 16000, max: 25000, modal: 20500, isLive: false, noteKn: "ತಾಜಾ ಪ್ಯಾಕಿಂಗ್ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Fresh punnet retail demand" },
+      { id: 505, icon: "🥑", kn: "ಅವಕಾಡೊ (ಬೆಣ್ಣೆ ಹಣ್ಣು)", en: "Avocado", apmcKn: "ಚಿಕ್ಕಮಗಳೂರು APMC", apmcEn: "Chikkamagaluru APMC", district: "ಚಿಕ್ಕಮಗಳೂರು", cat: "special", min: 11000, max: 18000, modal: 14500, isLive: false, noteKn: "ಹೆಚ್ಚಿನ ಪೌಷ್ಟಿಕ ವಿಶೇಷ ಹಣ್ಣು", noteEn: "Nutrient-dense specialty fruit" },
+      { id: 506, icon: "🌿", kn: "ಅಶ್ವಗಂಧ ಔಷಧೀಯ ಬೆಳೆ", en: "Ashwagandha", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "special", min: 14000, max: 22000, modal: 18000, isLive: false, noteKn: "ಒಣಬೇರು ಆಯುರ್ವೇದ ಮಾರುಕಟ್ಟೆ", noteEn: "Dried root Ayurvedic demand" },
+      { id: 507, icon: "🌸", kn: "ಮಲ್ಲಿಗೆ ಹೂವು", en: "Jasmine Flower", apmcKn: "ಉಡುಪಿ APMC • ಉಡುಪಿ", apmcEn: "Udupi APMC • Udupi", district: "ಉಡುಪಿ", cat: "special", min: 25000, max: 45000, modal: 34000, isLive: false, noteKn: "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಲ್ಲಿಗೆ", noteEn: "Udupi / Shankarpura jasmine" },
+      { id: 508, icon: "🌼", kn: "ಚೆಂಡು ಹೂವು", en: "Marigold Flower", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "special", min: 2200, max: 4800, modal: 3300, isLive: false, noteKn: "ಹಬ್ಬ ಮತ್ತು ಹಾರಗಳ ಬೇಡಿಕೆ", noteEn: "Festive & garland flower rate" },
+      { id: 509, icon: "🌹", kn: "ಗುಲಾಬಿ ಹೂವು", en: "Rose Flower", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "special", min: 3500, max: 7500, modal: 5200, isLive: false, noteKn: "ದೈನಂದಿನ ಹೂವಿನ ಮಾರುಕಟ್ಟೆ", noteEn: "Daily flower market demand" },
+      { id: 510, icon: "🌿", kn: "ವೀಳ್ಯದೆಲೆ (ನಾಗವಲ್ಲಿ)", en: "Betel Leaf", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "special", min: 4500, max: 8500, modal: 6400, isLive: false, noteKn: "ಸಾಂಪ್ರದಾಯಿಕ ಪಾನ್ ಎಲೆ ಬೆಳೆ", noteEn: "Traditional betel leaf crop" },
+      { id: 511, icon: "🍯", kn: "ಸಾವಯವ ಜೇನುತುಪ್ಪ", en: "Natural Honey", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "special", min: 24000, max: 36000, modal: 30000, isLive: false, noteKn: "ಮಲೆನಾಡು ಜೇನು ಉತ್ಪನ್ನ", noteEn: "Malnad honey produce" },
+      { id: 512, icon: "🍄", kn: "ಅಣಬೆ (Mushroom)", en: "Mushroom", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 8000, max: 14000, modal: 11000, isLive: false, noteKn: "ಬಟನ್ ಮತ್ತು ಆಯ್ಸ್ಟರ್ ಅಣಬೆ", noteEn: "Fresh mushroom market rate" },
+      { id: 513, icon: "🌿", kn: "ಕೊತ್ತಂಬರಿ ಬೀಜ (ಧನಿಯಾ)", en: "Coriander Seed", apmcKn: "ಗದಗ APMC • ಗದಗ", apmcEn: "Gadag APMC • Gadag", district: "ಗದಗ", cat: "special", min: 6500, max: 9200, modal: 7800, isLive: false, noteKn: "ಮಸಾಲೆ ಬೀಜ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Coriander seed market rate" },
+      { id: 514, icon: "🌿", kn: "ಜೀರಿಗೆ / ಮೆಂತ್ಯ ಬೀಜ", en: "Cumin & Fenugreek Seed", apmcKn: "ವಿಜಯಪುರ APMC • ವಿಜಯಪುರ", apmcEn: "Vijayapura APMC • Vijayapura", district: "ವಿಜಯಪುರ", cat: "special", min: 7000, max: 14500, modal: 10500, isLive: false, noteKn: "ಮಸಾಲೆ ಮತ್ತು ಔಷಧೀಯ ಕಾಳು", noteEn: "Spice & medicinal seed rate" },
+      { id: 515, icon: "🌿", kn: "ಅಲೋವೆರಾ (ಲೋಳೆಸರ)", en: "Aloe Vera", apmcKn: "ಬಳ್ಳಾರಿ APMC • ಬಳ್ಳಾರಿ", apmcEn: "Ballari APMC • Ballari", district: "ಬಳ್ಳಾರಿ", cat: "special", min: 1200, max: 2400, modal: 1800, isLive: false, noteKn: "ಒಣಭೂಮಿಯ ಔಷಧೀಯ ಎಲೆ", noteEn: "Dryland medicinal leaf crop" },
+      { id: 516, icon: "🌿", kn: "ತುಳಸಿ & ನಿಂಬೆಹುಲ್ಲು", en: "Tulsi & Lemongrass", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "special", min: 3000, max: 6000, modal: 4500, isLive: false, noteKn: "ತೈಲ ಮತ್ತು ಹರ್ಬಲ್ ಬೇಡಿಕೆ", noteEn: "Herbal & essential oil crop" },
+      { id: 517, icon: "🌰", kn: "ಫಿಗ್ (ಅಂಜೂರ)", en: "Fig (Anjeer)", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "special", min: 8500, max: 14500, modal: 11200, isLive: false, noteKn: "ತಾಜಾ ಮತ್ತು ಒಣ ಅಂಜೂರ", noteEn: "Fresh & dried fig crop" },
+      { id: 518, icon: "🥝", kn: "ಕಿವಿ ಹಣ್ಣು (Kiwi)", en: "Kiwi Fruit", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 14000, max: 22000, modal: 17800, isLive: false, noteKn: "ವಿಶೇಷ ಹಣ್ಣು ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Specialty fruit market rate" }
+    ];
+
+    const categoryOrder = [
+      { key: "grains", kn: "1. ಧಾನ್ಯ & ಕಾಳು (Grains & Pulses)", en: "1. Grains & Pulses" },
+      { key: "veg", kn: "2. ತರಕಾರಿಗಳು (Vegetables)", en: "2. Vegetables" },
+      { key: "fruit", kn: "3. ಹಣ್ಣುಗಳು (Fruits)", en: "3. Fruits" },
+      { key: "cash", kn: "4. ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು (Commercial Crops)", en: "4. Commercial Crops" },
+      { key: "special", kn: "5. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & Other Crops)", en: "5. Special & Other Crops" }
     ];
 
     const catLabels = {
-      all: { kn: "🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops", en: "🌾 All Crops" },
+      all: { kn: "🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops (ವಿಭಾಗವಾರು)", en: "🌾 All Crops (Order-wise)" },
       grains: { kn: "🌾 ಧಾನ್ಯ & ಕಾಳು / Grains & Pulses", en: "🌾 Grains & Pulses" },
       veg: { kn: "🥬 ತರಕಾರಿಗಳು / Vegetables", en: "🥬 Vegetables" },
       fruit: { kn: "🍌 ಹಣ್ಣುಗಳು / Fruits", en: "🍌 Fruits" },
@@ -765,11 +890,69 @@
       document.querySelector(".filter-panel").scrollIntoView({ behavior: "smooth" });
     }
 
-    function refreshRates() {
-      const el = document.getElementById("updatedLine");
-      el.textContent = lang === "en"
-        ? "Reference rates refreshed • Nov 2026"
-        : "ಮಾದರಿ ದರಗಳು ರಿಫ್ರೆಶ್ ಆಗಿವೆ • ನವೆಂಬರ್ 2026";
+    // ದೈನಂದಿನ ಸರ್ಕಾರಿ ಡೇಟಾ (./rates.json) ಸಿಂಕ್ ಮಾಡುವ ಕಾರ್ಯ
+    async function syncDailyRates(isManualRefresh = false) {
+      currentDateStr = getFormattedDate();
+      const pill = document.getElementById("modePill");
+      const badge = document.getElementById("modeBadge");
+      const line = document.getElementById("updatedLine");
+      const en = lang === "en";
+
+      document.getElementById("liveDatePill").textContent = (en ? "📅 Date: " : "📅 ದಿನಾಂಕ: ") + currentDateStr;
+      isLiveFeedActive = false;
+
+      try {
+        const res = await fetch(`${RATES_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.updatedDate) {
+            currentDateStr = data.updatedDate;
+            document.getElementById("liveDatePill").textContent = (en ? "📅 Date: " : "📅 ದಿನಾಂಕ: ") + currentDateStr;
+          }
+          const govRates = data && data.rates ? data.rates : {};
+          let matchedCount = 0;
+
+          crops.forEach(c => {
+            const liveItem = govRates[String(c.id)] || govRates[c.en.toLowerCase()] || govRates[c.kn];
+            if (liveItem && Number(liveItem.modal) > 0) {
+              c.modal = Number(liveItem.modal);
+              if (Number(liveItem.min) > 0) c.min = Number(liveItem.min);
+              if (Number(liveItem.max) > 0) c.max = Number(liveItem.max);
+              c.isLive = true;
+              matchedCount++;
+            } else {
+              c.isLive = false;
+            }
+          });
+
+          if (matchedCount > 0) {
+            isLiveFeedActive = true;
+            pill.classList.add("live");
+            badge.textContent = en ? `Govt APMC Live (${matchedCount} crops)` : `ಸರ್ಕಾರಿ APMC ಲೈವ್ (${matchedCount} ಬೆಳೆಗಳು)`;
+            line.textContent = en
+              ? `Synced from rates.json • Date: ${currentDateStr} • Estimated rate shown where govt data is unavailable`
+              : `ಸರ್ಕಾರಿ ದತ್ತಾಂಶ ಸಿಂಕ್ ಆಗಿದೆ • ದಿನಾಂಕ: ${currentDateStr} • ಡೇಟಾ ಸಿಗದ ಬೆಳೆಗಳಿಗೆ ಅಂದಾಜು ದರ ತೋರಿಸಲಾಗಿದೆ`;
+          } else {
+            pill.classList.remove("live");
+            badge.textContent = en ? "Estimated Rate Mode" : "ಅಂದಾಜು ದರ ಮೋಡ್";
+            line.textContent = en
+              ? `Date: ${currentDateStr} • No live govt entries in rates.json yet — showing estimated rates for all crops`
+              : `ದಿನಾಂಕ: ${currentDateStr} • ಸದ್ಯಕ್ಕೆ ಎಲ್ಲಾ ಬೆಳೆಗಳಿಗೂ ಅಂದಾಜು ದರ ತೋರಿಸಲಾಗುತ್ತಿದೆ`;
+          }
+          renderCrops();
+          return;
+        }
+      } catch (e) {
+        // rates.json ಇನ್ನೂ ಇಲ್ಲದಿದ್ದರೂ ಯಾವುದೇ ತೊಂದರೆಯಿಲ್ಲ; ಎಲ್ಲಾ ಬೆಳೆಗಳಿಗೆ ಅಂದಾಜು ದರ ತೋರಿಸುತ್ತದೆ
+      }
+
+      pill.classList.remove("live");
+      badge.textContent = en ? "Estimated Rate Mode" : "ಅಂದಾಜು ದರ ಮೋಡ್";
+      line.textContent = (isManualRefresh ? (en ? "Checked • " : "ಪರಿಶೀಲಿಸಲಾಗಿದೆ • ") : "") +
+        (en
+          ? `Date: ${currentDateStr} • Direct govt data unavailable for crops — showing estimated rates`
+          : `ದಿನಾಂಕ: ${currentDateStr} • ಯಾವುದೇ ಬೆಳೆಗೆ ನೇರ ಸರ್ಕಾರಿ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲದಿರುವುದರಿಂದ ಅಂದಾಜು ದರ ತೋರಿಸಲಾಗಿದೆ`);
+      renderCrops();
     }
 
     function shareSite() {
@@ -783,7 +966,8 @@
 
     function shareCrop(item) {
       const kgEst = Math.round(item.modal / 100);
-      const txt = `🌾 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)\n${item.icon} ${item.kn} (${item.en})\n📍 ${item.apmcKn}\nಕನಿಷ್ಠ: ${fmt(item.min)} | ಗರಿಷ್ಠ: ${fmt(item.max)}\nಮಾದರಿ ಬೆಲೆ: ${fmt(item.modal)} / ಕ್ವಿಂಟಾಲ್ (ಅಂದಾಜು ₹${kgEst}/ಕೆ.ಜಿ)\n${window.location.href}`;
+      const rateType = item.isLive ? "ಸರ್ಕಾರಿ APMC ದರ" : "ಅಂದಾಜು ದರ";
+      const txt = `🌾 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)\n${item.icon} ${item.kn} (${item.en})\n📍 ${item.apmcKn}\n📅 ದಿನಾಂಕ: ${currentDateStr}\nಕನಿಷ್ಠ: ${fmt(item.min)} | ಗರಿಷ್ಠ: ${fmt(item.max)}\n${rateType}: ${fmt(item.modal)} / ಕ್ವಿಂಟಾಲ್ (ಅಂದಾಜು ₹${kgEst}/ಕೆ.ಜಿ)\n${window.location.href}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
     }
 
@@ -797,23 +981,78 @@
       const en = lang === "en";
       document.getElementById("langBtn").textContent = en ? "ಕನ್ನಡ" : "EN";
       document.getElementById("brandText").textContent = en ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ";
-      document.getElementById("heroTag").textContent = en ? "🌿 31 Karnataka Districts • Karnataka APMC" : "🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • Karnataka APMC";
+      document.getElementById("heroTag").textContent = en ? "🌿 31 Karnataka Districts • Govt APMC & Estimated Rates" : "🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ಸರ್ಕಾರಿ APMC & ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ದರ";
       document.getElementById("heroH1").textContent = en ? "Today's Market Rates" : "ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ";
       document.getElementById("heroSub").textContent = en
-        ? "Picture-guided rates across Grains, Pulses, Vegetables, Fruits, Commercial & Special Crops"
-        : "Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ದರ ಪಟ್ಟಿ";
-      document.getElementById("refreshBtn").textContent = en ? "↻ Refresh Rates" : "↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh";
-      document.getElementById("modeBadge").textContent = en ? "Reference Rate" : "ಮಾದರಿ ದರ";
+        ? "Picture-guided, order-wise rates across Grains, Pulses, Vegetables, Fruits, Commercial & Special Crops"
+        : "Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ";
+      document.getElementById("refreshBtn").textContent = en ? "↻ Sync Daily Rates" : "↻ ದೈನಂದಿನ ದರ ಪರಿಶೀಲಿಸಿ / Refresh";
+      document.getElementById("liveDatePill").textContent = (en ? "📅 Date: " : "📅 ದಿನಾಂಕ: ") + currentDateStr;
       document.getElementById("secHeading").textContent = en ? "Crop Market Rates" : "ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು";
-      document.getElementById("secSub").textContent = en ? "All crops per Quintal (100 Kg)" : "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)";
-      renderCrops();
+      document.getElementById("secSub").textContent = en ? "All crops per Quintal (100 Kg) • Arranged in order-wise sections" : "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg) • ವಿಭಾಗವಾರು ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಲಾಗಿದೆ";
+      syncDailyRates(false);
+    }
+
+    function buildCardHtml(c, en) {
+      const isSaved = savedIds.includes(c.id);
+      const kgEst = Math.round(c.modal / 100);
+      const liveBadge = c.isLive
+        ? (en ? "📡 Govt APMC Rate" : "📡 ಸರ್ಕಾರಿ APMC ದರ")
+        : (en ? "⚖️ Estimated Rate" : "⚖️ ಅಂದಾಜು ದರ");
+
+      return `
+        <article class="crop-card">
+          <div class="crop-top">
+            <div class="crop-left">
+              <div class="crop-avatar">${c.icon}</div>
+              <div>
+                <div class="crop-name">${en ? c.en : c.kn}</div>
+                <div class="crop-en">${en ? c.kn : c.en}</div>
+                <div class="crop-apmc">📍 ${en ? c.apmcEn : c.apmcKn}</div>
+              </div>
+            </div>
+            <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${c.id})" title="Save">🔖</button>
+          </div>
+
+          <div class="crop-note">${en ? c.noteEn : c.noteKn}</div>
+
+          <div class="minmax-row">
+            <div>
+              <div class="mm-label">${en ? "Min / Qtl" : "ಕನಿಷ್ಠ / ಕ್ವಿಂಟಾಲ್"}</div>
+              <div class="mm-val">${fmt(c.min)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mm-label">${en ? "Max / Qtl" : "ಗರಿಷ್ಠ / ಕ್ವಿಂಟಾಲ್"}</div>
+              <div class="mm-val">${fmt(c.max)}</div>
+            </div>
+          </div>
+
+          <div class="modal-box ${c.isLive ? "" : "est"}">
+            <div>
+              <div class="modal-tag">${liveBadge}</div>
+              <div class="modal-sub">${en ? "Est." : "ಅಂದಾಜು"} ₹${kgEst} / ${en ? "Kg" : "ಕೆ.ಜಿ (Kg)"}</div>
+            </div>
+            <div class="modal-price">${fmt(c.modal)}</div>
+          </div>
+
+          <div class="card-foot-meta">
+            <span>📅 ${currentDateStr}</span>
+            <span>${c.isLive ? (en ? "Live Feed" : "ಲೈವ್ ಡೇಟಾ") : (en ? "Estimated" : "ಅಂದಾಜು")}</span>
+          </div>
+
+          <button class="wa-btn" onclick='shareCrop(${JSON.stringify(c)})'>
+            💬 ${en ? "Share on WhatsApp" : "WhatsApp ನಲ್ಲಿ ಹಂಚಿ / Share"}
+          </button>
+        </article>
+      `;
     }
 
     function renderCrops() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const dist = document.getElementById("districtSelect").value;
       const sort = document.getElementById("sortSelect").value;
-      const grid = document.getElementById("cardsGrid");
+      const container = document.getElementById("cardsContainer");
+      const en = lang === "en";
 
       let list = crops.filter(c => {
         const catOk =
@@ -832,69 +1071,42 @@
       document.getElementById("catBannerNum").textContent = list.length;
       document.getElementById("catBannerTitle").textContent = catLabels[activeCat][lang];
       document.getElementById("savedCount").textContent = savedIds.length;
-      document.getElementById("statCrops").textContent = lang === "en" ? `🌾 ${crops.length} Crops` : `🌾 ${crops.length} ಬೆಳೆಗಳು`;
+      document.getElementById("statCrops").textContent = en ? `🌾 ${crops.length}+ Crops` : `🌾 ${crops.length}+ ಬೆಳೆಗಳು`;
 
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;background:#fff;border-radius:16px;color:#526158;font-weight:700;">${
-          lang === "en" ? "No crops match this filter. Select 'All Districts' to view all crops." : "ಈ ಫಿಲ್ಟರ್‌ಗೆ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಎಲ್ಲಾ ಬೆಳೆಗಳನ್ನು ನೋಡಲು 'ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು' ಆಯ್ಕೆ ಮಾಡಿ."
+        container.innerHTML = `<div style="text-align:center;padding:28px;background:#fff;border-radius:16px;color:#526158;font-weight:700;">${
+          en ? "No crops match this filter. Select 'All Districts' to view all crops." : "ಈ ಫಿಲ್ಟರ್‌ಗೆ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಎಲ್ಲಾ ಬೆಳೆಗಳನ್ನು ನೋಡಲು 'ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು' ಆಯ್ಕೆ ಮಾಡಿ."
         }</div>`;
         return;
       }
 
-      const en = lang === "en";
-      grid.innerHTML = list.map(c => {
-        const isSaved = savedIds.includes(c.id);
-        const kgEst = Math.round(c.modal / 100);
-        return `
-          <article class="crop-card">
-            <div class="crop-top">
-              <div class="crop-left">
-                <div class="crop-avatar">${c.icon}</div>
-                <div>
-                  <div class="crop-name">${en ? c.en : c.kn}</div>
-                  <div class="crop-en">${en ? c.kn : c.en}</div>
-                  <div class="crop-apmc">📍 ${en ? c.apmcEn : c.apmcKn}</div>
-                </div>
+      if (activeCat === "all" && sort === "default") {
+        container.innerHTML = categoryOrder.map(group => {
+          const groupItems = list.filter(item => item.cat === group.key);
+          if (!groupItems.length) return "";
+          return `
+            <section class="order-group">
+              <div class="order-group-header">
+                <div class="order-group-title">${en ? group.en : group.kn}</div>
+                <div class="order-group-count">${groupItems.length} ${en ? "Crops" : "ಬೆಳೆಗಳು"}</div>
               </div>
-              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${c.id})" title="Save">🔖</button>
-            </div>
-
-            <div class="crop-note">${en ? c.noteEn : c.noteKn}</div>
-
-            <div class="minmax-row">
-              <div>
-                <div class="mm-label">${en ? "Min / Qtl" : "ಕನಿಷ್ಠ ಬೆಲೆ Min / Qtl"}</div>
-                <div class="mm-val">${fmt(c.min)}</div>
+              <div class="cards-grid">
+                ${groupItems.map(c => buildCardHtml(c, en)).join("")}
               </div>
-              <div style="text-align:right;">
-                <div class="mm-label">${en ? "Max / Qtl" : "ಗರಿಷ್ಠ ಬೆಲೆ Max / Qtl"}</div>
-                <div class="mm-val">${fmt(c.max)}</div>
-              </div>
-            </div>
-
-            <div class="modal-box">
-              <div>
-                <div class="modal-tag">${en ? "Modal Price" : "ಮಾದರಿ ಬೆಲೆ"}</div>
-                <div class="modal-sub">Modal • ${en ? "Est." : "ಅಂದಾಜು"} ₹${kgEst} / ${en ? "Kg" : "ಕೆ.ಜಿ (Kg)"}</div>
-              </div>
-              <div class="modal-price">${fmt(c.modal)}</div>
-            </div>
-
-            <div class="card-foot-meta">
-              <span>🕒 ${c.date}</span>
-              <span>${en ? "Verified List" : "ಪರಿಶೀಲಿತ ಪಟ್ಟಿ"}</span>
-            </div>
-
-            <button class="wa-btn" onclick='shareCrop(${JSON.stringify(c)})'>
-              💬 ${en ? "Share on WhatsApp" : "WhatsApp ನಲ್ಲಿ ಹಂಚಿ / Share"}
-            </button>
-          </article>
+            </section>
+          `;
+        }).join("");
+      } else {
+        container.innerHTML = `
+          <div class="cards-grid">
+            ${list.map(c => buildCardHtml(c, en)).join("")}
+          </div>
         `;
-      }).join("");
+      }
     }
 
     document.getElementById("savedCount").textContent = savedIds.length;
-    renderCrops();
+    syncDailyRates(false);
   </script>
 </body>
 </html>
