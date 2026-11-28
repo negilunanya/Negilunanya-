@@ -9,49 +9,59 @@
     body {
       font-family: system-ui, -apple-system, "Noto Sans Kannada", Arial, sans-serif;
       background: #f4f6f4;
-      color: #121c16;
+      color: #111b15;
       line-height: 1.5;
     }
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: #ffffff; border-bottom: 1px solid #e2e8e4;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e2e8e4;
       padding: 10px 16px;
     }
     .hdr-in {
-      max-width: 980px; margin: 0 auto;
+      max-width: 1040px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand {
       background: #dcfce7; color: #14532d; border: 1px solid #86efac;
       padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.95rem;
     }
-    .hdr-btns { display: flex; gap: 8px; }
+    .hdr-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-sm {
       padding: 7px 12px; border-radius: 10px; border: 1px solid #d1d5db;
       background: #fff; color: #111827; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 48px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 14px 52px; }
 
-    /* Mixed crops visual banner */
+    /* Mixed crops background photo + green overlay */
     .hero {
-      border-radius: 20px; padding: 24px 20px; color: #fff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      color: #ffffff;
       background:
-        linear-gradient(120deg, rgba(12, 48, 26, 0.92), rgba(21, 128, 61, 0.85)),
-        repeating-linear-gradient(45deg, #166534 0 24px, #15803d 24px 48px, #ca8a04 48px 54px, #166534 54px 78px);
-      box-shadow: 0 8px 22px rgba(20, 83, 45, 0.16);
+        linear-gradient(125deg, rgba(10, 44, 24, 0.86) 0%, rgba(20, 83, 45, 0.78) 55%, rgba(15, 61, 34, 0.84) 100%),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat,
+        linear-gradient(135deg, #0f3d22, #15803d);
+      box-shadow: 0 12px 26px rgba(15, 61, 34, 0.2);
     }
     .hero-pill {
-      display: inline-block; background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.3); padding: 4px 12px;
-      border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
     }
-    .hero h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 0.92rem; opacity: 0.95; margin-bottom: 14px; }
-    .hero-mix {
-      display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; font-weight: 700;
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      font-weight: 800; margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
+    .hero p { font-size: 0.94rem; opacity: 0.96; margin-bottom: 14px; max-width: 680px; }
+    .hero-mix { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; font-weight: 700; }
     .hero-mix span {
-      background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px; border-radius: 999px;
     }
 
     .bar {
@@ -73,12 +83,12 @@
     }
     .box.amber { background: #fefce8; border-color: #fde68a; }
     .search-in {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
+      width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1px solid #d1d5db; font-size: 0.92rem; margin-bottom: 10px;
     }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     select {
-      width: 100%; padding: 9px 10px; border-radius: 10px;
+      width: 100%; padding: 10px 11px; border-radius: 10px;
       border: 1px solid #d1d5db; background: #fff; font-size: 0.85rem; font-weight: 600;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -88,210 +98,4 @@
     }
     .chip.active { background: #15803d; color: #fff; border-color: #15803d; }
 
-    .sec-title { font-size: 1.15rem; font-weight: 800; margin: 12px 0 4px; }
-    .sec-sub { font-size: 0.8rem; color: #526158; margin-bottom: 10px; }
-    .cat-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; border: 1px solid #e2e8e4; padding: 7px 12px;
-      border-radius: 10px; font-weight: 800; font-size: 0.86rem; margin-bottom: 12px;
-    }
-
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 12px; margin-bottom: 20px;
-    }
-    .card {
-      background: #fff; border: 1px solid #e2e8e4; border-radius: 16px;
-      padding: 15px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-left { display: flex; gap: 10px; align-items: center; }
-    .ico {
-      width: 44px; height: 44px; border-radius: 12px; background: #f0fdf4;
-      border: 1px solid #bbf7d0; display: grid; place-items: center; font-size: 1.4rem;
-    }
-    .cname { font-size: 1.02rem; font-weight: 800; }
-    .cen { font-size: 0.78rem; color: #526158; font-weight: 600; }
-    .capmc { font-size: 0.76rem; color: #526158; }
-    .cnote { font-size: 0.75rem; background: #f8faf8; padding: 6px 9px; border-radius: 8px; color: #14532d; }
-    .save-b { background: none; border: none; font-size: 1.1rem; cursor: pointer; }
-
-    .mm {
-      display: flex; justify-content: space-between; border-top: 1px solid #f1f5f9;
-      padding-top: 8px; font-size: 0.8rem;
-    }
-    .mm strong { display: block; font-size: 1rem; color: #111827; }
-
-    .modal-b {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .modal-val { font-size: 1.35rem; font-weight: 800; color: #15803d; }
-    .wa-b {
-      width: 100%; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid #d1d5db; background: #fff; font-weight: 700;
-      font-size: 0.82rem; cursor: pointer;
-    }
-
-    .info-card { margin-bottom: 10px; padding: 11px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fcfdfb; }
-    .info-card h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 3px; }
-    .info-card p { font-size: 0.82rem; color: #4b5563; }
-
-    .fld { margin-bottom: 10px; }
-    .fld label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
-    .fld input, .fld textarea {
-      width: 100%; padding: 9px 11px; border-radius: 10px;
-      border: 1px solid #d1d5db; font-family: inherit; font-size: 0.86rem;
-    }
-    footer { text-align: center; font-size: 0.78rem; color: #526158; padding: 14px; }
-    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="hdr-in">
-      <div class="brand">🌾 ನೇಗಿಲು ನಾಣ್ಯ</div>
-      <div class="hdr-btns">
-        <button type="button" class="btn-sm" id="savedTop">🔖 ಉಳಿಸಿದವು (<span id="savedTopNum">0</span>)</button>
-        <button type="button" class="btn-sm" id="shareTop">🔗 ಹಂಚಿ</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="wrap">
-    <section class="hero">
-      <div class="hero-pill">🌿 ಕರ್ನಾಟಕ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ • APMC</div>
-      <h1>ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
-      <p>ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಸಮಗ್ರ ಮಾರುಕಟ್ಟೆ ದರ ಪಟ್ಟಿ</p>
-      <div class="hero-mix">
-        <span>🌾 ಧಾನ್ಯ & ಕಾಳು</span>
-        <span>🥬 ತರಕಾರಿಗಳು</span>
-        <span>🍌 ಹಣ್ಣುಗಳು</span>
-        <span>🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು</span>
-        <span>✨ ವಿಶೇಷ ಬೆಳೆಗಳು</span>
-      </div>
-    </section>
-
-    <div class="bar">
-      <span class="tag-warn">● ಮಾದರಿ ದರ (ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ / 100 Kg)</span>
-      <button type="button" class="btn-green" id="refreshB">↻ ಹೊಸ ದರ ವರದಿಸಿ</button>
-    </div>
-
-    <div class="box amber">
-      <strong style="display:block; margin-bottom:4px;">ℹ️ ಬೆಳೆ ದರ ಮತ್ತು ಮಾಹಿತಿ</strong>
-      <p style="font-size:0.84rem; color:#374151; margin-bottom:8px;">
-        ಸರ್ಕಾರಿ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ ನಿಧಾನವಾಗಿದ್ದರೂ ಕೆಳಗೆ ನೀಡಿರುವ ಮಾದರಿ/ಅಂದಾಜು ದರಗಳನ್ನು ಗಮನಿಸಿ. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.
-      </p>
-      <button type="button" class="btn-sm" id="retryB">↻ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ</button>
-    </div>
-
-    <section class="box">
-      <input type="text" class="search-in" id="qIn" placeholder="ಬೆಳೆ ಅಥವಾ ಜಿಲ್ಲೆ ಹುಡುಕಿ (ಟೊಮೆಟೊ, ರಾಗಿ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, ತುಮಕೂರು)..." />
-      <div class="two-col">
-        <select id="distSel">
-          <option value="all">📍 ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು</option>
-          <option value="ಬೆಂಗಳೂರು">ಬೆಂಗಳೂರು</option>
-          <option value="ತುಮಕೂರು">ತುಮಕೂರು</option>
-          <option value="ಕೋಲಾರ">ಕೋಲಾರ</option>
-          <option value="ಮೈಸೂರು">ಮೈಸೂರು</option>
-          <option value="ಚಿತ್ರದುರ್ಗ">ಚಿತ್ರದುರ್ಗ</option>
-          <option value="ಧಾರವಾಡ">ಧಾರವಾಡ</option>
-          <option value="ಬೆಳಗಾವಿ">ಬೆಳಗಾವಿ</option>
-          <option value="ಶಿವಮೊಗ್ಗ">ಶಿವಮೊಗ್ಗ</option>
-          <option value="ಕಲಬುರಗಿ">ಕಲಬುರಗಿ</option>
-          <option value="ಹಾಸನ">ಹಾಸನ</option>
-          <option value="ದಾವಣಗೆರೆ">ದಾವಣಗೆರೆ</option>
-        </select>
-        <select id="sortSel">
-          <option value="def">↕️ ಕ್ರಮ: ಸಾಮಾನ್ಯ</option>
-          <option value="high">ಮಾದರಿ ದರ: ಹೆಚ್ಚು → ಕಡಿಮೆ</option>
-          <option value="low">ಮಾದರಿ ದರ: ಕಡಿಮೆ → ಹೆಚ್ಚು</option>
-        </select>
-      </div>
-      <div class="chips" id="catChips">
-        <button type="button" class="chip active" data-c="all">🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು</button>
-        <button type="button" class="chip" data-c="grains">🌾 ಧಾನ್ಯ & ಕಾಳು</button>
-        <button type="button" class="chip" data-c="veg">🥬 ತರಕಾರಿಗಳು</button>
-        <button type="button" class="chip" data-c="fruit">🍌 ಹಣ್ಣುಗಳು</button>
-        <button type="button" class="chip" data-c="cash">🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು</button>
-        <button type="button" class="chip" data-c="special">✨ ವಿಶೇಷ ಬೆಳೆಗಳು</button>
-        <button type="button" class="chip" data-c="saved">🔖 ನನ್ನ ಬೆಳೆಗಳು (<span id="savedChipNum">0</span>)</button>
-      </div>
-    </section>
-
-    <div class="sec-title">ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು (<span id="cntMain">0</span>)</div>
-    <div class="sec-sub">ಎಲ್ಲಾ ದರಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (100 Kg) ಲೆಕ್ಕದಲ್ಲಿವೆ</div>
-    <div class="cat-tag"><span id="catTitle">🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು</span> • <span id="cntSub">0</span></div>
-
-    <div class="grid" id="cropGrid"></div>
-
-    <section class="box">
-      <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">🛡️ ನಂಬಿಕೆ ಮತ್ತು ಸುರಕ್ಷಿತ ನಿರ್ವಹಣೆ</h2>
-      <div class="info-card">
-        <h3>🔒 ವೀಕ್ಷಕರಿಗೆ Read-Only ಸುರಕ್ಷತೆ</h3>
-        <p>ಈ ಪುಟವನ್ನು ನೋಡುವ ವೀಕ್ಷಕರಿಗೆ ಯಾವುದೇ ಬೆಳೆ ಅಥವಾ ದರವನ್ನು ಎಡಿಟ್ ಮಾಡಲು ಅಥವಾ ಡಿಲೀಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್ ಮಾತ್ರ ಕೋಡ್ ಮೂಲಕ ಬದಲಾಯಿಸಬಹುದು.</p>
-      </div>
-      <div class="info-card">
-        <h3>⚖️ ಮಾದರಿ / ಅಂದಾಜು ದರ</h3>
-        <p>ಸರ್ಕಾರಿ APMC ಲಭ್ಯತೆಗೆ ಅನುಗುಣವಾಗಿ ಮಾದರಿ ದರ ತೋರಿಸಲಾಗಿದೆ; ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ದರ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
-      </div>
-    </section>
-
-    <section class="box" id="fbSec">
-      <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:4px;">💬 ರೈತರ ಅಭಿಪ್ರಾಯ / ಸಲಹೆ</h2>
-      <p style="font-size:0.82rem; color:#526158; margin-bottom:10px;">ನಿಮ್ಮ ಸಲಹೆ ಅಥವಾ ದರ ವಿನಂತಿ ನೇರವಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ ಹೋಗುತ್ತದೆ.</p>
-      <form id="fbForm">
-        <div class="fld">
-          <label>ಹೆಸರು / ಊರು (ಐಚ್ಛಿಕ)</label>
-          <input type="text" id="fbN" placeholder="ಉದಾ: ರಮೇಶ್, ಪಾವಗಡ" />
-        </div>
-        <div class="fld">
-          <label>ಬೆಳೆ / ಮಾರುಕಟ್ಟೆ *</label>
-          <input type="text" id="fbC" required placeholder="ಉದಾ: ಟೊಮೆಟೊ, ಕೋಲಾರ" />
-        </div>
-        <div class="fld">
-          <label>ಸಂದೇಶ / ಸಲಹೆ *</label>
-          <textarea id="fbM" rows="3" required placeholder="ನಿಮ್ಮ ಸಲಹೆ ಅಥವಾ ದರ ಮಾಹಿತಿ ಬರೆಯಿರಿ..."></textarea>
-        </div>
-        <button type="submit" class="btn-green" style="width:100%; padding:11px;">🔒 ನೇರವಾಗಿ ಅಡ್ಮಿನ್‌ಗೆ ಕಳುಹಿಸಿ</button>
-      </form>
-    </section>
-  </div>
-
-  <footer>© 2026 ನೇಗಿಲು ನಾಣ್ಯ • ಮಾಹಿತಿ ಮೂಲ: data.gov.in APMC</footer>
-
-  <script>
-    (function () {
-      var FORM_LINK = "https://forms.gle/U6MVGqfc4Xaru76T8";
-      var cat = "all";
-      var saved = [];
-      try {
-        var raw = localStorage.getItem("nn_saved_v1");
-        if (raw) saved = JSON.parse(raw);
-        if (!Array.isArray(saved)) saved = [];
-      } catch (e) { saved = []; }
-
-      var crops = [
-        // ಧಾನ್ಯ & ಕಾಳು
-        { id:1, ico:"🌾", kn:"ರಾಗಿ", en:"Ragi", apmc:"ತುಮಕೂರು APMC", dist:"ತುಮಕೂರು", cat:"grains", min:3600, max:4950, modal:4300, note:"ಒಣಭೂಮಿ ಪ್ರಮುಖ ಆಹಾರ ಧಾನ್ಯ" },
-        { id:2, ico:"🌾", kn:"ಜೋಳ", en:"Jowar", apmc:"ಧಾರವಾಡ APMC", dist:"ಧಾರವಾಡ", cat:"grains", min:3100, max:4400, modal:3800, note:"ಬಿಳಿ ಮತ್ತು ಮಾಲ್ದಂಡಿ ಜೋಳ" },
-        { id:3, ico:"🌽", kn:"ಮೆಕ್ಕೆಜೋಳ", en:"Maize", apmc:"ದಾವಣಗೆರೆ APMC", dist:"ದಾವಣಗೆರೆ", cat:"grains", min:2100, max:2550, modal:2350, note:"ಕೋಳಿ ಆಹಾರ ಮತ್ತು ಕೈಗಾರಿಕಾ ಬೇಡಿಕೆ" },
-        { id:4, ico:"🌾", kn:"ಭತ್ತ", en:"Paddy", apmc:"ಶಿವಮೊಗ್ಗ APMC", dist:"ಶಿವಮೊಗ್ಗ", cat:"grains", min:2400, max:3100, modal:2780, note:"ಸೋನಾ ಮಸೂರಿ / ಮಧ್ಯಮ ಭತ್ತ" },
-        { id:5, ico:"🌾", kn:"ಗೋಧಿ", en:"Wheat", apmc:"ಬೆಳಗಾವಿ APMC", dist:"ಬೆಳಗಾವಿ", cat:"grains", min:2700, max:3500, modal:3100, note:"ಉತ್ತರ ಕರ್ನಾಟಕ ಪ್ರಮುಖ ಧಾನ್ಯ" },
-        { id:6, ico:"🫘", kn:"ತೊಗರಿ", en:"Tur", apmc:"ಕಲಬುರಗಿ APMC", dist:"ಕಲಬುರಗಿ", cat:"grains", min:6800, max:8300, modal:7600, note:"ಪ್ರಮುಖ ಬೇಳೆಕಾಳು ದರ" },
-        { id:7, ico:"🫘", kn:"ಹೆಸರು ಕಾಳು", en:"Green Gram", apmc:"ಧಾರವಾಡ APMC", dist:"ಧಾರವಾಡ", cat:"grains", min:7200, max:8900, modal:8100, note:"ಗುಣಮಟ್ಟದ ಹಸಿರು ಹೆಸರು" },
-        { id:8, ico:"🫘", kn:"ಉದ್ದಿನ ಕಾಳು", en:"Black Gram", apmc:"ಕಲಬುರಗಿ APMC", dist:"ಕಲಬುರಗಿ", cat:"grains", min:7400, max:9100, modal:8300, note:"ಹೆಚ್ಚಿನ ಆಹಾರ ಬೇಡಿಕೆ" },
-        { id:9, ico:"🫘", kn:"ಕಡಲೆ ಕಾಳು", en:"Bengal Gram", apmc:"ಚಿತ್ರದುರ್ಗ APMC", dist:"ಚಿತ್ರದುರ್ಗ", cat:"grains", min:5600, max:6700, modal:6200, note:"ಹಿಂಗಾರು ಪ್ರಮುಖ ಕಾಳು" },
-        { id:10, ico:"🫘", kn:"ಅಲಸಂದೆ / ಹುರುಳಿ", en:"Cowpea / Horse Gram", apmc:"ತುಮಕೂರು APMC", dist:"ತುಮಕೂರು", cat:"grains", min:4800, max:6400, modal:5600, note:"ಬರ ನಿರೋಧಕ ಸಾಂಪ್ರದಾಯಿಕ ಕಾಳು" },
-
-        // ತರಕಾರಿಗಳು
-        { id:11, ico:"🍅", kn:"ಟೊಮೆಟೊ", en:"Tomato", apmc:"ಕೋಲಾರ APMC", dist:"ಕೋಲಾರ", cat:"veg", min:1100, max:2700, modal:1950, note:"ಕೋಲಾರ ಪ್ರಮುಖ ಟೊಮೆಟೊ ಮಾರುಕಟ್ಟೆ" },
-        { id:12, ico:"🧅", kn:"ಈರುಳ್ಳಿ", en:"Onion", apmc:"ಬೆಂಗಳೂರು APMC", dist:"ಬೆಂಗಳೂರು", cat:"veg", min:1800, max:2900, modal:2400, note:"ದಪ್ಪ ಮತ್ತು ಮಧ್ಯಮ ಈರುಳ್ಳಿ" },
-        { id:13, ico:"🥔", kn:"ಆಲೂಗಡ್ಡೆ", en:"Potato", apmc:"ಹಾಸನ APMC", dist:"ಹಾಸನ", cat:"veg", min:1500, max:2250, modal:1850, note:"ಹಾಸನ ಪ್ರಮುಖ ಆವಕ" },
-        { id:14, ico:"🥕", kn:"ಕ್ಯಾರೆಟ್", en:"Carrot", apmc:"ಬೆಂಗಳೂರು APMC", dist:"ಬೆಂಗಳೂರು", cat:"veg", min:2200, max:3600, modal:2900, note:"ತಾಜಾ ತೊಳೆದ ಕ್ಯಾರೆಟ್" },
-        { id:15, ico:"🫛", kn:"ಹಸಿರು ಬೀನ್ಸ್", en:"Beans", apmc:"ಕೋಲಾರ APMC", dist:"ಕೋಲಾರ", cat:"veg", min:2600, max:4200, modal:3400, note:"ದೈನಂದಿನ ಮಾರುಕಟ್ಟೆ ಬೇಡಿಕೆ" },
-        { id:16, ico:"🍆", kn:"ಬದನೆಕಾಯಿ", en:"Brinjal", apmc:"ಮೈಸೂರು APMC", dist:"ಮೈಸೂರು", cat:"veg", min:1400, max:2400, modal:1900, note:"ಗುಂಡು ಮತ್ತು ಉದ್ದ ಬದನೆ" },
-        { id:17, ico:"🥬", kn:"ಎಲೆಕೋಸು & ಹೂಕೋಸು", en:"Cabbage & Cauliflower", apmc:"ಬೆಳಗಾವಿ APMC", dist:"ಬೆಳಗಾವಿ", cat:"veg", min:1200, max:2100, modal:1650, note:"ತಂಪು ಹವಾಮಾನದ ತರಕಾರಿ" },
-        { id:18, ico:"🫑", kn:"ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ", en:"Capsicum", apmc:"ಬೆಂಗಳೂರು APMC", dist:"ಬೆಂಗಳೂರು", cat:"veg", min:2800, max:4600, modal:3700, note:"ಹಸಿರು ಮತ್ತು ಬಣ್ಣದ ಕ್ಯಾಪ್ಸಿಕಂ" },
-        { id:19, ico:"🥒", kn:"ಬೆಂಡೆಕಾಯಿ", en:"Okra", apmc:"ತುಮಕೂರು APMC", dist:"ತುಮಕೂರು", cat:"veg", min:1900, max:3100, modal:2500, note:"ಎಳೆಯ ಹಸಿರು ಬೆಂಡೆಕಾಯಿ" },
-        { id:20, ico:"🌶️", kn:"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ", en:"Green Chilli", apmc:"ಕೋಲಾರ APMC", dist:"ಕೋಲಾರ", cat:"veg", min:2
+    .se
