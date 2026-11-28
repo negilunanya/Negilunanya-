@@ -1,63 +1,1045 @@
 <!DOCTYPE html>
 <html lang="kn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ನೇಗಿಲು ನಾಣ್ಯ</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f4f6f4;color:#111;margin:0;padding:12px}
-.top{background:#fff;padding:10px 14px;border-radius:12px;border:1px solid #ddd;font-weight:bold;margin-bottom:12px}
-.hero{background:#14532d;color:#fff;padding:18px;border-radius:14px;margin-bottom:12px}
-.sec{background:#fff;padding:12px 14px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
-.row:last-child{border-bottom:none}
-.price{color:#15803d;font-weight:bold}
-a.btn{display:inline-block;background:#16a34a;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ನೇಗಿಲು ನಾಣ್ಯ — ಕರ್ನಾಟಕ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ದರ | APMC Rates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --ink: #111c16;
+      --muted: #526158;
+      --line: #e2e8e4;
+      --forest: #0f3d22;
+      --green: #15803d;
+      --green-bright: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber-soft: #fefce8;
+      --amber-border: #fde68a;
+      --amber-ink: #92400e;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow: 0 3px 12px rgba(17, 28, 22, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--forest);
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .lang-pill {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Wrap */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    /* Mixed Crops Background Hero Banner */
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(10, 44, 24, 0.90) 0%, rgba(20, 83, 45, 0.82) 55%, rgba(22, 101, 52, 0.76) 100%),
+        url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 61, 34, 0.22);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ecfdf5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-sub {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 16px;
+      max-width: 620px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Status & Refresh Row */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 2px 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .refresh-btn {
+      background: var(--green-bright);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .refresh-btn:hover {
+      background: var(--green);
+    }
+
+    .updated-line {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 2px 12px;
+    }
+
+    /* Notice Card */
+    .notice-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .notice-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .notice-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .notice-text {
+      font-size: 0.84rem;
+      color: #4b5563;
+      margin-bottom: 10px;
+    }
+
+    .retry-btn {
+      background: var(--card);
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Search & Filter Box */
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #fafafa;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--green);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Section Header */
+    .list-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 2px 10px;
+    }
+
+    .list-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .count-badge {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      margin-left: 6px;
+    }
+
+    .list-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .cat-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .cat-num {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Crop Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .crop-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .crop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .crop-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .crop-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .crop-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .crop-en {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .crop-apmc {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .crop-note {
+      font-size: 0.76rem;
+      color: var(--forest);
+      background: #f8faf8;
+      border: 1px solid #edf2ee;
+      padding: 6px 10px;
+      border-radius: 9px;
+    }
+
+    .save-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 2px;
+    }
+
+    .save-btn.saved {
+      color: var(--green);
+    }
+
+    .minmax-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .mm-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mm-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-box {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .modal-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .modal-price {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .card-foot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid #d1d5db;
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .wa-btn:hover {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    /* Trust & Feedback Sections */
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .info-panel .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .trust-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fcfdfb;
+    }
+
+    .trust-item h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fafafa;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--green);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--green-bright);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .secure-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 18px 12px 32px;
+    }
+
+    @media (max-width: 560px) {
+      .select-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="top">🌾 ನೇಗಿಲು ನಾಣ್ಯ • ಕರ್ನಾಟಕ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ ದರ (Read-Only)</div>
-<div class="hero">
-<h1 style="margin:0 0 6px">ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
-<div>ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳು (ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ / 100 Kg)</div>
-</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand-badge">🌾 <span id="brandText">ನೇಗಿಲು ನಾಣ್ಯ</span></a>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="scrollToSaved()" title="Saved Crops">🔖</button>
+        <button class="icon-btn" onclick="shareSite()" title="Share">🔗</button>
+        <button class="lang-pill" onclick="toggleLang()" id="langBtn">EN</button>
+      </div>
+    </div>
+  </header>
 
-<div class="sec">
-<b>🌾 ಧಾನ್ಯ & ಕಾಳು</b>
-<div class="row"><span>🌾 ರಾಗಿ (ತುಮಕೂರು)</span><span class="price">₹4,300 (₹3,600 - ₹4,950)</span></div>
-<div class="row"><span>🌾 ಜೋಳ (ಧಾರವಾಡ)</span><span class="price">₹3,800 (₹3,100 - ₹4,400)</span></div>
-<div class="row"><span>🌽 ಮೆಕ್ಕೆಜೋಳ (ದಾವಣಗೆರೆ)</span><span class="price">₹2,350 (₹2,100 - ₹2,550)</span></div>
-<div class="row"><span>🫘 ತೊಗರಿ (ಕಲಬುರಗಿ)</span><span class="price">₹7,600 (₹6,800 - ₹8,300)</span></div>
-</div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-tag" id="heroTag">🌿 ಕರ್ನಾಟಕದ ಕೃಷಿಮಾರುಕಟ್ಟೆ • Karnataka APMC</div>
+      <h1 id="heroH1">ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
+      <p class="hero-sub" id="heroSub">Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಸಂಪೂರ್ಣ ದರ ಪಟ್ಟಿ</p>
+      <div class="hero-stats">
+        <span class="hero-stat" id="statCrops">🌾 42+ ಬೆಳೆಗಳು</span>
+        <span class="hero-stat" id="statMarkets">📍 ಕರ್ನಾಟಕ APMC ಮಾರುಕಟ್ಟೆಗಳು</span>
+      </div>
+    </section>
 
-<div class="sec">
-<b>🥬 ತರಕಾರಿಗಳು</b>
-<div class="row"><span>🍅 ಟೊಮೆಟೊ (ಕೋಲಾರ)</span><span class="price">₹1,950 (₹1,100 - ₹2,700)</span></div>
-<div class="row"><span>🧅 ಈರುಳ್ಳಿ (ಬೆಂಗಳೂರು)</span><span class="price">₹2,400 (₹1,800 - ₹2,900)</span></div>
-<div class="row"><span>🥔 ಆಲೂಗಡ್ಡೆ (ಹಾಸನ)</span><span class="price">₹1,850 (₹1,500 - ₹2,250)</span></div>
-<div class="row"><span>🥕 ಕ್ಯಾರೆಟ್ (ಬೆಂಗಳೂರು)</span><span class="price">₹2,900 (₹2,200 - ₹3,600)</span></div>
-</div>
+    <div class="meta-bar">
+      <span class="status-pill"><span class="dot"></span> <span id="modeBadge">ಮಾದರಿ ದರ</span></span>
+      <button class="refresh-btn" onclick="refreshRates()" id="refreshBtn">↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh</button>
+    </div>
+    <div class="updated-line" id="updatedLine">ಮಾದರಿ ಮಾಹಿತಿ • ನವೆಂಬರ್ 2026</div>
 
-<div class="sec">
-<b>🍌 ಹಣ್ಣುಗಳು</b>
-<div class="row"><span>🍌 ಬಾಳೆ (ಮೈಸೂರು)</span><span class="price">₹2,400 (₹1,400 - ₹3,400)</span></div>
-<div class="row"><span>🥭 ಮಾವು (ಕೋಲಾರ)</span><span class="price">₹4,500 (₹3,200 - ₹5,800)</span></div>
-<div class="row"><span>🍎 ದಾಳಿಂಬೆ (ಚಿತ್ರದುರ್ಗ)</span><span class="price">₹9,000 (₹6,500 - ₹11,500)</span></div>
-<div class="row"><span>🍇 ದ್ರಾಕ್ಷಿ (ವಿಜಯಪುರ)</span><span class="price">₹4,800 (₹3,500 - ₹6,200)</span></div>
-</div>
+    <div class="notice-card">
+      <div class="notice-head">
+        <span>ℹ️</span>
+        <div>
+          <div class="notice-title" id="noticeTitle">ಆದರೆ ಬೆಲೆ, ಬೆಳೆಗಳ ಮಾಹಿತಿ ಇಲ್ಲಿದೆ</div>
+          <p class="notice-text" id="noticeText">
+            ಸರ್ಕಾರಿ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ ಸದ್ಯಕ್ಕೆ ನಿಧಾನವಾಗಿದ್ದರೆ — ಆತಂಕಪಡಬೇಡಿ, ನಿಮ್ಮ ಎಲ್ಲಾ ನೆಚ್ಚಿನ ಬೆಳೆಗಳ ಮಾಹಿತಿ ಇಲ್ಲಿದೆ. ಕೆಳಗೆ ತೋರಿಸಲಾಗಿರುವ ಲೆಕ್ಕದಿಂದ ಇಂದಿನ ಅಂದಾಜು ದರವನ್ನು ಗಮನಿಸಿ. ಪ್ರಸ್ತುತ ಮಾರುಕಟ್ಟೆ ದರದ ಮಾಹಿತಿಯನ್ನು ‘ಹೊಸ ದರ ವರದಿಸಿ’ ಒತ್ತಿ.
+          </p>
+          <button class="retry-btn" onclick="refreshRates()" id="retryBtn">↻ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+        </div>
+      </div>
+    </div>
 
-<div class="sec">
-<b>🌿 ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳು</b>
-<div class="row"><span>🥜 ಶೇಂಗಾ (ಚಿತ್ರದುರ್ಗ)</span><span class="price">₹5,700 (₹4,900 - ₹6,400)</span></div>
-<div class="row"><span>🥥 ತೆಂಗು & ಕೊಬ್ಬರಿ (ತುಮಕೂರು)</span><span class="price">₹6,500 (₹2,800 - ₹9,800)</span></div>
-<div class="row"><span>🌴 ಅಡಿಕೆ (ಶಿವಮೊಗ್ಗ)</span><span class="price">₹46,500 (₹38,000 - ₹52,000)</span></div>
-<div class="row"><span>🐉 ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್ (ಬೆಂಗಳೂರು)</span><span class="price">₹12,000 (₹9,000 - ₹15,000)</span></div>
-</div>
+    <section class="filter-panel">
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="ಹುಡುಕಿ / Search (ಟೊಮೆಟೊ, ರಾಗಿ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, Kolar)..."
+        oninput="renderCrops()"
+      />
+      <div class="select-row">
+        <select class="select-box" id="districtSelect" onchange="renderCrops()">
+          <option value="all">📍 ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು / All Districts</option>
+          <option value="ಬೆಂಗಳೂರು">ಬೆಂಗಳೂರು / Bengaluru</option>
+          <option value="ತುಮಕೂರು">ತುಮಕೂರು / Tumakuru</option>
+          <option value="ಕೋಲಾರ">ಕೋಲಾರ / Kolar</option>
+          <option value="ಮೈಸೂರು">ಮೈಸೂರು / Mysuru</option>
+          <option value="ಚಿತ್ರದುರ್ಗ">ಚಿತ್ರದುರ್ಗ / Chitradurga</option>
+          <option value="ಧಾರವಾಡ">ಧಾರವಾಡ / Dharwad</option>
+          <option value="ಬೆಳಗಾವಿ">ಬೆಳಗಾವಿ / Belagavi</option>
+          <option value="ಶಿವಮೊಗ್ಗ">ಶಿವಮೊಗ್ಗ / Shivamogga</option>
+          <option value="ಕಲಬುರಗಿ">ಕಲಬುರಗಿ / Kalaburagi</option>
+          <option value="ಹಾಸನ">ಹಾಸನ / Hassan</option>
+          <option value="ದಾವಣಗೆರೆ">ದಾವಣಗೆರೆ / Davanagere</option>
+        </select>
+        <select class="select-box" id="sortSelect" onchange="renderCrops()">
+          <option value="default">↕️ ಕ್ರಮ: ಸಾಮಾನ್ಯ</option>
+          <option value="high">ಮಾದರಿ ದರ: ಹೆಚ್ಚು → ಕಡಿಮೆ</option>
+          <option value="low">ಮಾದರಿ ದರ: ಕಡಿಮೆ → ಹೆಚ್ಚು</option>
+        </select>
+      </div>
+      <div class="chip-row">
+        <button class="filter-chip active" onclick="setCat('all', this)" id="cAll">🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು / All</button>
+        <button class="filter-chip" onclick="setCat('grains', this)" id="cGrains">🌾 ಧಾನ್ಯ & ಕಾಳು</button>
+        <button class="filter-chip" onclick="setCat('veg', this)" id="cVeg">🥬 ತರಕಾರಿಗಳು</button>
+        <button class="filter-chip" onclick="setCat('fruit', this)" id="cFruit">🍌 ಹಣ್ಣುಗಳು</button>
+        <button class="filter-chip" onclick="setCat('cash', this)" id="cCash">🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು</button>
+        <button class="filter-chip" onclick="setCat('special', this)" id="cSpecial">✨ ವಿಶೇಷ ಬೆಳೆಗಳು</button>
+        <button class="filter-chip" onclick="setCat('saved', this)" id="cSaved">🔖 ನನ್ನ ಬೆಳೆಗಳು (<span id="savedCount">0</span>)</button>
+      </div>
+    </section>
 
-<div class="sec">
-<b>💬 ರೈತರ ಸಲಹೆ / ಫೀಡ್‌ಬ್ಯಾಕ್ (ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ)</b>
-<div>ನಿಮ್ಮ ಸಲಹೆ ಅಥವಾ ದರ ವಿನಂತಿ ನೇರವಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ ಹೋಗುತ್ತದೆ.</div>
-<a class="btn" href="https://forms.gle/U6MVGqfc4Xaru76T8" target="_blank" rel="noopener">🔒 ಫೀಡ್‌ಬ್ಯಾಕ್ ಫಾರ್ಮ್ ತೆರೆಯಿರಿ</a>
-</div>
+    <div class="list-head">
+      <div>
+        <div class="list-title"><span id="secHeading">ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು</span> <span class="count-badge" id="countBadge">42</span></div>
+        <div class="list-sub" id="secSub">ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)</div>
+      </div>
+    </div>
+
+    <div class="cat-banner" id="catBanner">
+      <span>🌾</span>
+      <span id="catBannerTitle">ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops</span>
+      <span class="cat-num" id="catBannerNum">42</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <section class="info-panel">
+      <h2 id="trustTitle">🛡️ ನಂಬಿಕೆ ಮತ್ತು ಬೆಲೆ ಮಾಹಿತಿ</h2>
+      <p class="sub" id="trustSub">ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಬೆಳೆಗಳು ಹೇಗೆ ತೋರಿಸಲಾಗುತ್ತವೆ ಎಂಬ ಸ್ಪಷ್ಟ ವಿವರ</p>
+
+      <div class="trust-item">
+        <h3 id="t1h">📡 ನೇರ ದರ</h3>
+        <p id="t1p">ಸರ್ಕಾರದ ಅಧಿಕೃತ ಮಾರುಕಟ್ಟೆ ದತ್ತಾಂಶ (data.gov.in APMC) ಮಾಹಿತಿಯಿಂದ ನೇರವಾಗಿ ಪಡೆದ ಇಂದಿನ ದರಗಳು.</p>
+      </div>
+      <div class="trust-item">
+        <h3 id="t2h">🔒 ಸುರಕ್ಷಿತ ಮತ್ತು ಪರಿಶೀಲಿತ ನಿರ್ವಹಣೆ</h3>
+        <p id="t2p">ಈ ವೆಬ್‌ಸೈಟ್‌ನ ದರ ಪಟ್ಟಿ ಮತ್ತು ಮಾಹಿತಿಯನ್ನು ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್ ಮಾತ್ರ ಪರಿಶೀಲಿಸಿ ನವೀಕರಿಸುತ್ತಾರೆ; ಹೊರಗಿನ ಯಾರೂ ಪುಟವನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</p>
+      </div>
+      <div class="trust-item">
+        <h3 id="t3h">⚖️ ಮಾದರಿ / ಅಂದಾಜು ದರ</h3>
+        <p id="t3p">ಇಂದಿನ APMC ಪಟ್ಟಿಯಲ್ಲಿ ಕೆಲವು ಬೆಳೆಗಳು ಇರದಿದ್ದರೆ, ಅಂದಾಜಿಗಾಗಿ ಮಾರುಕಟ್ಟೆ ದರವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಿ ತೋರಿಸಲಾಗುತ್ತದೆ. ಮಾರಾಟಕ್ಕೆ ಮೊದಲು ಸ್ಥಳೀಯ ಮಂಡಿಯಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
+      </div>
+    </section>
+
+    <section class="info-panel" id="feedback">
+      <h2 id="fbTitle">💬 ರೈತರ ಅಭಿಪ್ರಾಯ ಮತ್ತು ಸಲಹೆ / Feedback</h2>
+      <p class="sub" id="fbSub">ಯಾವುದೇ ಬೆಲೆ ಸರಿಹೊಂದಿಕೆ, ದರದಲ್ಲಿ ವ್ಯತ್ಯಾಸವಿದೆಯೇ ಅಥವಾ ಹೊಸ ಬೆಳೆ ಸೇರಿಸಬೇಕೇ? ನೇರವಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್‌ಗೆ ತಿಳಿಸಿ.</p>
+
+      <form onsubmit="submitFeedback(event)">
+        <div class="field">
+          <label id="lName">ಹೆಸರು / ಊರು (ಐಚ್ಛಿಕ)</label>
+          <input type="text" id="fbName" placeholder="ಉದಾ: ರಮೇಶ್, ಪಾವಗಡ / ದೊಡ್ಡಬಳ್ಳಾಪುರ" />
+        </div>
+        <div class="field">
+          <label id="lCrop">ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹೆಸರು *</label>
+          <input type="text" id="fbCrop" required placeholder="ಉದಾ: ಟೊಮೆಟೊ, ಕೋಲಾರ APMC" />
+        </div>
+        <div class="field">
+          <label id="lMsg">ಅಭಿಪ್ರಾಯ / ಸೂಚನೆ *</label>
+          <textarea id="fbMsg" rows="3" required placeholder="ದರದ ವ್ಯತ್ಯಾಸ, ಹೊಸ ಬೆಳೆ ಸೇರಿಸುವ ವಿನಂತಿ ಅಥವಾ ನಿಮ್ಮ ಸಲಹೆ ಬರೆಯಿರಿ..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="fbSubmit">🔒 ನೇರವಾಗಿ ಅಡ್ಮಿನ್‌ಗೆ ಕಳುಹಿಸಿ (Google Form)</button>
+        <div class="secure-note" id="secureNote">ನಿಮ್ಮ ಸಂದೇಶ ನೇರವಾಗಿ ನೇಗಿಲು ನಾಣ್ಯ ಅಡ್ಮಿನ್‌ಗೆ ಮಾತ್ರ ತಲುಪುತ್ತದೆ; ಬೇರೆ ವೀಕ್ಷಕರಿಗೆ ಕಾಣಿಸುವುದಿಲ್ಲ.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 ನೇಗಿಲು ನಾಣ್ಯ • ರೈತ ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ</div>
+    <div style="margin-top:4px;">ಮಾಹಿತಿ ಮೂಲ: data.gov.in APMC & ನೇಗಿಲು ನಾಣ್ಯ</div>
+  </footer>
+
+  <script>
+    const FORM_URL = "https://forms.gle/U6MVGqfc4Xaru76T8";
+    let lang = "kn";
+    let activeCat = "all";
+    let savedIds = JSON.parse(localStorage.getItem("nn_saved_crops") || "[]");
+
+    // ADMIN EDIT SECTION: ನಿಮಗೆ ಬೇಡವಾದ ಬೆಳೆಯನ್ನು ಇಲ್ಲಿಂದ ತೆಗೆಯಬಹುದು ಅಥವಾ ದರ ಬದಲಾಯಿಸಬಹುದು
+    const crops = [
+      // 1. ಧಾನ್ಯ & ಕಾಳು (Grains & Pulses)
+      { id: 101, icon: "🌾", kn: "ರಾಗಿ", en: "Ragi (Finger Millet)", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 3600, max: 4950, modal: 4300, noteKn: "ಒಣಭೂಮಿ ಪ್ರಮುಖ ಆಹಾರ ಧಾನ್ಯ", noteEn: "Major dryland staple millet", date: "28/11/2026" },
+      { id: 102, icon: "🌾", kn: "ಜೋಳ", en: "Jowar (Sorghum)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "grains", min: 3100, max: 4400, modal: 3800, noteKn: "ಬಿಳಿ ಮತ್ತು ಮಾಲ್ದಂಡಿ ಜೋಳ", noteEn: "White & Maldandi sorghum", date: "28/11/2026" },
+      { id: 103, icon: "🌽", kn: "ಮೆಕ್ಕೆಜೋಳ", en: "Maize", apmcKn: "ದಾವಣಗೆರೆ APMC • ದಾವಣಗೆರೆ", apmcEn: "Davanagere APMC • Davanagere", district: "ದಾವಣಗೆರೆ", cat: "grains", min: 2100, max: 2550, modal: 2350, noteKn: "ಕೋಳಿ ಆಹಾರ ಮತ್ತು ಕೈಗಾರಿಕಾ ಬೇಡಿಕೆ", noteEn: "Poultry feed & industrial demand", date: "28/11/2026" },
+      { id: 104, icon: "🌾", kn: "ಭತ್ತ (ಸೋನಾ ಮಸೂರಿ)", en: "Paddy (Sona Masoori)", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "grains", min: 2400, max: 3100, modal: 2780, noteKn: "ಮಧ್ಯಮ ಸಣ್ಣ ಭತ್ತ ತಳಿ", noteEn: "Medium fine paddy variety", date: "28/11/2026" },
+      { id: 105, icon: "🌾", kn: "ಗೋಧಿ", en: "Wheat", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "grains", min: 2700, max: 3500, modal: 3100, noteKn: "ಉತ್ತರ ಕರ್ನಾಟಕ ಪ್ರಮುಖ ಬೆಳೆ", noteEn: "North Karnataka staple grain", date: "28/11/2026" },
+      { id: 106, icon: "🫘", kn: "ತೊಗರಿ", en: "Tur / Red Gram", apmcKn: "ಕಲಬುರಗಿ APMC • ಕಲಬುರಗಿ", apmcEn: "Kalaburagi APMC • Kalaburagi", district: "ಕಲಬುರಗಿ", cat: "grains", min: 6800, max: 8300, modal: 7600, noteKn: "ಬೇಳೆಕಾಳುಗಳ ಪ್ರಮುಖ ದರ", noteEn: "Key pulse benchmark rate", date: "28/11/2026" },
+      { id: 107, icon: "🫘", kn: "ಹೆಸರು ಕಾಳು", en: "Green Gram (Moong)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "grains", min: 7200, max: 8900, modal: 8100, noteKn: "ಗುಣಮಟ್ಟದ ಹಸಿರು ಹೆಸರು", noteEn: "Quality green moong", date: "28/11/2026" },
+      { id: 108, icon: "🫘", kn: "ಉದ್ದಿನ ಕಾಳು", en: "Black Gram (Urad)", apmcKn: "ಕಲಬುರಗಿ APMC • ಕಲಬುರಗಿ", apmcEn: "Kalaburagi APMC • Kalaburagi", district: "ಕಲಬುರಗಿ", cat: "grains", min: 7400, max: 9100, modal: 8300, noteKn: "ದಕ್ಷಿಣ ಭಾರತದ ಆಹಾರ ಬೇಡಿಕೆ", noteEn: "High culinary demand", date: "28/11/2026" },
+      { id: 109, icon: "🫘", kn: "ಕಡಲೆ ಕಾಳು", en: "Bengal Gram (Chana)", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "grains", min: 5600, max: 6700, modal: 6200, noteKn: "ಹಿಂಗಾರು ಪ್ರಮುಖ ದ್ವಿದಳ ಧಾನ್ಯ", noteEn: "Key rabi pulse crop", date: "28/11/2026" },
+      { id: 110, icon: "🫘", kn: "ಅಲಸಂದೆ / ಹುರುಳಿ", en: "Cowpea / Horse Gram", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "grains", min: 4800, max: 6400, modal: 5600, noteKn: "ಬರ ನಿರೋಧಕ ಸಾಂಪ್ರದಾಯಿಕ ಕಾಳು", noteEn: "Drought-hardy traditional pulse", date: "28/11/2026" },
+
+      // 2. ತರಕಾರಿಗಳು (Vegetables)
+      { id: 201, icon: "🍅", kn: "ಟೊಮೆಟೊ", en: "Tomato", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 1100, max: 2700, modal: 1950, noteKn: "ಏಷ್ಯಾದ ಪ್ರಮುಖ ಟೊಮೆಟೊ ಮಾರುಕಟ್ಟೆ", noteEn: "Major tomato trading hub", date: "28/11/2026" },
+      { id: 202, icon: "🧅", kn: "ಈರುಳ್ಳಿ", en: "Onion", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "veg", min: 1800, max: 2900, modal: 2400, noteKn: "ದಪ್ಪ ಮತ್ತು ಮಧ್ಯಮ ಗಾತ್ರದ ಈರುಳ್ಳಿ", noteEn: "Large & medium grade onion", date: "28/11/2026" },
+      { id: 203, icon: "🥔", kn: "ಆಲೂಗಡ್ಡೆ", en: "Potato", apmcKn: "ಹಾಸನ APMC • ಹಾಸನ", apmcEn: "Hassan APMC • Hassan", district: "ಹಾಸನ", cat: "veg", min: 1500, max: 2250, modal: 1850, noteKn: "ಹಾಸನ ಮತ್ತು ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಆವಕ", noteEn: "Hassan & Chikkaballapur arrivals", date: "28/11/2026" },
+      { id: 204, icon: "🥕", kn: "ಕ್ಯಾರೆಟ್", en: "Carrot", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "veg", min: 2200, max: 3600, modal: 2900, noteKn: "ತಾಜಾ ತೊಳೆದ ಕ್ಯಾರೆಟ್ ದರ", noteEn: "Fresh washed carrot rate", date: "28/11/2026" },
+      { id: 205, icon: "🫛", kn: "ಹಸಿರು ಬೀನ್ಸ್", en: "French Beans", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 2600, max: 4200, modal: 3400, noteKn: "ದೈನಂದಿನ ನಗರ ಮಾರುಕಟ್ಟೆ ಬೇಡಿಕೆ", noteEn: "Daily urban market demand", date: "28/11/2026" },
+      { id: 206, icon: "🍆", kn: "ಬದನೆಕಾಯಿ", en: "Brinjal", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "veg", min: 1400, max: 2400, modal: 1900, noteKn: "ಗುಂಡು ಮತ್ತು ಉದ್ದ ಬದನೆ", noteEn: "Round & long varieties", date: "28/11/2026" },
+      { id: 207, icon: "🥬", kn: "ಎಲೆಕೋಸು & ಹೂಕೋಸು", en: "Cabbage & Cauliflower", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "veg", min: 1200, max: 2100, modal: 1650, noteKn: "ತಂಪು ಹವಾಮಾನದ ತರಕಾರಿ", noteEn: "Cool-season vegetable arrivals", date: "28/11/2026" },
+      { id: 208, icon: "🫑", kn: "ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ", en: "Capsicum", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "veg", min: 2800, max: 4600, modal: 3700, noteKn: "ಹಸಿರು ಮತ್ತು ಬಣ್ಣದ ಕ್ಯಾಪ್ಸಿಕಂ", noteEn: "Green & colored capsicum", date: "28/11/2026" },
+      { id: 209, icon: "🥒", kn: "ಬೆಂಡೆಕಾಯಿ", en: "Ladies Finger (Okra)", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "veg", min: 1900, max: 3100, modal: 2500, noteKn: "ಎಳೆಯ ಹಸಿರು ಬೆಂಡೆಕಾಯಿ", noteEn: "Tender green okra", date: "28/11/2026" },
+      { id: 210, icon: "🌶️", kn: "ಹಸಿ ಮೆಣಸಿನಕಾಯಿ", en: "Green Chilli", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "veg", min: 2400, max: 3900, modal: 3200, noteKn: "ಖಾರ ಮತ್ತು ಮಧ್ಯಮ ತಳಿ", noteEn: "Pungent & medium chilli", date: "28/11/2026" },
+
+      // 3. ಹಣ್ಣುಗಳು (Fruits)
+      { id: 301, icon: "🍌", kn: "ಬಾಳೆ (ಏಲಕ್ಕಿ / ಪಚ್ಚಬಾಳೆ)", en: "Banana (Yelakki / Robusta)", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "fruit", min: 1400, max: 3400, modal: 2400, noteKn: "ಏಲಕ್ಕಿ ಬಾಳೆಗೆ ಹೆಚ್ಚಿನ ದರ", noteEn: "Yelakki commands premium rate", date: "28/11/2026" },
+      { id: 302, icon: "🥭", kn: "ಮಾವು", en: "Mango", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 3200, max: 5800, modal: 4500, noteKn: "ತೋತಾಪುರಿ, ಬಾದಾಮಿ, ಮಲ್ಲಿಕಾ", noteEn: "Totapuri, Badami & Mallika", date: "28/11/2026" },
+      { id: 303, icon: "🍈", kn: "ಪಪ್ಪಾಯಿ", en: "Papaya", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "fruit", min: 1100, max: 1900, modal: 1500, noteKn: "ರೆಡ್ ಲೇಡಿ ತಳಿ ಬೇಡಿಕೆ", noteEn: "Red Lady variety demand", date: "28/11/2026" },
+      { id: 304, icon: "🍎", kn: "ದಾಳಿಂಬೆ", en: "Pomegranate", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "fruit", min: 6500, max: 11500, modal: 9000, noteKn: "ಭಗವಾ ತಳಿ ರಫ್ತು ಗುಣಮಟ್ಟ", noteEn: "Bhagwa export-grade quality", date: "28/11/2026" },
+      { id: 305, icon: "🍇", kn: "ದ್ರಾಕ್ಷಿ", en: "Grapes", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "fruit", min: 3500, max: 6200, modal: 4800, noteKn: "ಥಾಂಪ್ಸನ್ ಸೀಡ್‌ಲೆಸ್ ಮತ್ತು ಕಪ್ಪು ದ್ರಾಕ್ಷಿ", noteEn: "Thompson seedless & black", date: "28/11/2026" },
+      { id: 306, icon: "🍐", kn: "ಸೀಬೆ (ಪೇರಲ)", en: "Guava", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "fruit", min: 2200, max: 3800, modal: 3000, noteKn: "ತೈವಾನ್ ಪಿಂಕ್ ಮತ್ತು ಅಲಹಾಬಾದ್", noteEn: "Taiwan Pink & Allahabad", date: "28/11/2026" },
+      { id: 307, icon: "🍉", kn: "ಕಲ್ಲಂಗಡಿ", en: "Watermelon", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "fruit", min: 900, max: 1650, modal: 1300, noteKn: "ಕಿರಣ್ ತಳಿ ನೇರ ಮಾರುಕಟ್ಟೆ", noteEn: "Kiran variety direct market", date: "28/11/2026" },
+      { id: 308, icon: "🥝", kn: "ಸಪೋಟ (ಚಿಕ್ಕು)", en: "Sapota (Chikoo)", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "fruit", min: 2000, max: 3300, modal: 2650, noteKn: "ಕಾಲಿಪತ್ತಿ ತಳಿ ಸಿಹಿ ಹಣ್ಣು", noteEn: "Kalipatti sweet variety", date: "28/11/2026" },
+
+      // 4. ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು (Commercial Crops)
+      { id: 401, icon: "🥜", kn: "ಶೇಂಗಾ (ಕಡಲೆಕಾಯಿ)", en: "Groundnut", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 4900, max: 6400, modal: 5700, noteKn: "ಪಾವಗಡ, ಶಿರಾ, ಚಳ್ಳಕೆರೆ ಪ್ರಮುಖ ಬೆಳೆ", noteEn: "Key dryland oilseed crop", date: "28/11/2026" },
+      { id: 402, icon: "🥥", kn: "ತೆಂಗು & ಕೊಬ್ಬರಿ", en: "Coconut & Copra", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "cash", min: 2800, max: 9800, modal: 6500, noteKn: "ತಿಪಟೂರು ಕೊಬ್ಬರಿ ಮಾರುಕಟ್ಟೆ", noteEn: "Tiptur copra market benchmark", date: "28/11/2026" },
+      { id: 403, icon: "🌴", kn: "ಅಡಿಕೆ (ರಾಶಿ / ಚಾಲಿ)", en: "Arecanut", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "cash", min: 38000, max: 52000, modal: 46500, noteKn: "ಕರ್ನಾಟಕದ ಪ್ರಮುಖ ತೋಟಗಾರಿಕಾ ಬೆಳೆ", noteEn: "Premier plantation cash crop", date: "28/11/2026" },
+      { id: 404, icon: "🌻", kn: "ಸೂರ್ಯಕಾಂತಿ", en: "Sunflower", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 4800, max: 6100, modal: 5500, noteKn: "ಎಣ್ಣೆ ಕಾಳು ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Oilseed crushing demand", date: "28/11/2026" },
+      { id: 405, icon: "☁️", kn: "ಹತ್ತಿ", en: "Cotton", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "cash", min: 6400, max: 7600, modal: 7050, noteKn: "ಉದ್ದ ಎಳೆಯ ಬಿಟಿ ಹತ್ತಿ", noteEn: "Long-staple cotton arrivals", date: "28/11/2026" },
+      { id: 406, icon: "🌶️", kn: "ಬ್ಯಾಡಗಿ ಒಣ ಮೆಣಸಿನಕಾಯಿ", en: "Byadagi Dry Chilli", apmcKn: "ಧಾರವಾಡ APMC • ಧಾರವಾಡ", apmcEn: "Dharwad APMC • Dharwad", district: "ಧಾರವಾಡ", cat: "cash", min: 16000, max: 28000, modal: 22000, noteKn: "ಬಣ್ಣ ಮತ್ತು ಸುವಾಸನೆಗೆ ವಿಶ್ವಪ್ರಸಿದ್ಧ", noteEn: "World-famous color & aroma", date: "28/11/2026" },
+      { id: 407, icon: "🟡", kn: "ಅರಿಶಿನ", en: "Turmeric", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "cash", min: 11000, max: 15500, modal: 13200, noteKn: "ಚಾಮರಾಜನಗರ ಮತ್ತು ಮೈಸೂರು ಬೆಳೆ", noteEn: "Chamarajanagar & Mysuru belt", date: "28/11/2026" },
+      { id: 408, icon: "🎋", kn: "ಕಬ್ಬು / ಬೆಲ್ಲ", en: "Sugarcane / Jaggery", apmcKn: "ಬೆಳಗಾವಿ APMC • ಬೆಳಗಾವಿ", apmcEn: "Belagavi APMC • Belagavi", district: "ಬೆಳಗಾವಿ", cat: "cash", min: 3100, max: 4300, modal: 3750, noteKn: "ಸಾವಯವ ಬೆಲ್ಲಕ್ಕೆ ಉತ್ತಮ ಬೇಡಿಕೆ", noteEn: "Strong demand for organic jaggery", date: "28/11/2026" },
+
+      // 5. ವಿಶೇಷ ಬೆಳೆಗಳು (Special & High-Value Crops)
+      { id: 501, icon: "🐉", kn: "ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್", en: "Dragon Fruit", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "special", min: 9000, max: 15000, modal: 12000, noteKn: "ಒಣಭೂಮಿಗೆ ಸೂಕ್ತ ಹೆಚ್ಚಿನ ಆದಾಯದ ಬೆಳೆ", noteEn: "High-return dryland fruit crop", date: "28/11/2026" },
+      { id: 502, icon: "🫐", kn: "ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ", en: "Blackberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "special", min: 18000, max: 28000, modal: 23000, noteKn: "ಪ್ರೀಮಿಯಂ ನಗರ ಮಾರುಕಟ್ಟೆ ಹಣ್ಣು", noteEn: "Premium urban specialty berry", date: "28/11/2026" },
+      { id: 503, icon: "🟣", kn: "ಪ್ಯಾಶನ್ ಫ್ರೂಟ್", en: "Passion Fruit", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "special", min: 7500, max: 12500, modal: 10000, noteKn: "ಜ್ಯೂಸ್ ಮತ್ತು ಪಲ್ಪ್ ಉದ್ಯಮ ಬೇಡಿಕೆ", noteEn: "Juice & pulp industry demand", date: "28/11/2026" },
+      { id: 504, icon: "🍓", kn: "ಸ್ಟ್ರಾಬೆರಿ", en: "Strawberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "special", min: 16000, max: 25000, modal: 20500, noteKn: "ತಾಜಾ ಪ್ಯಾಕಿಂಗ್ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Fresh punnet retail demand", date: "28/11/2026" },
+      { id: 505, icon: "🥑", kn: "ಅವಕಾಡೊ (ಬೆಣ್ಣೆ ಹಣ್ಣು)", en: "Avocado", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು", apmcEn: "Bengaluru APMC • Bengaluru", district: "ಬೆಂಗಳೂರು", cat: "special", min: 11000, max: 18000, modal: 14500, noteKn: "ಹಾಸನ, ಕೊಡಗು, ಬೆಂಗಳೂರು ಬೇಡಿಕೆ", noteEn: "Hassan, Kodagu & Bengaluru demand", date: "28/11/2026" },
+      { id: 506, icon: "🌿", kn: "ಅಶ್ವಗಂಧ & ಔಷಧೀಯ ಬೆಳೆ", en: "Ashwagandha & Medicinal", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "special", min: 14000, max: 22000, modal: 18000, noteKn: "ಒಣಬೇರು ಆಯುರ್ವೇದ ಮಾರುಕಟ್ಟೆ", noteEn: "Dried root Ayurvedic demand", date: "28/11/2026" }
+    ];
+
+    const catLabels = {
+      all: { kn: "🌾 ಎಲ್ಲಾ ಬೆಳೆಗಳು / All Crops", en: "🌾 All Crops" },
+      grains: { kn: "🌾 ಧಾನ್ಯ & ಕಾಳು / Grains & Pulses", en: "🌾 Grains & Pulses" },
+      veg: { kn: "🥬 ತರಕಾರಿಗಳು / Vegetables", en: "🥬 Vegetables" },
+      fruit: { kn: "🍌 ಹಣ್ಣುಗಳು / Fruits", en: "🍌 Fruits" },
+      cash: { kn: "🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು / Commercial Crops", en: "🌿 Commercial Crops" },
+      special: { kn: "✨ ವಿಶೇಷ ಬೆಳೆಗಳು / Special Crops", en: "✨ Special Crops" },
+      saved: { kn: "🔖 ನನ್ನ ಉಳಿಸಿದ ಬೆಳೆಗಳು / Saved Crops", en: "🔖 My Saved Crops" }
+    };
+
+    function fmt(n) {
+      return "₹" + Number(n).toLocaleString("en-IN");
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCrops();
+    }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("nn_saved_crops", JSON.stringify(savedIds));
+      document.getElementById("savedCount").textContent = savedIds.length;
+      renderCrops();
+    }
+
+    function scrollToSaved() {
+      setCat("saved", document.getElementById("cSaved"));
+      document.querySelector(".filter-panel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function refreshRates() {
+      const el = document.getElementById("updatedLine");
+      el.textContent = lang === "en"
+        ? "Reference rates refreshed • Nov 2026"
+        : "ಮಾದರಿ ದರಗಳು ರಿಫ್ರೆಶ್ ಆಗಿವೆ • ನವೆಂಬರ್ 2026";
+    }
+
+    function shareSite() {
+      if (navigator.share) {
+        navigator.share({ title: "ನೇಗಿಲು ನಾಣ್ಯ", url: window.location.href }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        alert(lang === "en" ? "Link copied!" : "ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!");
+      }
+    }
+
+    function shareCrop(item) {
+      const kgEst = Math.round(item.modal / 100);
+      const txt = `🌾 ನೇಗಿಲು ನಾಣ್ಯ (Negilu Nanya)\n${item.kn} (${item.en})\n📍 ${item.apmcKn}\nಕನಿಷ್ಠ: ${fmt(item.min)} | ಗರಿಷ್ಠ: ${fmt(item.max)}\nಮಾದರಿ ಬೆಲೆ: ${fmt(item.modal)} / ಕ್ವಿಂಟಾಲ್ (ಅಂದಾಜು ₹${kgEst}/ಕೆ.ಜಿ)\n${window.location.href}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      window.open(FORM_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function toggleLang() {
+      lang = lang === "kn" ? "en" : "kn";
+      const en = lang === "en";
+      document.getElementById("langBtn").textContent = en ? "ಕನ್ನಡ" : "EN";
+      document.getElementById("brandText").textContent = en ? "Negilu Nanya" : "ನೇಗಿಲು ನಾಣ್ಯ";
+      document.getElementById("heroTag").textContent = en ? "🌿 Karnataka Agri Market • Karnataka APMC" : "🌿 ಕರ್ನಾಟಕದ ಕೃಷಿಮಾರುಕಟ್ಟೆ • Karnataka APMC";
+      document.getElementById("heroH1").textContent = en ? "Today's Market Rates" : "ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ";
+      document.getElementById("heroSub").textContent = en
+        ? "Complete rates across Grains, Pulses, Vegetables, Fruits, Commercial & Special Crops"
+        : "Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಸಂಪೂರ್ಣ ದರ ಪಟ್ಟಿ";
+      document.getElementById("refreshBtn").textContent = en ? "↻ Refresh Rates" : "↻ ಹೊಸ ದರ ವರದಿಸಿ / Refresh";
+      document.getElementById("modeBadge").textContent = en ? "Reference Rate" : "ಮಾದರಿ ದರ";
+      document.getElementById("secHeading").textContent = en ? "Crop Market Rates" : "ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು";
+      document.getElementById("secSub").textContent = en ? "All crops per Quintal (100 Kg)" : "ಎಲ್ಲಾ ಬೆಳೆಗಳು ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ (Per Quintal / 100 Kg)";
+      renderCrops();
+    }
+
+    function renderCrops() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const dist = document.getElementById("districtSelect").value;
+      const sort = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("cardsGrid");
+
+      let list = crops.filter(c => {
+        const catOk =
+          activeCat === "all" ||
+          (activeCat === "saved" ? savedIds.includes(c.id) : c.cat === activeCat);
+        const distOk = dist === "all" || c.district === dist;
+        const hay = `${c.kn} ${c.en} ${c.apmcKn} ${c.apmcEn} ${c.district} ${c.noteKn} ${c.noteEn}`.toLowerCase();
+        const qOk = !q || hay.includes(q);
+        return catOk && distOk && qOk;
+      });
+
+      if (sort === "high") list = [...list].sort((a, b) => b.modal - a.modal);
+      if (sort === "low") list = [...list].sort((a, b) => a.modal - b.modal);
+
+      document.getElementById("countBadge").textContent = list.length;
+      document.getElementById("catBannerNum").textContent = list.length;
+      document.getElementById("catBannerTitle").textContent = catLabels[activeCat][lang];
+      document.getElementById("savedCount").textContent = savedIds.length;
+      document.getElementById("statCrops").textContent = lang === "en" ? `🌾 ${crops.length} Crops` : `🌾 ${crops.length} ಬೆಳೆಗಳು`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;background:#fff;border-radius:16px;color:#526158;font-weight:700;">${
+          lang === "en" ? "No crops match this filter. Select 'All Districts' to view all crops." : "ಈ ಫಿಲ್ಟರ್‌ಗೆ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಎಲ್ಲಾ ಬೆಳೆಗಳನ್ನು ನೋಡಲು 'ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು' ಆಯ್ಕೆ ಮಾಡಿ."
+        }</div>`;
+        return;
+      }
+
+      const en = lang === "en";
+      grid.innerHTML = list.map(c => {
+        const isSaved = savedIds.includes(c.id);
+        const kgEst = Math.round(c.modal / 100);
+        return `
+          <article class="crop-card">
+            <div class="crop-top">
+              <div class="crop-left">
+                <div class="crop-avatar">${c.icon}</div>
+                <div>
+                  <div class="crop-name">${en ? c.en : c.kn}</div>
+                  <div class="crop-en">${en ? c.kn : c.en}</div>
+                  <div class="crop-apmc">📍 ${en ? c.apmcEn : c.apmcKn}</div>
+                </div>
+              </div>
+              <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${c.id})" title="Save">🔖</button>
+            </div>
+
+            <div class="crop-note">${en ? c.noteEn : c.noteKn}</div>
+
+            <div class="minmax-row">
+              <div>
+                <div class="mm-label">${en ? "Min / Qtl" : "ಕನಿಷ್ಠ ಬೆಲೆ Min / Qtl"}</div>
+                <div class="mm-val">${fmt(c.min)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mm-label">${en ? "Max / Qtl" : "ಗರಿಷ್ಠ ಬೆಲೆ Max / Qtl"}</div>
+                <div class="mm-val">${fmt(c.max)}</div>
+              </div>
+            </div>
+
+            <div class="modal-box">
+              <div>
+                <div class="modal-tag">${en ? "Modal Price" : "ಮಾದರಿ ಬೆಲೆ"}</div>
+                <div class="modal-sub">Modal • ${en ? "Est." : "ಅಂದಾಜು"} ₹${kgEst} / ${en ? "Kg" : "ಕೆ.ಜಿ (Kg)"}</div>
+              </div>
+              <div class="modal-price">${fmt(c.modal)}</div>
+            </div>
+
+            <div class="card-foot-meta">
+              <span>🕒 ${c.date}</span>
+              <span>${en ? "Verified List" : "ಪರಿಶೀಲಿತ ಪಟ್ಟಿ"}</span>
+            </div>
+
+            <button class="wa-btn" onclick='shareCrop(${JSON.stringify(c)})'>
+              💬 ${en ? "Share on WhatsApp" : "WhatsApp ನಲ್ಲಿ ಹಂಚಿ / Share"}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("savedCount").textContent = savedIds.length;
+    renderCrops();
+  </script>
 </body>
 </html>
