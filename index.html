@@ -35,8 +35,14 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.65;
+      letter-spacing: 0.005em;
       -webkit-font-smoothing: antialiased;
+    }
+
+    p {
+      line-height: 1.7;
     }
 
     .topbar {
@@ -66,7 +72,8 @@
       border: 1px solid var(--green-border);
       color: var(--forest);
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
+      line-height: 1.4;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       text-decoration: none;
@@ -98,7 +105,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -126,9 +133,10 @@
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.34);
       color: #ecfdf5;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
       font-weight: 700;
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: var(--radius-pill);
       margin-bottom: 12px;
     }
@@ -136,17 +144,18 @@
     .hero h1 {
       font-size: clamp(1.9rem, 4.8vw, 2.6rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin-bottom: 10px;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
     }
 
     .hero-sub {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
       color: rgba(255, 255, 255, 0.96);
       margin-bottom: 16px;
-      max-width: 650px;
+      max-width: 680px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
 
@@ -159,6 +168,7 @@
       padding: 7px 14px;
       border-radius: var(--radius-pill);
       font-size: 0.84rem;
+      line-height: 1.45;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -183,7 +193,8 @@
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
       color: var(--amber-ink);
-      font-size: 0.8rem;
+      font-size: 0.81rem;
+      line-height: 1.45;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
@@ -202,7 +213,8 @@
       background: var(--card);
       border: 1px solid var(--line);
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.81rem;
+      line-height: 1.45;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
@@ -219,6 +231,7 @@
       padding: 9px 15px;
       font-family: inherit;
       font-size: 0.85rem;
+      line-height: 1.45;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -230,9 +243,10 @@
     .refresh-btn:hover { background: var(--green); }
 
     .updated-line {
-      font-size: 0.79rem;
+      font-size: 0.81rem;
+      line-height: 1.6;
       color: var(--muted);
-      margin: 0 2px 12px;
+      margin: 0 2px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -247,21 +261,22 @@
       background: var(--amber-soft);
       border: 1px solid var(--amber-border);
       border-radius: var(--radius-lg);
-      padding: 15px 16px;
-      margin-bottom: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
     }
 
-    .notice-head { display: flex; align-items: flex-start; gap: 10px; }
-    .notice-title { font-size: 0.95rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
-    .notice-text { font-size: 0.84rem; color: #4b5563; margin-bottom: 10px; }
+    .notice-head { display: flex; align-items: flex-start; gap: 11px; }
+    .notice-title { font-size: 0.98rem; font-weight: 800; line-height: 1.45; color: var(--ink); margin-bottom: 6px; }
+    .notice-text { font-size: 0.86rem; line-height: 1.72; color: #4b5563; margin-bottom: 12px; }
 
     .retry-btn {
       background: var(--card);
       border: 1px solid #d1d5db;
       border-radius: 10px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -271,8 +286,8 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
     }
 
@@ -284,6 +299,7 @@
       background: #fafafa;
       font-family: inherit;
       font-size: 0.92rem;
+      line-height: 1.5;
       color: var(--ink);
       margin-bottom: 10px;
     }
@@ -294,7 +310,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .select-box {
@@ -305,6 +321,7 @@
       background: var(--card);
       font-family: inherit;
       font-size: 0.85rem;
+      line-height: 1.5;
       font-weight: 600;
       color: var(--ink);
     }
@@ -318,7 +335,8 @@
       background: var(--card);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
       font-weight: 700;
       cursor: pointer;
     }
@@ -330,10 +348,10 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin: 14px 2px 10px;
+      margin: 16px 2px 10px;
     }
 
-    .list-title { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .list-title { font-size: 1.18rem; font-weight: 800; line-height: 1.4; color: var(--ink); }
 
     .count-badge {
       background: var(--green-soft);
@@ -346,7 +364,7 @@
       margin-left: 6px;
     }
 
-    .list-sub { font-size: 0.8rem; color: var(--muted); }
+    .list-sub { font-size: 0.82rem; line-height: 1.6; color: var(--muted); margin-top: 2px; }
 
     .cat-banner {
       display: inline-flex;
@@ -357,8 +375,9 @@
       border-radius: var(--radius-md);
       padding: 8px 14px;
       font-weight: 800;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
     }
 
     .cat-num {
@@ -369,7 +388,7 @@
       font-size: 0.8rem;
     }
 
-    .order-group { margin-bottom: 24px; }
+    .order-group { margin-bottom: 26px; }
 
     .order-group-header {
       display: flex;
@@ -380,18 +399,19 @@
       border: 1px solid var(--line);
       border-left: 5px solid var(--green);
       border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 11px 15px;
+      margin-bottom: 13px;
       box-shadow: var(--shadow);
     }
 
-    .order-group-title { font-size: 1rem; font-weight: 800; color: var(--forest); }
+    .order-group-title { font-size: 1.02rem; font-weight: 800; line-height: 1.45; color: var(--forest); }
 
     .order-group-count {
       background: var(--green-soft);
       color: var(--green);
       border: 1px solid var(--green-border);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
       font-weight: 800;
       padding: 3px 10px;
       border-radius: var(--radius-pill);
@@ -408,11 +428,11 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 17px 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
     .crop-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -430,16 +450,17 @@
       flex-shrink: 0;
     }
 
-    .crop-name { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
-    .crop-en { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
-    .crop-apmc { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .crop-name { font-size: 1.06rem; font-weight: 800; line-height: 1.4; }
+    .crop-en { font-size: 0.8rem; color: var(--muted); font-weight: 600; line-height: 1.45; margin-top: 1px; }
+    .crop-apmc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-top: 3px; }
 
     .crop-note {
-      font-size: 0.76rem;
+      font-size: 0.79rem;
+      line-height: 1.55;
       color: var(--forest);
       background: #f8faf8;
       border: 1px solid #edf2ee;
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 9px;
     }
 
@@ -458,18 +479,18 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid #f1f5f9;
     }
 
-    .mm-label { font-size: 0.74rem; color: var(--muted); }
-    .mm-val { font-size: 1.02rem; font-weight: 800; color: var(--ink); }
+    .mm-label { font-size: 0.75rem; line-height: 1.45; color: var(--muted); margin-bottom: 2px; }
+    .mm-val { font-size: 1.03rem; line-height: 1.35; font-weight: 800; color: var(--ink); }
 
     .modal-box {
       background: var(--green-soft);
       border: 1px solid var(--green-border);
       border-radius: var(--radius-md);
-      padding: 11px 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -481,13 +502,13 @@
       border-color: #fde68a;
     }
 
-    .modal-tag { font-size: 0.82rem; font-weight: 800; color: var(--forest); }
+    .modal-tag { font-size: 0.83rem; font-weight: 800; line-height: 1.4; color: var(--forest); }
     .modal-box.est .modal-tag { color: var(--amber-ink); }
-    .modal-sub { font-size: 0.72rem; color: var(--muted); }
-    .modal-price { font-size: 1.42rem; font-weight: 800; color: var(--green); white-space: nowrap; }
+    .modal-sub { font-size: 0.74rem; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+    .modal-price { font-size: 1.42rem; line-height: 1.25; font-weight: 800; color: var(--green); white-space: nowrap; }
     .modal-box.est .modal-price { color: #b45309; }
 
-    .card-foot-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+    .card-foot-meta { display: flex; justify-content: space-between; font-size: 0.76rem; line-height: 1.45; color: var(--muted); }
 
     .wa-btn {
       width: 100%;
@@ -496,7 +517,8 @@
       border-radius: var(--radius-md);
       padding: 9px 12px;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -512,35 +534,36 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 18px 16px;
+      padding: 20px 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
-    .info-panel h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
-    .info-panel .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .info-panel h2 { font-size: 1.1rem; font-weight: 800; line-height: 1.45; margin-bottom: 5px; }
+    .info-panel .sub { font-size: 0.84rem; line-height: 1.65; color: var(--muted); margin-bottom: 16px; }
 
     .trust-item {
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
       background: #fcfdfb;
     }
 
-    .trust-item h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 4px; }
-    .trust-item p { font-size: 0.82rem; color: var(--muted); }
+    .trust-item h3 { font-size: 0.92rem; font-weight: 800; line-height: 1.45; margin-bottom: 5px; }
+    .trust-item p { font-size: 0.84rem; line-height: 1.7; color: var(--muted); }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.84rem; line-height: 1.5; font-weight: 700; margin-bottom: 6px; }
 
     .field input, .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
       background: #fafafa;
     }
 
@@ -554,14 +577,15 @@
       border-radius: var(--radius-md);
       padding: 12px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
+      line-height: 1.45;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .secure-note { font-size: 0.76rem; color: var(--muted); margin-top: 8px; text-align: center; }
+    .secure-note { font-size: 0.78rem; line-height: 1.6; color: var(--muted); margin-top: 9px; text-align: center; }
 
-    footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 18px 12px 32px; }
+    footer { text-align: center; font-size: 0.8rem; line-height: 1.65; color: var(--muted); padding: 18px 12px 32px; }
 
     @media (max-width: 560px) {
       .select-row { grid-template-columns: 1fr; }
@@ -584,9 +608,9 @@
     <section class="hero">
       <div class="hero-tag" id="heroTag">🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ಸರ್ಕಾರಿ APMC & ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ದರ</div>
       <h1 id="heroH1">ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ</h1>
-      <p class="hero-sub" id="heroSub">Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ</p>
+      <p class="hero-sub" id="heroSub">Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ, ಹೂವುಗಳು ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ</p>
       <div class="hero-stats">
-        <span class="hero-stat" id="statCrops">🌾 80+ ಬೆಳೆಗಳು</span>
+        <span class="hero-stat" id="statCrops">🌾 90+ ಬೆಳೆಗಳು</span>
         <span class="hero-stat" id="statMarkets">📍 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು</span>
       </div>
     </section>
@@ -622,7 +646,7 @@
         type="text"
         class="search-input"
         id="searchInput"
-        placeholder="ಹುಡುಕಿ / Search (ರಾಗಿ, ಟೊಮೆಟೊ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, ಶೇಂಗಾ, ಅಡಿಕೆ, ತುಮಕೂರು)..."
+        placeholder="ಹುಡುಕಿ / Search (ರಾಗಿ, ಟೊಮೆಟೊ, ಮಲ್ಲಿಗೆ, ಸೇವಂತಿಗೆ, ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್, ಅಡಿಕೆ)..."
         oninput="renderCrops()"
       />
       <div class="select-row">
@@ -672,6 +696,7 @@
         <button class="filter-chip" onclick="setCat('veg', this)" id="cVeg">🥬 ತರಕಾರಿಗಳು</button>
         <button class="filter-chip" onclick="setCat('fruit', this)" id="cFruit">🍌 ಹಣ್ಣುಗಳು</button>
         <button class="filter-chip" onclick="setCat('cash', this)" id="cCash">🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು</button>
+        <button class="filter-chip" onclick="setCat('flower', this)" id="cFlower">🌸 ಹೂವುಗಳು</button>
         <button class="filter-chip" onclick="setCat('special', this)" id="cSpecial">✨ ವಿಶೇಷ ಬೆಳೆಗಳು</button>
         <button class="filter-chip" onclick="setCat('saved', this)" id="cSaved">🔖 ನನ್ನ ಬೆಳೆಗಳು (<span id="savedCount">0</span>)</button>
       </div>
@@ -721,7 +746,7 @@
         </div>
         <div class="field">
           <label id="lCrop">ಬೆಳೆ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಹೆಸರು *</label>
-          <input type="text" id="fbCrop" required placeholder="ಉದಾ: ಟೊಮೆಟೊ, ಕೋಲಾರ APMC" />
+          <input type="text" id="fbCrop" required placeholder="ಉದಾ: ಮಲ್ಲಿಗೆ, ಟೊಮೆಟೊ, ಕೋಲಾರ APMC" />
         </div>
         <div class="field">
           <label id="lMsg">ಅಭಿಪ್ರಾಯ / ಸೂಚನೆ *</label>
@@ -826,16 +851,27 @@
       { id: 413, icon: "🫘", kn: "ಎಳ್ಳು (ಬಿಳಿ / ಕಪ್ಪು)", en: "Sesame (Til)", apmcKn: "ಕೊಪ್ಪಳ APMC • ಕೊಪ್ಪಳ", apmcEn: "Koppal APMC • Koppal", district: "ಕೊಪ್ಪಳ", cat: "cash", min: 8500, max: 12200, modal: 10400, isLive: false, noteKn: "ಎಣ್ಣೆ ಮತ್ತು ವಿಶೇಷ ಆಹಾರ ಬಳಕೆ", noteEn: "Oilseed & festive demand" },
       { id: 414, icon: "🌰", kn: "ಹುಣಸೆ ಹಣ್ಣು", en: "Tamarind", apmcKn: "ಚಿತ್ರದುರ್ಗ APMC • ಚಿತ್ರದುರ್ಗ", apmcEn: "Chitradurga APMC • Chitradurga", district: "ಚಿತ್ರದುರ್ಗ", cat: "cash", min: 7500, max: 13500, modal: 10500, isLive: false, noteKn: "ಒಣ ಹುಣಸೆ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Dried tamarind market rate" },
 
-      // 5. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & High-Value Crops) - 18
+      // 5. ಹೂವುಗಳು (Flowers) - 12
+      { id: 601, icon: "🌸", kn: "ಮಲ್ಲಿಗೆ ಹೂವು", en: "Jasmine Flower (Mallige)", apmcKn: "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಾರುಕಟ್ಟೆ • ಉಡುಪಿ", apmcEn: "Udupi / Shankarpura Market • Udupi", district: "ಉಡುಪಿ", cat: "flower", min: 25000, max: 45000, modal: 34000, isLive: false, noteKn: "ಸುವಾಸನೆಯ ಮಲ್ಲಿಗೆ ಹೂವು ದರ", noteEn: "Fragrant jasmine flower rate" },
+      { id: 602, icon: "🌼", kn: "ಚೆಂಡು ಹೂವು (ಕೇಸರಿ / ಹಳದಿ)", en: "Marigold Flower", apmcKn: "ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಮಾರುಕಟ್ಟೆ", apmcEn: "Kolar / Chikkaballapur Market", district: "ಕೋಲಾರ", cat: "flower", min: 2200, max: 4800, modal: 3300, isLive: false, noteKn: "ಹಬ್ಬ, ಪೂಜೆ ಮತ್ತು ಹಾರಗಳ ಬೇಡಿಕೆ", noteEn: "Festive, temple & garland demand" },
+      { id: 603, icon: "🌹", kn: "ಗುಲಾಬಿ ಹೂವು (ನಾಟಿ / ಬಟನ್)", en: "Rose Flower", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ", apmcEn: "Bengaluru Rural / Chikkaballapur", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "flower", min: 3500, max: 7500, modal: 5200, isLive: false, noteKn: "ದೈನಂದಿನ ಹೂವಿನ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Daily flower market demand" },
+      { id: 604, icon: "🌼", kn: "ಸೇವಂತಿಗೆ ಹೂವು", en: "Chrysanthemum (Sevanthige)", apmcKn: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ / ಕೋಲಾರ ಮಾರುಕಟ್ಟೆ", apmcEn: "Chikkaballapur / Kolar Market", district: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ", cat: "flower", min: 4500, max: 9500, modal: 6800, isLive: false, noteKn: "ಬಿಳಿ ಮತ್ತು ಹಳದಿ ಸೇವಂತಿಗೆ", noteEn: "White & yellow chrysanthemum" },
+      { id: 605, icon: "🌺", kn: "ಕನಕಾಂಬರ ಹೂವು", en: "Crossandra (Kanakambara)", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "flower", min: 18000, max: 32000, modal: 24500, isLive: false, noteKn: "ಸಾಂಪ್ರದಾಯಿಕ ಮುಡಿಯುವ ಹೂವು", noteEn: "Traditional floral ornament crop" },
+      { id: 606, icon: "🤍", kn: "ಸುಗಂಧರಾಜ ಹೂವು", en: "Tuberose (Sugandharaja)", apmcKn: "ಮೈಸೂರು / ಬೆಂಗಳೂರು ಮಾರುಕಟ್ಟೆ", apmcEn: "Mysuru / Bengaluru Market", district: "ಮೈಸೂರು", cat: "flower", min: 6000, max: 12000, modal: 8800, isLive: false, noteKn: "ಹೂಗುಚ್ಛ ಮತ್ತು ಹಬ್ಬದ ಬೇಡಿಕೆ", noteEn: "Bouquet & festive floral demand" },
+      { id: 607, icon: "🌼", kn: "ಜಾಜಿ ಮಲ್ಲಿಗೆ", en: "Jasmine (Jaji Mallige)", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "flower", min: 22000, max: 38000, modal: 29500, isLive: false, noteKn: "ಹೆಚ್ಚಿನ ಸುವಾಸನೆಯ ಜಾಜಿ ಹೂವು", noteEn: "Aromatic Jaji jasmine variety" },
+      { id: 608, icon: "orchids".replace("orchids", "🪻"), kn: "ಆರ್ಕಿಡ್ ಹೂವು", en: "Orchid Flower", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "flower", min: 14000, max: 24000, modal: 18500, isLive: false, noteKn: "ಅಲಂಕಾರ ಮತ್ತು ಇವೆಂಟ್ ಬೇಡಿಕೆ", noteEn: "Decor & event floral market" },
+      { id: 609, icon: "🌷", kn: "ಗ್ಲಾಡಿಯೋಲಸ್ / ಡೇಲಿಯಾ", en: "Gladiolus / Dahlia", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ ಮಾರುಕಟ್ಟೆ", apmcEn: "Bengaluru Rural Market", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "flower", min: 5500, max: 10500, modal: 7800, isLive: false, noteKn: "ಅಲಂಕಾರಿಕ ಹೂವಿನ ಬೆಳೆ", noteEn: "Ornamental cut flower crop" },
+      { id: 610, icon: "🪷", kn: "ಕಮಲ / ತಾವರೆ ಹೂವು", en: "Lotus Flower", apmcKn: "ಮಂಡ್ಯ / ಮೈಸೂರು ಮಾರುಕಟ್ಟೆ", apmcEn: "Mandya / Mysuru Market", district: "ಮಂಡ್ಯ", cat: "flower", min: 8000, max: 15000, modal: 11200, isLive: false, noteKn: "ಪೂಜೆ ಮತ್ತು ದೇವಾಲಯದ ಬಳಕೆ", noteEn: "Temple & ritual flower demand" },
+      { id: 611, icon: "🌺", kn: "ದಾಸವಾಳ ಹೂವು", en: "Hibiscus Flower", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "flower", min: 3000, max: 6000, modal: 4400, isLive: false, noteKn: "ದೈನಂದಿನ ಪೂಜಾ ಹೂವಿನ ದರ", noteEn: "Daily worship flower rate" },
+      { id: 612, icon: "🌻", kn: "ಅಲಂಕಾರಿಕ ಸೂರ್ಯಕಾಂತಿ ಹೂವು", en: "Decorative Sunflower", apmcKn: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಮಾರುಕಟ್ಟೆ", apmcEn: "Chikkaballapur Market", district: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ", cat: "flower", min: 4000, max: 7500, modal: 5600, isLive: false, noteKn: "ಹೂಗುಚ್ಛ ಮತ್ತು ಅಲಂಕಾರ ಬಳಕೆ", noteEn: "Floral arrangement demand" },
+
+      // 6. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & High-Value Crops) - 16
       { id: 501, icon: "🐉", kn: "ಡ್ರ್ಯಾಗನ್ ಫ್ರೂಟ್", en: "Dragon Fruit", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "special", min: 9000, max: 15000, modal: 12000, isLive: false, noteKn: "ಒಣಭೂಮಿಗೆ ಸೂಕ್ತ ಹೆಚ್ಚಿನ ಆದಾಯದ ಬೆಳೆ", noteEn: "High-return dryland fruit crop" },
       { id: 502, icon: "🫐", kn: "ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ", en: "Blackberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 18000, max: 28000, modal: 23000, isLive: false, noteKn: "ಪ್ರೀಮಿಯಂ ನಗರ ಮಾರುಕಟ್ಟೆ ಹಣ್ಣು", noteEn: "Premium urban specialty berry" },
       { id: 503, icon: "🟣", kn: "ಪ್ಯಾಶನ್ ಫ್ರೂಟ್", en: "Passion Fruit", apmcKn: "ಕೊಡಗು APMC • ಕೊಡಗು", apmcEn: "Kodagu APMC • Kodagu", district: "ಕೊಡಗು", cat: "special", min: 7500, max: 12500, modal: 10000, isLive: false, noteKn: "ಜ್ಯೂಸ್ ಮತ್ತು ಪಲ್ಪ್ ಉದ್ಯಮ ಬೇಡಿಕೆ", noteEn: "Juice & pulp industry demand" },
       { id: 504, icon: "🍓", kn: "ಸ್ಟ್ರಾಬೆರಿ", en: "Strawberry", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 16000, max: 25000, modal: 20500, isLive: false, noteKn: "ತಾಜಾ ಪ್ಯಾಕಿಂಗ್ ಮಾರುಕಟ್ಟೆ ದರ", noteEn: "Fresh punnet retail demand" },
       { id: 505, icon: "🥑", kn: "ಅವಕಾಡೊ (ಬೆಣ್ಣೆ ಹಣ್ಣು)", en: "Avocado", apmcKn: "ಚಿಕ್ಕಮಗಳೂರು APMC", apmcEn: "Chikkamagaluru APMC", district: "ಚಿಕ್ಕಮಗಳೂರು", cat: "special", min: 11000, max: 18000, modal: 14500, isLive: false, noteKn: "ಹೆಚ್ಚಿನ ಪೌಷ್ಟಿಕ ವಿಶೇಷ ಹಣ್ಣು", noteEn: "Nutrient-dense specialty fruit" },
       { id: 506, icon: "🌿", kn: "ಅಶ್ವಗಂಧ ಔಷಧೀಯ ಬೆಳೆ", en: "Ashwagandha", apmcKn: "ತುಮಕೂರು APMC • ತುಮಕೂರು", apmcEn: "Tumakuru APMC • Tumakuru", district: "ತುಮಕೂರು", cat: "special", min: 14000, max: 22000, modal: 18000, isLive: false, noteKn: "ಒಣಬೇರು ಆಯುರ್ವೇದ ಮಾರುಕಟ್ಟೆ", noteEn: "Dried root Ayurvedic demand" },
-      { id: 507, icon: "🌸", kn: "ಮಲ್ಲಿಗೆ ಹೂವು", en: "Jasmine Flower", apmcKn: "ಉಡುಪಿ APMC • ಉಡುಪಿ", apmcEn: "Udupi APMC • Udupi", district: "ಉಡುಪಿ", cat: "special", min: 25000, max: 45000, modal: 34000, isLive: false, noteKn: "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಲ್ಲಿಗೆ", noteEn: "Udupi / Shankarpura jasmine" },
-      { id: 508, icon: "🌼", kn: "ಚೆಂಡು ಹೂವು", en: "Marigold Flower", apmcKn: "ಕೋಲಾರ APMC • ಕೋಲಾರ", apmcEn: "Kolar APMC • Kolar", district: "ಕೋಲಾರ", cat: "special", min: 2200, max: 4800, modal: 3300, isLive: false, noteKn: "ಹಬ್ಬ ಮತ್ತು ಹಾರಗಳ ಬೇಡಿಕೆ", noteEn: "Festive & garland flower rate" },
-      { id: 509, icon: "🌹", kn: "ಗುಲಾಬಿ ಹೂವು", en: "Rose Flower", apmcKn: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ APMC", apmcEn: "Bengaluru Rural APMC", district: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", cat: "special", min: 3500, max: 7500, modal: 5200, isLive: false, noteKn: "ದೈನಂದಿನ ಹೂವಿನ ಮಾರುಕಟ್ಟೆ", noteEn: "Daily flower market demand" },
       { id: 510, icon: "🌿", kn: "ವೀಳ್ಯದೆಲೆ (ನಾಗವಲ್ಲಿ)", en: "Betel Leaf", apmcKn: "ಮೈಸೂರು APMC • ಮೈಸೂರು", apmcEn: "Mysuru APMC • Mysuru", district: "ಮೈಸೂರು", cat: "special", min: 4500, max: 8500, modal: 6400, isLive: false, noteKn: "ಸಾಂಪ್ರದಾಯಿಕ ಪಾನ್ ಎಲೆ ಬೆಳೆ", noteEn: "Traditional betel leaf crop" },
       { id: 511, icon: "🍯", kn: "ಸಾವಯವ ಜೇನುತುಪ್ಪ", en: "Natural Honey", apmcKn: "ಶಿವಮೊಗ್ಗ APMC • ಶಿವಮೊಗ್ಗ", apmcEn: "Shivamogga APMC • Shivamogga", district: "ಶಿವಮೊಗ್ಗ", cat: "special", min: 24000, max: 36000, modal: 30000, isLive: false, noteKn: "ಮಲೆನಾಡು ಜೇನು ಉತ್ಪನ್ನ", noteEn: "Malnad honey produce" },
       { id: 512, icon: "🍄", kn: "ಅಣಬೆ (Mushroom)", en: "Mushroom", apmcKn: "ಬೆಂಗಳೂರು APMC • ಬೆಂಗಳೂರು ನಗರ", apmcEn: "Bengaluru APMC • Bengaluru Urban", district: "ಬೆಂಗಳೂರು ನಗರ", cat: "special", min: 8000, max: 14000, modal: 11000, isLive: false, noteKn: "ಬಟನ್ ಮತ್ತು ಆಯ್ಸ್ಟರ್ ಅಣಬೆ", noteEn: "Fresh mushroom market rate" },
@@ -852,7 +888,8 @@
       { key: "veg", kn: "2. ತರಕಾರಿಗಳು (Vegetables)", en: "2. Vegetables" },
       { key: "fruit", kn: "3. ಹಣ್ಣುಗಳು (Fruits)", en: "3. Fruits" },
       { key: "cash", kn: "4. ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು (Commercial Crops)", en: "4. Commercial Crops" },
-      { key: "special", kn: "5. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & Other Crops)", en: "5. Special & Other Crops" }
+      { key: "flower", kn: "5. ಹೂವುಗಳು (Flowers)", en: "5. Flowers" },
+      { key: "special", kn: "6. ವಿಶೇಷ & ಇತರೆ ಬೆಳೆಗಳು (Special & Other Crops)", en: "6. Special & Other Crops" }
     ];
 
     const catLabels = {
@@ -861,6 +898,7 @@
       veg: { kn: "🥬 ತರಕಾರಿಗಳು / Vegetables", en: "🥬 Vegetables" },
       fruit: { kn: "🍌 ಹಣ್ಣುಗಳು / Fruits", en: "🍌 Fruits" },
       cash: { kn: "🌿 ವಾಣಿಜ್ಯ ಬೆಳೆಗಳು / Commercial Crops", en: "🌿 Commercial Crops" },
+      flower: { kn: "🌸 ಹೂವುಗಳು / Flowers", en: "🌸 Flowers" },
       special: { kn: "✨ ವಿಶೇಷ ಬೆಳೆಗಳು / Special Crops", en: "✨ Special Crops" },
       saved: { kn: "🔖 ನನ್ನ ಉಳಿಸಿದ ಬೆಳೆಗಳು / Saved Crops", en: "🔖 My Saved Crops" }
     };
@@ -890,7 +928,6 @@
       document.querySelector(".filter-panel").scrollIntoView({ behavior: "smooth" });
     }
 
-    // ದೈನಂದಿನ ಸರ್ಕಾರಿ ಡೇಟಾ (./rates.json) ಸಿಂಕ್ ಮಾಡುವ ಕಾರ್ಯ
     async function syncDailyRates(isManualRefresh = false) {
       currentDateStr = getFormattedDate();
       const pill = document.getElementById("modePill");
@@ -942,9 +979,7 @@
           renderCrops();
           return;
         }
-      } catch (e) {
-        // rates.json ಇನ್ನೂ ಇಲ್ಲದಿದ್ದರೂ ಯಾವುದೇ ತೊಂದರೆಯಿಲ್ಲ; ಎಲ್ಲಾ ಬೆಳೆಗಳಿಗೆ ಅಂದಾಜು ದರ ತೋರಿಸುತ್ತದೆ
-      }
+      } catch (e) {}
 
       pill.classList.remove("live");
       badge.textContent = en ? "Estimated Rate Mode" : "ಅಂದಾಜು ದರ ಮೋಡ್";
@@ -984,8 +1019,8 @@
       document.getElementById("heroTag").textContent = en ? "🌿 31 Karnataka Districts • Govt APMC & Estimated Rates" : "🌿 ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳು • ಸರ್ಕಾರಿ APMC & ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ದರ";
       document.getElementById("heroH1").textContent = en ? "Today's Market Rates" : "ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರ";
       document.getElementById("heroSub").textContent = en
-        ? "Picture-guided, order-wise rates across Grains, Pulses, Vegetables, Fruits, Commercial & Special Crops"
-        : "Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ";
+        ? "Picture-guided, order-wise rates across Grains, Pulses, Vegetables, Fruits, Commercial, Flowers & Special Crops"
+        : "Today's Market Rates — ಧಾನ್ಯ, ಕಾಳು, ತರಕಾರಿ, ಹಣ್ಣು, ವಾಣಿಜ್ಯ, ಹೂವುಗಳು ಮತ್ತು ವಿಶೇಷ ಬೆಳೆಗಳ ಚಿತ್ರ ಸಹಿತ ಕ್ರಮಬದ್ಧ ದರ ಪಟ್ಟಿ";
       document.getElementById("refreshBtn").textContent = en ? "↻ Sync Daily Rates" : "↻ ದೈನಂದಿನ ದರ ಪರಿಶೀಲಿಸಿ / Refresh";
       document.getElementById("liveDatePill").textContent = (en ? "📅 Date: " : "📅 ದಿನಾಂಕ: ") + currentDateStr;
       document.getElementById("secHeading").textContent = en ? "Crop Market Rates" : "ಬೆಳೆಗಳ ಮಾರುಕಟ್ಟೆ ದರಗಳು";
