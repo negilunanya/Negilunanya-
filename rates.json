@@ -1,0 +1,80 @@
+{
+  "last_synced_ist": "28/11/2026 10:22 PM",
+  "source": "data.gov.in + fallback",
+  "live_records_count": 0,
+  "live_records": [],
+  "manual_and_flowers": [
+    {
+      "id": 601,
+      "name_kn": "ಮಲ್ಲಿಗೆ ಹೂವು",
+      "name_en": "Jasmine Flower",
+      "category": "flower",
+      "apmc": "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಾರುಕಟ್ಟೆ",
+      "district": "ಉಡುಪಿ",
+      "min": 25000,
+      "max": 45000,
+      "modal": 34000,
+      "is_live": false
+    },
+    {
+      "id": 602,
+      "name_kn": "ಚೆಂಡು ಹೂವು",
+      "name_en": "Marigold Flower",
+      "category": "flower",
+      "apmc": "ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಮಾರುಕಟ್ಟೆ",
+      "district": "ಕೋಲಾರ",
+      "min": 2200,
+      "max": 4800,
+      "modal": 3300,
+      "is_live": false
+    },
+    {
+      "id": 603,
+      "name_kn": "ಗುಲಾಬಿ ಹೂವು",
+      "name_en": "Rose Flower",
+      "category": "flower",
+      "apmc": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+      "district": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+      "min": 3500,
+      "max": 7500,
+      "modal": 5200,
+      "is_live": false
+    },
+    {
+      "id": 604,
+      "name_kn": "ಸೇವಂತಿಗೆ ಹೂವು",
+      "name_en": "Chrysanthemum",
+      "category": "flower",
+      "apmc": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ / ಕೋಲಾರ ಮಾರುಕಟ್ಟೆ",
+      "district": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+      "min": 4500,
+      "max": 9500,
+      "modal": 6800,
+      "is_live": false
+    },
+    {
+      "id": 605,
+      "name_kn": "ಕನಕಾಂಬರ ಹೂವು",
+      "name_en": "Crossandra",
+      "category": "flower",
+      "apmc": "ಬೆಂಗಳೂರು APMC",
+      "district": "ಬೆಂಗಳೂರು ನಗರ",
+      "min": 18000,
+      "max": 32000,
+      "modal": 24500,
+      "is_live": false
+    },
+    {
+      "id": 606,
+      "name_kn": "ಸುಗಂಧರಾಜ ಹೂವು",
+      "name_en": "Tuberose",
+      "category": "flower",
+      "apmc": "ಮೈಸೂರು / ಬೆಂಗಳೂರು ಮಾರುಕಟ್ಟೆ",
+      "district": "ಮೈಸೂರು",
+      "min": 6000,
+      "max": 12000,
+      "modal": 8800,
+      "is_live": false
+    }
+  ]
+}
