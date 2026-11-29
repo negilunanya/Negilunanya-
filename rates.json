@@ -1,8 +1,11 @@
 {
-  "last_synced_ist": "29/11/2026 08:55 AM",
-  "source": "data.gov.in + fallback",
+  "last_synced_ist": "29/11/2026 05:49 PM",
+  "is_sunday": true,
+  "source": "data.gov.in (no-api-key)",
   "live_records_count": 0,
   "live_records": [],
+  "last_live_records": [],
+  "last_live_date": "",
   "manual_and_flowers": [
     {
       "id": 601,
