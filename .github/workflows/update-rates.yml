@@ -3,78 +3,123 @@ name: Sync APMC Rates
 on:
   schedule:
     - cron: "30 2 * * *"
+    - cron: "30 11 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  fetch-rates:
+  sync-rates:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch APMC data and update rates.json
+      - name: Fetch APMC rates and update rates.json
         env:
-          API_KEY: ${{ secrets.DATAGOV_API_KEY }}
+          API_KEY: ${{ secrets.MT5GX_API_KEY }}
         run: |
-          python3 -c '
-          import json, os, urllib.request, urllib.parse
-          from datetime import datetime, timezone, timedelta
-
-          api_key = os.environ.get("API_KEY", "")
-          resource_id = "9ef84268-d588-465a-a308-a864a43d0070"
-          url = f"https://api.data.gov.in/resource/{resource_id}?api-key={urllib.parse.quote(api_key)}&format=json&limit=500&filters[state]=Karnataka"
+          python3 - << 'EOF'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
 
           ist = timezone(timedelta(hours=5, minutes=30))
-          now_str = datetime.now(ist).strftime("%d/%m/%Y %I:%M %p")
+          now_dt = datetime.now(ist)
+          now_str = now_dt.strftime("%d/%m/%Y %I:%M %p")
+          is_sunday = now_dt.weekday() == 6
 
-          try:
-              req = urllib.request.urlopen(url, timeout=20)
-              data = json.loads(req.read().decode("utf-8"))
-              records = data.get("records", [])
-          except Exception as e:
-              print("API fetch issue:", e)
-              records = []
+          existing = {}
+          if os.path.exists("rates.json"):
+              try:
+                  with open("rates.json", "r", encoding="utf-8") as f:
+                      loaded = json.load(f)
+                      if isinstance(loaded, dict):
+                          existing = loaded
+              except Exception as e:
+                  print("Warning reading existing rates.json:", e)
 
-          try:
-              with open("rates.json", "r", encoding="utf-8") as f:
-                  existing = json.load(f)
-          except Exception:
-              existing = []
+          records = []
+          fallback = ""
+          api_key = os.environ.get("API_KEY", "").strip()
+          resource_id = "9ef84268-d588-465a-a308-a864a43d0070"
 
-          flowers = [
-            {"id": 601, "name_kn": "ಮಲ್ಲಿಗೆ ಹೂವು", "name_en": "Jasmine Flower", "category": "flower", "apmc": "ಉಡುಪಿ / ಶಂಕರಪುರ ಮಾರುಕಟ್ಟೆ", "district": "ಉಡುಪಿ", "min": 25000, "max": 45000, "modal": 34000, "is_live": False},
-            {"id": 602, "name_kn": "ಚೆಂಡು ಹೂವು", "name_en": "Marigold Flower", "category": "flower", "apmc": "ಕೋಲಾರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಮಾರುಕಟ್ಟೆ", "district": "ಕೋಲಾರ", "min": 2200, "max": 4800, "modal": 3300, "is_live": False},
-            {"id": 603, "name_kn": "ಗುಲಾಬಿ ಹೂವು", "name_en": "Rose Flower", "category": "flower", "apmc": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ / ಚಿಕ್ಕಬಳ್ಳಾಪುರ", "district": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", "min": 3500, "max": 7500, "modal": 5200, "is_live": False},
-            {"id": 604, "name_kn": "ಸೇವಂತಿಗೆ ಹೂವು", "name_en": "Chrysanthemum", "category": "flower", "apmc": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ / ಕೋಲಾರ ಮಾರುಕಟ್ಟೆ", "district": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ", "min": 4500, "max": 9500, "modal": 6800, "is_live": False},
-            {"id": 605, "name_kn": "ಕನಕಾಂಬರ ಹೂವು", "name_en": "Crossandra", "category": "flower", "apmc": "ಬೆಂಗಳೂರು APMC", "district": "ಬೆಂಗಳೂರು ನಗರ", "min": 18000, "max": 32000, "modal": 24500, "is_live": False},
-            {"id": 606, "name_kn": "ಸುಗಂಧರಾಜ ಹೂವು", "name_en": "Tuberose", "category": "flower", "apmc": "ಮೈಸೂರು / ಬೆಂಗಳೂರು ಮಾರುಕಟ್ಟೆ", "district": "ಮೈಸೂರು", "min": 6000, "max": 12000, "modal": 8800, "is_live": False}
-          ]
+          if api_key:
+              try:
+                  params = urllib.parse.urlencode({
+                      "api-key": api_key,
+                      "format": "json",
+                      "limit": "500"
+                  })
+                  url = f"https://api.data.gov.in/resource/{resource_id}?{params}"
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      raw_text = resp.read().decode("utf-8")
+                      parsed = json.loads(raw_text)
+                      fetched = parsed.get("records", [])
+                      if isinstance(fetched, list):
+                          records = fetched
+              except Exception as e:
+                  fallback = " (fallback)"
+                  print("API fetch issue:", e)
+          else:
+              fallback = " (no-api-key)"
+              print("API_KEY is empty; using existing/fallback data.")
 
-          base_list = existing if isinstance(existing, list) else existing.get("manual_and_flowers", [])
-          existing_ids = {item.get("id") for item in base_list if isinstance(item, dict)}
-          for fl in flowers:
-              if fl["id"] not in existing_ids:
-                  base_list.append(fl)
+          base_list = []
+          existing_base = existing.get("manual_and_flowers", [])
+          if isinstance(existing_base, list):
+              for item in existing_base:
+                  if isinstance(item, dict):
+                      base_list.append(item)
+
+          prev_live_records = existing.get("last_live_records", [])
+          if not isinstance(prev_live_records, list):
+              prev_live_records = []
+
+          prev_live_date = existing.get("last_live_date", "")
+          if not isinstance(prev_live_date, str):
+              prev_live_date = ""
+
+          if records:
+              last_live_records = records
+              last_live_date = now_str
+          else:
+              last_live_records = prev_live_records
+              last_live_date = prev_live_date
 
           updated_output = {
               "last_synced_ist": now_str,
-              "source": "data.gov.in + fallback",
+              "is_sunday": is_sunday,
+              "source": "data.gov.in" + fallback,
               "live_records_count": len(records),
               "live_records": records,
+              "last_live_records": last_live_records,
+              "last_live_date": last_live_date,
               "manual_and_flowers": base_list
           }
+
           with open("rates.json", "w", encoding="utf-8") as f:
               json.dump(updated_output, f, ensure_ascii=False, indent=2)
-          print("Saved rates.json with", len(records), "live records and", len(base_list), "manual/flower items.")
-          '
 
-      - name: Commit changes if updated
+          print(
+              "Saved rates.json with",
+              len(records),
+              "live records,",
+              len(last_live_records),
+              "last_live_records, and",
+              len(base_list),
+              "manual/flower items."
+          )
+          EOF
+
+      - name: Commit change if updated
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add rates.json
-          git diff --staged --quiet || git commit -m "Auto-update rates.json with APMC data and flowers"
+          git diff --staged --quiet || git commit -m "Auto-update rates.json with live/last-live data and holiday flag"
           git push
